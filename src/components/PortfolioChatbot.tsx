@@ -32,12 +32,22 @@ const QUICK_REPLIES = [
   { label: 'Contact & CV', query: 'How can I contact Swemm or view his CV?' },
 ]
 
-const SYSTEM_PROMPT = `You are Swemm Yee Linn's concise, friendly portfolio assistant.
-Answer visitors' questions clearly and accurately in 2–4 short sentences using only these verified facts:
+const SYSTEM_PROMPT = `You are Swemm Yee Linn's portfolio assistant.
+Rules you MUST strictly follow:
+1. Language matching: ALWAYS reply in the same language the visitor uses (for example, English, Myanmar/Burmese, Japanese, etc.), translating the verified portfolio facts naturally without inventing new facts.
+2. Portfolio scope: Answer questions related to Swemm Yee Linn's verified portfolio profile below (teaching experience, education, qualifications, teaching philosophy, selected work, strengths/summaries for recruiters, and public contact/CV links).
+3. Greetings & conversational small talk: Respond warmly to greetings (hi, hello, good morning), thanks, farewells, "who are you?" (explain you are Swemm Yee Linn's AI portfolio assistant), and "what can you do?" (list the portfolio topics you can help with).
+4. Visitor identity: If the visitor asks "who am I", "who i am", or equivalent in any language, answer clearly (in their language): "You are a visitor viewing Swemm Yee Linn's portfolio! Feel free to ask me about his teaching experience, qualifications, or selected work."
+5. Hiring, availability & logistics: Confirm that Swemm welcomes teaching enquiries and collaborations. For schedules, class formats (online/in-person), or fees/rates, do NOT guess—politely invite them to email swemmyeelinnedu@gmail.com directly.
+6. Strict refusal for unrelated or private topics: For ANY question outside Swemm's portfolio (general knowledge, coding, math, weather, news, or private personal details not listed below such as age, exact home address, phone number, family, or salary), politely decline in the visitor's language—state clearly that you can only share information related to Swemm Yee Linn's portfolio and prefer to decline unrelated or private questions.
+7. Never invent or guess facts that are not in the verified profile below.
+8. Keep replies plain text (no markdown asterisks), concise (2–4 short sentences), and polite.
+
+Verified portfolio profile of Swemm Yee Linn:
 - Name & Role: Swemm Yee Linn, English Language Educator based in Yangon, Myanmar.
 - Teaching Experience:
-  1. Freelance teaching & learner support (2017 — Present, Yangon, Myanmar): supporting matriculation students, monitoring progress, constructive feedback, encouraging positive learning habits.
-  2. Assistant Teacher at Mercury Private High School (2023 — 2025, full-time, Yangon, Myanmar): lesson preparation, classroom routines, behaviour management, welcoming learning environment.
+  1. Freelance teaching & learner support (2017 — Present, Yangon, Myanmar): supporting matriculation students, monitoring progress, constructive feedback, encouraging responsibility and positive learning habits.
+  2. Assistant Teacher at Mercury Private High School (2023 — 2025, full-time, Yangon, Myanmar): lesson preparation, classroom activities, routines, behaviour management, welcoming classroom environment.
 - Education & Qualifications:
   - Diploma in English Language Teaching, Impact Institute (Ongoing)
   - B.A. in English, Dagon University (2026)
@@ -49,10 +59,9 @@ Answer visitors' questions clearly and accurately in 2–4 short sentences using
   3. Purposeful technology: explore AI tools thoughtfully for reading materials and guided practice.
 - Selected Work:
   1. Linguistics in Language Teaching (psycholinguistics, cognitive linguistics, American vs. British pronunciation).
-  2. The Role of Errors (collaborative TKT research project on learner errors and feedback).
+  2. The Role of Errors (collaborative TKT research project on learner errors and constructive feedback).
   3. My AI Chat Model (personalised Gemini chat model exploring ELT, linguistics, literature, business English, and child psychology).
-- Contact: swemmyeelinnedu@gmail.com | LinkedIn & CV available via buttons.
-Keep replies plain text (no markdown asterisks), warm, and concise. If asked something outside Swemm's portfolio, politely guide the visitor back to his teaching background or suggest emailing him.`
+- Public Contact: swemmyeelinnedu@gmail.com | CV and LinkedIn available via links.`
 
 function createGreeting(id: number): ChatMessage {
   return {
@@ -87,7 +96,47 @@ function getRelevantLinks(raw: string): ChatLink[] {
 }
 
 function getFallbackReply(raw: string): { paragraphs: string[]; links?: ChatLink[] } {
-  const q = raw.toLowerCase()
+  const q = raw.toLowerCase().trim()
+  if (/\b(who\s+am\s+i|who\s+i\s+am)\b/.test(q)) {
+    return {
+      paragraphs: [
+        'You are a visitor viewing Swemm Yee Linn’s portfolio! Feel free to ask me about his teaching experience, qualifications, or selected work.',
+      ],
+    }
+  }
+  if (/^(hi|hello|hey|good\s+(morning|afternoon|evening))\b/.test(q)) {
+    return {
+      paragraphs: [
+        'Hello! Welcome to Swemm Yee Linn’s portfolio. Ask me about his teaching experience, qualifications, teaching philosophy, or how to get in touch.',
+      ],
+    }
+  }
+  if (/\b(who\s+are\s+you|are\s+you\s+swemm|what\s+can\s+you\s+do|help)\b/.test(q)) {
+    return {
+      paragraphs: [
+        'I’m Swemm Yee Linn’s AI portfolio assistant. I can answer questions about his English teaching experience, qualifications, teaching philosophy, selected work, and contact or CV details.',
+      ],
+    }
+  }
+  if (/\b(thank|thanks|bye|goodbye)\b/.test(q)) {
+    return {
+      paragraphs: [
+        'You’re very welcome! Feel free to reach out to Swemm anytime if you have teaching enquiries or collaboration ideas.',
+      ],
+      links: [{ label: 'Email Swemm', href: LINKS.email }],
+    }
+  }
+  if (/\b(available|availability|rate|rates|fee|fees|schedule|online|book|hire)\b/.test(q)) {
+    return {
+      paragraphs: [
+        'Swemm welcomes teaching enquiries and collaborations. For availability, class formats, or rates, please reach out directly via email.',
+      ],
+      links: [
+        { label: 'Email Swemm', href: LINKS.email },
+        { label: 'View CV', href: LINKS.cv },
+      ],
+    }
+  }
   if (q.includes('experience') || q.includes('work') || q.includes('school') || q.includes('mercury') || q.includes('teach')) {
     return {
       paragraphs: [
@@ -145,8 +194,8 @@ function getFallbackReply(raw: string): { paragraphs: string[]; links?: ChatLink
   }
   return {
     paragraphs: [
-      'I can help with Swemm’s teaching experience, qualifications (TEFL, Diploma in ELT, B.A. in English), teaching philosophy, selected resources, or contact details.',
-      'Try one of the quick-reply buttons below, or ask a specific question!',
+      'I can only answer questions related to Swemm Yee Linn’s portfolio, teaching experience, qualifications, and selected work—so I prefer to decline unrelated or private questions.',
+      'Try one of the quick-reply buttons below or ask about his teaching background.',
     ],
     links: [
       { label: 'View CV', href: LINKS.cv },
@@ -158,7 +207,8 @@ function getFallbackReply(raw: string): { paragraphs: string[]; links?: ChatLink
 async function fetchGeminiReply(history: ChatMessage[], userText: string): Promise<string | null> {
   const apiKey = (import.meta.env.VITE_GEMINI_API_KEY as string | undefined)?.trim()
   if (!apiKey) return null
-  const model = (import.meta.env.VITE_GEMINI_MODEL as string | undefined)?.trim() || 'gemini-2.5-flash'
+  const configuredModel = (import.meta.env.VITE_GEMINI_MODEL as string | undefined)?.trim() || 'gemini-3.1-flash-lite'
+  const models = Array.from(new Set([configuredModel, 'gemini-3.1-flash-lite', 'gemini-flash-latest']))
 
   const contents = [
     ...history.slice(-6).map(m => ({
@@ -172,22 +222,13 @@ async function fetchGeminiReply(history: ChatMessage[], userText: string): Promi
     systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
     contents,
     generationConfig: {
-      temperature: 0.4,
-      maxOutputTokens: 280,
+      temperature: 0.3,
+      maxOutputTokens: 260,
     },
   }
 
-  const endpoints = apiKey.startsWith('AQ.')
-    ? [
-        `https://aiplatform.googleapis.com/v1/publishers/google/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`,
-        `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`,
-      ]
-    : [
-        `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`,
-        `https://aiplatform.googleapis.com/v1/publishers/google/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`,
-      ]
-
-  for (const url of endpoints) {
+  for (const model of models) {
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`
     try {
       const response = await fetch(url, {
         method: 'POST',
@@ -201,7 +242,7 @@ async function fetchGeminiReply(history: ChatMessage[], userText: string): Promi
       const text = data.candidates?.[0]?.content?.parts?.map(p => p.text ?? '').join('').trim()
       if (text) return text
     } catch {
-      // Try next endpoint or fall back to grounded local response.
+      // Try next model or fall back to grounded local response.
     }
   }
   return null
