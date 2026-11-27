@@ -14,9 +14,20 @@ const resources = [
   { title: 'The Role of Errors', category: 'COLLABORATIVE RESEARCH', kind: 'errors', cover: 'Mistakes\nmake room\nfor growth.', description: 'A collaborative TKT research project on the errors learners make and what those errors can teach us.', detail: 'Created with fellow Teaching Knowledge Test participants, this project explores types of learner errors and their role in language learning and feedback.', note: 'Contribution: collaborative research and resource creation', url: 'https://canva.link/ojfudfw3u3udq7v', link: 'Read the resource' },
   { title: 'My AI Chat Model', category: 'EDUCATIONAL TECHNOLOGY', kind: 'ai', cover: 'A space\nfor better\nquestions.', description: 'A personalised Gemini chat model exploring English teaching, linguistics, literature, and related topics.', detail: 'An exploration of AI-assisted educational support across ELT, linguistics, literature, business English, and child psychology. Responses should be reviewed against reliable teaching sources.', note: 'Platform: Gemini · Personal educational exploration', url: 'https://lnkd.in/g4crRngr', link: 'Explore on Gemini' },
 ]
+type NavSection = 'home' | 'about' | 'work' | 'experience' | 'contact'
+const navItems: { id: NavSection; label: string; isContact?: boolean }[] = [
+  { id: 'home', label: 'Overview' },
+  { id: 'about', label: 'About' },
+  { id: 'work', label: 'Selected work' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'contact', label: 'Let’s connect', isContact: true },
+]
 function BookIcon() { return <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 8c-4-3-8-3-12-2v19c4-1 8-1 12 2 4-3 8-3 12-2V6c-4-1-8-1-12 2Zm0 0v19" stroke="currentColor" strokeWidth="1.5"/><path d="M8 11h4m-4 5h4m8-5h4m-4 5h4" stroke="currentColor"/></svg> }
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const [activeNav, setActiveNav] = useState<NavSection>('home')
+  const [hoveredNav, setHoveredNav] = useState<NavSection | null>(null)
+  const [navIndicator, setNavIndicator] = useState<{ left: number; width: number }>({ left: 0, width: 0 })
   const [approach, setApproach] = useState(0)
   const [selected, setSelected] = useState<number | null>(null)
   const [copied, setCopied] = useState(false)
@@ -25,6 +36,64 @@ function App() {
   const hero = useRef<HTMLDivElement>(null)
   const about = useRef<HTMLElement>(null)
   const contact = useRef<HTMLElement>(null)
+  const navLinkRefs = useRef<Record<NavSection, HTMLAnchorElement | null>>({ home: null, about: null, work: null, experience: null, contact: null })
+  const manualNavUntilRef = useRef(0)
+  const activeNavRef = useRef<NavSection>('home')
+
+  useEffect(() => {
+    const syncIndicator = () => {
+      const target = hoveredNav ?? activeNav
+      const link = navLinkRefs.current[target]
+      if (!link || link.offsetWidth === 0) return
+      setNavIndicator({ left: link.offsetLeft, width: link.offsetWidth })
+    }
+    syncIndicator()
+    window.addEventListener('resize', syncIndicator)
+    document.fonts?.ready.then(syncIndicator)
+    return () => window.removeEventListener('resize', syncIndicator)
+  }, [activeNav, hoveredNav])
+
+  useEffect(() => {
+    let rafId = 0
+    const sectionIds: NavSection[] = ['home', 'about', 'work', 'experience', 'contact']
+    const measure = () => {
+      rafId = 0
+      if (Date.now() < manualNavUntilRef.current) return
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight
+      const ratio = maxScroll > 0 ? window.scrollY / maxScroll : 0
+      let current: NavSection = 'home'
+      if (ratio >= 0.96) {
+        current = 'contact'
+      } else {
+        for (const id of sectionIds) {
+          const el = document.getElementById(id)
+          if (el && el.getBoundingClientRect().top <= 160) current = id
+        }
+      }
+      if (activeNavRef.current !== current) {
+        activeNavRef.current = current
+        setActiveNav(current)
+      }
+    }
+    const onScroll = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(measure)
+    }
+    measure()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll, { passive: true })
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+      if (rafId) window.cancelAnimationFrame(rafId)
+    }
+  }, [])
+
+  useEffect(() => {
+    if (!menuOpen) return
+    const onKeyDown = (e: KeyboardEvent) => { if (e.key === 'Escape') setMenuOpen(false) }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [menuOpen])
 
   useEffect(() => {
     let previousScroll = window.scrollY
@@ -187,11 +256,34 @@ function App() {
     <header className="site-header"><div className="container nav-wrap">
       <a className="brand" href="#home" aria-label="Swemm Yee Linn home"><span className="brand-avatar"><img src="/images/swemm-glasses-hero.png" alt="" width="1136" height="1385"/></span><span>SWEMM YEE LINN<small>ENGLISH LANGUAGE EDUCATOR</small></span></a>
       <button className="menu-toggle" aria-expanded={menuOpen} aria-controls="navigation" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? 'Close' : 'Menu'}</button>
-      <nav id="navigation" className={menuOpen ? 'navigation open' : 'navigation'} aria-label="Main navigation" onClick={() => setMenuOpen(false)}><a href="#home">Overview</a><a href="#about">About</a><a href="#work">Selected work</a><a href="#experience">Experience</a><a className="nav-contact" href="#contact">Let’s connect</a></nav>
+      <nav id="navigation" className={menuOpen ? 'navigation open' : 'navigation'} aria-label="Main navigation" onMouseLeave={() => setHoveredNav(null)}>
+        {navItems.map(item => {
+          const isCurrent = activeNav === item.id
+          const isHighlighted = (hoveredNav ?? activeNav) === item.id
+          return <a
+            key={item.id}
+            ref={el => { navLinkRefs.current[item.id] = el }}
+            href={`#${item.id}`}
+            className={[item.isContact && 'nav-contact', isCurrent && 'active', isHighlighted && 'is-highlighted'].filter(Boolean).join(' ')}
+            aria-current={isCurrent ? 'location' : undefined}
+            onMouseEnter={() => setHoveredNav(item.id)}
+            onFocus={() => setHoveredNav(item.id)}
+            onBlur={() => setHoveredNav(null)}
+            onClick={() => {
+              manualNavUntilRef.current = Date.now() + 850
+              activeNavRef.current = item.id
+              setActiveNav(item.id)
+              setHoveredNav(null)
+              setMenuOpen(false)
+            }}
+          >{item.label}</a>
+        })}
+        <span className="nav-indicator" aria-hidden="true" style={{ width: navIndicator.width, transform: `translate3d(${navIndicator.left}px, 0, 0)`, opacity: navIndicator.width > 0 && (hoveredNav ?? activeNav) !== 'contact' ? 1 : 0 }} />
+      </nav>
     </div></header>
     <main id="main">
-      <div ref={hero} className="hero-backdrop hero-entered"><section id="home" className="hero-section container"><h1 className="hero-wordmark">Swemm Yee Linn</h1>
-        <div className="hero-copy"><p className="eyebrow"><span className="short-line"/> ENGLISH LANGUAGE EDUCATOR</p><p className="hero-intro">I help learners build confidence in English through structured lessons, guided practice, and feedback they can use.</p><div className="hero-location"><span className="location-symbol" aria-hidden="true">⌖</span> Based in Yangon, Myanmar</div></div>
+      <div ref={hero} className="hero-backdrop hero-entered"><section id="home" className="hero-section container">
+        <div className="hero-copy"><p className="eyebrow"><span className="short-line"/> ENGLISH LANGUAGE EDUCATOR</p><h1 className="hero-wordmark">Swemm <em>Yee Linn</em></h1><p className="hero-intro">I help learners build confidence in English through structured lessons, guided practice, and feedback they can use.</p><div className="hero-location"><span className="location-symbol" aria-hidden="true">⌖</span> Based in Yangon, Myanmar</div></div>
         <div className="hero-portrait-wrap" onPointerMove={movePortrait} onPointerLeave={resetPortrait}><img className="hero-cutout hero-glasses" src="/images/swemm-glasses-hero.png" alt="Swemm Yee Linn wearing glasses and a navy suit, adjusting his tie" width="1136" height="1385" fetchPriority="high"/></div>
         <div className="hero-side-actions"><p className="hero-side-label">Selected teaching resources and projects</p><div className="hero-actions"><a className="button primary" href="#work">Explore my teaching work</a><a className="text-link" href={cv} target="_blank" rel="noreferrer">View my CV <span className="tiny-document" aria-hidden="true">▤</span></a></div></div>
       </section>
