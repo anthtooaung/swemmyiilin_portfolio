@@ -47,7 +47,7 @@ Verified portfolio profile of Swemm Yee Linn:
 - Name & Role: Swemm Yee Linn, English Language Educator based in Yangon, Myanmar.
 - Teaching Experience:
   1. Freelance teaching & learner support (2017 — Present, Yangon, Myanmar): supporting matriculation students, monitoring progress, constructive feedback, encouraging responsibility and positive learning habits.
-  2. Assistant Teacher at Mercury Private High School (2023 — 2025, full-time, Yangon, Myanmar): lesson preparation, classroom activities, routines, behaviour management, welcoming classroom environment.
+  2. Assistant Teacher at Mercury Private High School (2023 — 2024, full-time, Yangon, Myanmar): lesson preparation, classroom activities, routines, behaviour management, welcoming classroom environment.
 - Education & Qualifications:
   - Diploma in English Language Teaching, Impact Institute (Ongoing)
   - B.A. in English, Dagon University (2026)
@@ -141,7 +141,7 @@ function getFallbackReply(raw: string): { paragraphs: string[]; links?: ChatLink
     return {
       paragraphs: [
         'Swemm has been teaching English since 2017—starting as a freelance assistant teacher supporting matriculation students in Yangon, Myanmar.',
-        'From 2023 to 2025, he also worked full-time as an Assistant Teacher at Mercury Private High School, supporting lesson preparation, classroom routines, and learner participation.',
+        'From 2023 to 2024, he also worked full-time as an Assistant Teacher at Mercury Private High School, supporting lesson preparation, classroom routines, and learner participation.',
       ],
       links: [{ label: 'View full CV', href: LINKS.cv }],
     }
