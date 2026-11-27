@@ -20,8 +20,45 @@ function App() {
   const [approach, setApproach] = useState(0)
   const [selected, setSelected] = useState<number | null>(null)
   const [copied, setCopied] = useState(false)
+  const [showBackToTop, setShowBackToTop] = useState(false)
   const dialog = useRef<HTMLDialogElement>(null)
   const hero = useRef<HTMLDivElement>(null)
+  const about = useRef<HTMLElement>(null)
+  const contact = useRef<HTMLElement>(null)
+
+  useEffect(() => {
+    let previousScroll = window.scrollY
+    let scrollingUp = false
+    let hideTimer: number | undefined
+    const updateBackToTop = () => {
+      const currentScroll = Math.max(0, window.scrollY)
+      const delta = currentScroll - previousScroll
+      // Ignore tiny movements so the button does not flicker while scrolling.
+      if (Math.abs(delta) >= 6) {
+        scrollingUp = delta < 0
+        previousScroll = currentScroll
+      }
+      const distanceToBottom = document.documentElement.scrollHeight - window.innerHeight - currentScroll
+      const pastIntro = currentScroll > window.innerHeight * 0.6
+      const nearBottom = distanceToBottom <= 160
+      window.clearTimeout(hideTimer)
+      setShowBackToTop(pastIntro && (nearBottom || scrollingUp))
+      if (pastIntro && scrollingUp && !nearBottom) {
+        hideTimer = window.setTimeout(() => {
+          scrollingUp = false
+          setShowBackToTop(false)
+        }, 2000)
+      }
+    }
+    updateBackToTop()
+    window.addEventListener('scroll', updateBackToTop, { passive: true })
+    window.addEventListener('resize', updateBackToTop)
+    return () => {
+      window.clearTimeout(hideTimer)
+      window.removeEventListener('scroll', updateBackToTop)
+      window.removeEventListener('resize', updateBackToTop)
+    }
+  }, [])
 
   useEffect(() => {
     const backdrop = hero.current
@@ -82,15 +119,63 @@ function App() {
       reducedMotion.removeEventListener('change', scheduleUpdate)
     }
   }, [])
+  useEffect(() => {
+    const sections = [about.current, contact.current].filter((section): section is HTMLElement => section !== null)
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    let frame = 0
+    let previousScroll = window.scrollY
+    let direction = 1
+    function updateSections() {
+      frame = 0
+      const delta = window.scrollY - previousScroll
+      if (Math.abs(delta) >= 2) {
+        direction = delta > 0 ? 1 : -1
+        previousScroll = window.scrollY
+      }
+      const headerHeight = document.querySelector('.site-header')?.getBoundingClientRect().height ?? 0
+      sections.forEach(section => {
+        if (reducedMotion.matches) {
+          section.style.removeProperty('--section-reveal')
+          section.style.removeProperty('--section-shift')
+          return
+        }
+        // Measure the stationary section so animated children cannot affect progress.
+        const bounds = section.getBoundingClientRect()
+        const visible = Math.min(bounds.bottom - headerHeight, window.innerHeight - bounds.top)
+        const revealDistance = Math.min(bounds.height * 0.4, (window.innerHeight - headerHeight) * 0.4)
+        const progress = Math.max(0, Math.min(1, visible / Math.max(1, revealDistance)))
+        const eased = progress * progress * (3 - 2 * progress)
+        section.style.setProperty('--section-reveal', String(eased))
+        section.style.setProperty('--section-shift', `${(1 - eased) * 22 * direction}px`)
+      })
+    }
+    function scheduleSections() {
+      if (!frame) frame = window.requestAnimationFrame(updateSections)
+    }
+    updateSections()
+    window.addEventListener('scroll', scheduleSections, { passive: true })
+    window.addEventListener('resize', scheduleSections)
+    reducedMotion.addEventListener('change', scheduleSections)
+    return () => {
+      window.cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', scheduleSections)
+      window.removeEventListener('resize', scheduleSections)
+      reducedMotion.removeEventListener('change', scheduleSections)
+      sections.forEach(section => {
+        section.style.removeProperty('--section-reveal')
+        section.style.removeProperty('--section-shift')
+      })
+    }
+  }, [])
   const resource = selected === null ? null : resources[selected]
   function movePortrait(event: PointerEvent<HTMLDivElement>) {
     if (event.pointerType !== 'mouse' || !window.matchMedia('(prefers-reduced-motion: no-preference) and (hover: hover) and (min-width: 701px)').matches) return
     const bounds = event.currentTarget.getBoundingClientRect()
     const x = Math.max(-1, Math.min(1, (event.clientX - bounds.left) / bounds.width * 2 - 1))
     const y = Math.max(-1, Math.min(1, (event.clientY - bounds.top) / bounds.height * 2 - 1))
-    event.currentTarget.style.setProperty('--portrait-x', `${x * 7}px`)
+    event.currentTarget.style.setProperty('--portrait-x', `${x * 9}px`)
     event.currentTarget.style.setProperty('--portrait-y', `${y * 4}px`)
-    event.currentTarget.style.setProperty('--portrait-turn', `${x * 1.5}deg`)
+    event.currentTarget.style.setProperty('--portrait-turn', `${x * 2.2}deg`)
   }
   function resetPortrait(event: PointerEvent<HTMLDivElement>) {
     for (const key of ['--portrait-x', '--portrait-y', '--portrait-turn']) event.currentTarget.style.removeProperty(key)
@@ -102,16 +187,16 @@ function App() {
     <header className="site-header"><div className="container nav-wrap">
       <a className="brand" href="#home" aria-label="Swemm Yee Linn home"><span className="brand-avatar"><img src="/images/swemm-glasses-hero.png" alt="" width="1136" height="1385"/></span><span>SWEMM YEE LINN<small>ENGLISH LANGUAGE EDUCATOR</small></span></a>
       <button className="menu-toggle" aria-expanded={menuOpen} aria-controls="navigation" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? 'Close' : 'Menu'}</button>
-      <nav id="navigation" className={menuOpen ? 'navigation open' : 'navigation'} aria-label="Main navigation" onClick={() => setMenuOpen(false)}><a href="#home">Home</a><a href="#about">About</a><a href="#work">Selected work</a><a href="#experience">Experience</a><a className="nav-contact" href="#contact">Let’s connect</a></nav>
+      <nav id="navigation" className={menuOpen ? 'navigation open' : 'navigation'} aria-label="Main navigation" onClick={() => setMenuOpen(false)}><a href="#home">Overview</a><a href="#about">About</a><a href="#work">Selected work</a><a href="#experience">Experience</a><a className="nav-contact" href="#contact">Let’s connect</a></nav>
     </div></header>
     <main id="main">
-      <div ref={hero} className="hero-backdrop hero-entered" onPointerMove={movePortrait} onPointerLeave={resetPortrait}><section id="home" className="hero-section container"><h1 className="hero-wordmark">Swemm Yee Linn</h1>
+      <div ref={hero} className="hero-backdrop hero-entered"><section id="home" className="hero-section container"><h1 className="hero-wordmark">Swemm Yee Linn</h1>
         <div className="hero-copy"><p className="eyebrow"><span className="short-line"/> ENGLISH LANGUAGE EDUCATOR</p><p className="hero-intro">I help learners build confidence in English through structured lessons, guided practice, and feedback they can use.</p><div className="hero-location"><span className="location-symbol" aria-hidden="true">⌖</span> Based in Yangon, Myanmar</div></div>
-        <div className="hero-portrait-wrap"><img className="hero-cutout hero-glasses" src="/images/swemm-glasses-hero.png" alt="Swemm Yee Linn wearing glasses and a navy suit, adjusting his tie" width="1136" height="1385" fetchPriority="high"/></div>
+        <div className="hero-portrait-wrap" onPointerMove={movePortrait} onPointerLeave={resetPortrait}><img className="hero-cutout hero-glasses" src="/images/swemm-glasses-hero.png" alt="Swemm Yee Linn wearing glasses and a navy suit, adjusting his tie" width="1136" height="1385" fetchPriority="high"/></div>
         <div className="hero-side-actions"><p className="hero-side-label">Selected teaching resources and projects</p><div className="hero-actions"><a className="button primary" href="#work">Explore my teaching work</a><a className="text-link" href={cv} target="_blank" rel="noreferrer">View my CV <span className="tiny-document" aria-hidden="true">▤</span></a></div></div>
       </section>
       <div className="credentials-strip"><dl className="container credentials"><div><dt>Teaching experience</dt><dd>Since 2017<small>Freelance teaching and learner support</small></dd></div><div><dt>Teaching qualification</dt><dd>120-hour TEFL certificate<small>Teacher Record</small></dd></div><div><dt>Current study</dt><dd>Diploma in English Language Teaching<small>Impact Institute · Ongoing</small></dd></div></dl></div></div>
-      <section id="about" className="section container about-section"><div><p className="eyebrow">ABOUT ME</p><h2>My background in<br/><em>English teaching.</em></h2></div><div className="about-copy"><p className="large-copy">I believe confidence grows when learning feels clear, supportive, and meaningful.</p><p>My teaching journey began in 2017, supporting matriculation students as a freelance assistant teacher. Alongside freelance teaching, I worked as an assistant teacher at Mercury Private High School from 2023 to 2025.</p><p>Today, my interests bring together English language teaching, applied linguistics, and thoughtful uses of educational technology. I continue to learn through training, collaborative research, and developing teaching resources.</p><a className="button experience-button" href="#experience">Explore my experience <span aria-hidden="true">→</span></a></div></section>
+      <section ref={about} id="about" className="about-section"><div className="section container about-layout"><div className="about-heading"><p className="eyebrow">ABOUT ME</p><h2>My background in<br/><em>English teaching.</em></h2></div><div className="about-copy"><p className="large-copy">I believe confidence grows when learning feels clear, supportive, and meaningful.</p><p>My teaching journey began in 2017, supporting matriculation students as a freelance assistant teacher. Alongside freelance teaching, I worked as an assistant teacher at Mercury Private High School from 2023 to 2025.</p><p>Today, my interests bring together English language teaching, applied linguistics, and thoughtful uses of educational technology. I continue to learn through training, collaborative research, and developing teaching resources.</p><a className="button experience-button" href="#experience">Explore my experience <span aria-hidden="true">→</span></a></div></div></section>
       <section className="approach-section"><div className="container approach-layout"><div className="approach-heading"><p className="eyebrow">TEACHING PHILOSOPHY</p><h2>How I support<br/><em>my learners.</em></h2><p>Structure gives learners a starting point.<br/>Support helps them keep going.</p></div><div className="approach-interactive"><div className="approach-tabs" role="tablist" aria-label="Teaching approaches">{approaches.map((item, i) => <button key={item.name} role="tab" id={`tab-${i}`} aria-selected={approach === i} aria-controls="approach-panel" tabIndex={approach === i ? 0 : -1} onClick={() => setApproach(i)} onKeyDown={e => { if (['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(e.key)) { e.preventDefault(); const next = e.key === 'Home' ? 0 : e.key === 'End' ? 2 : (approach + (e.key === 'ArrowRight' ? 1 : 2)) % 3; setApproach(next); document.getElementById(`tab-${next}`)?.focus() } }}>{item.name}</button>)}</div><div id="approach-panel" role="tabpanel" aria-labelledby={`tab-${approach}`} tabIndex={0}><BookIcon/><h3>{approaches[approach].title}</h3><p>{approaches[approach].text}</p><div className="tags">{approaches[approach].tags.map(tag => <span key={tag}>{tag}</span>)}</div></div></div></div></section>
       <section id="work" className="section container selected-work">
         <div className="work-intro"><div><p className="eyebrow">SELECTED WORK</p><h2>Language teaching,<br/><em>in practice.</em></h2></div><p>A selection of resources I’ve developed, research I’ve worked on with colleagues, and tools I’m exploring for English education.</p></div>
@@ -120,23 +205,49 @@ function App() {
           <div className="work-description"><p className="eyebrow">{item.category}</p><h3>{item.title}</h3><p>{item.description}</p><dl className="work-facts"><div><dt>Focus</dt><dd>{i === 0 ? 'Language processing and pronunciation' : i === 1 ? 'Learner errors and constructive feedback' : 'English teaching and related subjects'}</dd></div><div><dt>Format</dt><dd>{i === 0 ? 'Teaching resource' : i === 1 ? 'Collaborative research presentation' : 'Personal AI exploration'}</dd></div></dl><button className="button primary project-details-button" onClick={() => openResource(i)} aria-haspopup="dialog">View project details <span aria-hidden="true">+</span></button></div>
         </article>)}</div>
       </section>
-      <section id="experience" className="career-section"><div className="container">
-        <div className="career-intro"><div><p className="eyebrow">EXPERIENCE & EDUCATION</p><h2>My teaching <em>background.</em></h2></div><a className="button outline" href={cv} target="_blank" rel="noreferrer">View full CV</a></div>
-        <div className="career-layout"><div className="career-timeline"><h3>Teaching experience</h3>
-          <article className="career-role"><div className="career-date">2017 — Present<span>Yangon, Myanmar</span></div><div><h4>Freelance teaching & learner support</h4><p className="career-organisation">Independent practice</p><p>I began by supporting matriculation students as a freelance assistant teacher. My work has focused on helping learners work through difficult material and become more confident in their studies.</p><ul><li>Monitor learning progress and provide constructive feedback.</li><li>Support students with academic challenges through guidance and encouragement.</li><li>Encourage responsibility and positive learning habits.</li></ul></div></article>
-          <article className="career-role"><div className="career-date">2023 — 2025<span>Yangon, Myanmar</span></div><div><h4>Assistant Teacher</h4><p className="career-organisation">Mercury Private High School · Full-time</p><p>I supported lead teachers with lesson preparation and daily classroom activities, helping maintain an organised and supportive learning environment.</p><ul><li>Prepare classroom activities and learning materials with lead teachers.</li><li>Support classroom routines and behaviour management.</li><li>Help students participate in a safe, welcoming classroom.</li></ul></div></article>
-        </div><aside id="education" className="qualification-panel"><p className="eyebrow">CONTINUING TO LEARN</p><h3>Education & training</h3><div className="qualification-item"><span className="qualification-status">2026</span><h4>B.A. in English</h4><p>Dagon University</p></div><div className="qualification-item"><span className="qualification-status active-study">Ongoing</span><h4>Diploma in English Language Teaching</h4><p>Impact Institute</p></div><div className="qualification-item"><span className="qualification-status">Certificate</span><h4>120-Hour TEFL</h4><p>Teacher Record</p></div><div className="qualification-item"><span className="qualification-status">Professional training</span><h4>Pre-CELTA for Teachers</h4><p>Teaching Agency</p></div></aside></div>
+      <section id="experience" className="career-section" aria-labelledby="career-heading"><div className="container">
+        <div className="career-intro">
+          <div><p className="eyebrow">EXPERIENCE & EDUCATION</p><h2 id="career-heading">Rooted in teaching.<br/><em>Always learning.</em></h2></div>
+          <div className="career-intro-copy"><p>From supporting learners in the classroom to continuing my own education, each experience shapes how I teach.</p><a className="text-link" href={cv} target="_blank" rel="noreferrer">View full CV <span className="tiny-document" aria-hidden="true">▤</span></a></div>
+        </div>
+        <div className="career-layout">
+          <div className="career-timeline"><div className="career-column-heading"><h3>Teaching experience</h3><span>Since 2017</span></div>
+            <ol className="career-records">
+              <li className="career-record"><article className="career-role">
+                <div className="career-role-meta"><span className="career-date">2017 — Present</span><span className="career-role-type">Independent practice</span></div>
+                <h4>Freelance teaching<br className="career-title-break"/> & learner support</h4><p className="career-organisation">Yangon, Myanmar</p>
+                <p>I began by supporting matriculation students as a freelance assistant teacher, helping learners work through difficult material and build confidence in their studies.</p>
+                <ul><li>Monitor learning progress and provide constructive feedback.</li><li>Guide students through academic challenges with encouragement.</li><li>Encourage responsibility and positive learning habits.</li></ul>
+              </article></li>
+              <li className="career-record"><article className="career-role">
+                <div className="career-role-meta"><span className="career-date">2023 — 2025</span><span className="career-role-type">Full-time</span></div>
+                <h4>Assistant Teacher</h4><p className="career-organisation">Mercury Private High School <span>· Yangon, Myanmar</span></p>
+                <p>I supported lead teachers with lesson preparation and daily classroom activities, helping maintain an organised and supportive learning environment.</p>
+                <ul><li>Prepare classroom activities and learning materials with lead teachers.</li><li>Support classroom routines and behaviour management.</li><li>Help students participate in a safe, welcoming classroom.</li></ul>
+              </article></li>
+            </ol>
+          </div>
+          <aside id="education" className="qualification-panel" aria-labelledby="education-heading">
+            <div className="qualification-heading"><BookIcon/><p className="eyebrow">CONTINUING TO LEARN</p><h3 id="education-heading">Education<br/>& training</h3><p>Building the knowledge behind<br/>my classroom practice.</p></div>
+            <div className="qualification-item"><span className="qualification-status active-study">Ongoing</span><h4>Diploma in English Language Teaching</h4><p>Impact Institute</p></div>
+            <div className="qualification-item"><span className="qualification-status">2026</span><h4>B.A. in English</h4><p>Dagon University</p></div>
+            <div className="qualification-item"><span className="qualification-status">Certificate</span><h4>120-Hour TEFL</h4><p>Teacher Record</p></div>
+            <div className="qualification-item"><span className="qualification-status">Professional training</span><h4>Pre-CELTA for Teachers</h4><p>Teaching Agency</p></div>
+          </aside>
+        </div>
       </div></section>
-      <section id="contact" className="contact-section container"><p className="eyebrow">CONTACT</p><h2>Teaching enquiries<br/>& <em>collaborations.</em></h2><p>For teaching opportunities, classroom collaborations,<br/>or a conversation about English language learning.</p><a className="contact-email" href={`mailto:${email}`}>{email}</a><div className="contact-actions"><a className="button primary" href={`mailto:${email}`}>Get in touch</a><button className="text-link" onClick={copyEmail}>{copied ? 'Email copied' : 'Copy email address'}</button><span className="sr-only" role="status">{copied ? 'Email address copied to clipboard' : ''}</span></div><div className="contact-flower" aria-hidden="true">✳</div></section>
+      <section ref={contact} id="contact" className="contact-section" aria-labelledby="contact-heading"><div className="container contact-layout">
+        <div className="contact-portrait"><img src="/images/swemm-hero.webp" alt="Swemm Yee Linn in a navy suit with arms crossed" width="1253" height="1253" loading="lazy"/></div>
+        <div className="contact-copy"><p className="eyebrow">LET’S CONNECT</p><h2 id="contact-heading">Teaching enquiries<br/>& <em>collaborations.</em></h2><p>For teaching opportunities, classroom collaborations, or a conversation about English language learning.</p><p className="contact-location">Based in Yangon, Myanmar.</p><a className="contact-email" href={`mailto:${email}`}>{email}</a><div className="contact-actions"><a className="button primary" href={`mailto:${email}`}>Get in touch</a><button className="text-link" onClick={copyEmail}>{copied ? 'Email copied' : 'Copy email address'}</button><span className="sr-only" role="status">{copied ? 'Email address copied to clipboard' : ''}</span></div></div>
+      </div></section>
     </main>
     <footer className="portrait-footer">
       <div className="container footer-main">
-        <div className="footer-portrait" aria-hidden="true"><img src="/images/swemm-hero.webp" alt="" width="1253" height="1253" loading="lazy"/></div>
-        <div className="footer-introduction"><p className="eyebrow">ENGLISH LANGUAGE EDUCATOR</p><a href="#home" className="footer-name">Swemm<br/><em>Yee Linn</em></a><p>Based in Yangon, Myanmar.<br/>For teaching roles and educational collaborations.</p><a className="footer-email" href={`mailto:${email}`}>{email}</a></div>
+        <div className="footer-introduction"><p className="eyebrow">ENGLISH LANGUAGE EDUCATOR</p><a href="#home" className="footer-name"><span className="brand-avatar footer-avatar"><img src="/images/swemm-glasses-hero.png" alt="" width="1136" height="1385" loading="lazy"/></span><span>Swemm <em>Yee Linn</em></span></a><p>Based in Yangon, Myanmar.</p><p className="footer-copyright">© {new Date().getFullYear()} Swemm Yee Linn</p></div>
         <nav className="footer-links" aria-label="Footer navigation"><div><h3>Explore</h3><a href="#about">About me</a><a href="#work">Teaching work</a><a href="#experience">Experience</a></div><div><h3>Connect</h3><a href={linkedin} target="_blank" rel="noreferrer">LinkedIn</a><a href={cv} target="_blank" rel="noreferrer">View my CV</a><a href={`mailto:${email}`}>Email me</a></div></nav>
       </div>
-      <div className="container footer-bottom"><span>© {new Date().getFullYear()} Swemm Yee Linn</span><a href="#home">Back to top</a></div>
     </footer>
+    <a className={showBackToTop ? 'back-to-top is-visible' : 'back-to-top'} aria-hidden={!showBackToTop} tabIndex={showBackToTop ? 0 : -1} href="#home" aria-label="Back to top" title="Back to top"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 14 6-6 6 6" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"/></svg></a>
     <dialog ref={dialog} className="resource-dialog" onClick={e => { if (e.target === e.currentTarget) dialog.current?.close() }} aria-labelledby="resource-dialog-title">{resource && <div className="dialog-content"><button className="dialog-close" aria-label="Close resource details" onClick={() => dialog.current?.close()}>×</button><p className="eyebrow">{resource.category}</p><h2 id="resource-dialog-title">{resource.title}</h2><p>{resource.detail}</p><p className="resource-note">{resource.note}</p>{selected === 0 && <p>The resource is featured through Swemm’s professional profile.</p>}<a className="button primary" href={resource.url} target="_blank" rel="noreferrer">{resource.link}</a></div>}</dialog>
   </>
 }
