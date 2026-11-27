@@ -8,5 +8,6 @@ html{scroll-padding-top:88px}@media(max-width:700px){html{scroll-padding-top:80p
 :root{--ink:#343a42;--muted:#626b75;--paper:#f8f8f6;--green:#454b54;--line:#d9dcdf;color:var(--ink);background:var(--paper);color-scheme:light}
 em{color:#536d82}
 ::selection{background:#dbe3e8;color:#29323a}
+html,body{overflow-x:clip}
 :root{--focus:#58758d}
 button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline-color:#58758d}

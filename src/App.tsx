@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type PointerEvent } from 'react'
+import { PortfolioChatbot } from './components/PortfolioChatbot'
 import './App.css'
 
 const cv = 'https://canva.link/n5wu7x9bei7p7af'
@@ -32,6 +33,7 @@ function App() {
   const [selected, setSelected] = useState<number | null>(null)
   const [copied, setCopied] = useState(false)
   const [showBackToTop, setShowBackToTop] = useState(false)
+  const [chatOpen, setChatOpen] = useState(false)
   const dialog = useRef<HTMLDialogElement>(null)
   const hero = useRef<HTMLDivElement>(null)
   const about = useRef<HTMLElement>(null)
@@ -339,7 +341,8 @@ function App() {
         <nav className="footer-links" aria-label="Footer navigation"><div><h3>Explore</h3><a href="#about">About me</a><a href="#work">Teaching work</a><a href="#experience">Experience</a></div><div><h3>Connect</h3><a href={linkedin} target="_blank" rel="noreferrer">LinkedIn</a><a href={cv} target="_blank" rel="noreferrer">View my CV</a><a href={`mailto:${email}`}>Email me</a></div></nav>
       </div>
     </footer>
-    <a className={showBackToTop ? 'back-to-top is-visible' : 'back-to-top'} aria-hidden={!showBackToTop} tabIndex={showBackToTop ? 0 : -1} href="#home" aria-label="Back to top" title="Back to top"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 14 6-6 6 6" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"/></svg></a>
+    <a className={showBackToTop && !chatOpen ? 'back-to-top is-visible' : 'back-to-top'} aria-hidden={!showBackToTop || chatOpen} tabIndex={showBackToTop && !chatOpen ? 0 : -1} href="#home" aria-label="Back to top" title="Back to top"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 14 6-6 6 6" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"/></svg></a>
+    <PortfolioChatbot open={chatOpen} onOpenChange={setChatOpen} />
     <dialog ref={dialog} className="resource-dialog" onClick={e => { if (e.target === e.currentTarget) dialog.current?.close() }} aria-labelledby="resource-dialog-title">{resource && <div className="dialog-content"><button className="dialog-close" aria-label="Close resource details" onClick={() => dialog.current?.close()}>×</button><p className="eyebrow">{resource.category}</p><h2 id="resource-dialog-title">{resource.title}</h2><p>{resource.detail}</p><p className="resource-note">{resource.note}</p>{selected === 0 && <p>The resource is featured through Swemm’s professional profile.</p>}<a className="button primary" href={resource.url} target="_blank" rel="noreferrer">{resource.link}</a></div>}</dialog>
   </>
 }

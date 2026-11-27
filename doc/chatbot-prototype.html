@@ -1,0 +1,766 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chatbot Prototype — Swemm Yee Linn Portfolio</title>
+  <style>
+    :root {
+      --ink: #343a42;
+      --muted: #626b75;
+      --paper: #f8f8f6;
+      --surface: #ffffff;
+      --slate: #454b54;
+      --slate-dark: #30373f;
+      --accent: #536d82;
+      --accent-soft: #edf1f5;
+      --line: #d9dcdf;
+      --serif: Georgia, 'Times New Roman', serif;
+      --sans: Arial, Helvetica, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--sans);
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.6;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+    button { font: inherit; cursor: pointer; border: 0; color: inherit; }
+    a { color: inherit; }
+    button:focus-visible, a:focus-visible, input:focus-visible {
+      outline: 3px solid #58758d;
+      outline-offset: 3px;
+    }
+
+    /* Minimal portfolio backdrop to preview placement in context */
+    .preview-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      height: 72px;
+      background: rgba(248, 248, 246, 0.97);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(14px);
+    }
+    .preview-header-inner {
+      width: min(1200px, calc(100% - 64px));
+      height: 100%;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .preview-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+    }
+    .preview-brand small {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .preview-badge {
+      font-size: 0.78rem;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid #cbd6df;
+      border-radius: 999px;
+      padding: 5px 12px;
+      white-space: nowrap;
+    }
+
+    .preview-hero {
+      position: relative;
+      min-height: calc(100svh - 72px);
+      background: var(--surface);
+      display: grid;
+      place-items: center;
+      padding: 48px 24px 120px;
+      overflow: clip;
+    }
+    .preview-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(52, 58, 66, 0.055) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(52, 58, 66, 0.055) 1px, transparent 1px);
+      background-size: 40px 40px;
+      -webkit-mask-image: radial-gradient(ellipse 90% 85% at 50% 45%, #000 60%, transparent 100%);
+      mask-image: radial-gradient(ellipse 90% 85% at 50% 45%, #000 60%, transparent 100%);
+    }
+    .preview-card {
+      position: relative;
+      z-index: 1;
+      max-width: 560px;
+      padding: 36px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      box-shadow: 0 12px 32px rgba(38, 50, 59, 0.06);
+    }
+    .preview-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+      margin: 0 0 14px;
+    }
+    .preview-eyebrow::before {
+      content: '';
+      width: 24px;
+      height: 1px;
+      background: var(--accent);
+    }
+    .preview-card h1 {
+      font: 700 clamp(2rem, 3.6vw, 2.8rem)/1.12 var(--serif);
+      letter-spacing: -0.04em;
+      margin: 0 0 14px;
+    }
+    .preview-card h1 em {
+      font-style: italic;
+      font-weight: 700;
+      color: inherit;
+    }
+    .preview-card p {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .preview-notes {
+      margin: 18px 0 0;
+      padding: 16px 0 0 18px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .preview-notes li + li { margin-top: 6px; }
+
+    /* Mock Back-to-Top button showing non-overlapping coordination above launcher */
+    .mock-back-to-top {
+      position: fixed;
+      right: 24px;
+      bottom: 88px;
+      z-index: 30;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: #3c4b57;
+      border: 1px solid #8395a3;
+      color: #f5f8fa;
+      box-shadow: 0 3px 12px rgba(23, 35, 47, 0.16);
+      transition: transform 200ms ease, background-color 200ms ease, opacity 200ms ease;
+    }
+    .mock-back-to-top:hover {
+      transform: translateY(-2px);
+      background: #526b7e;
+    }
+    .mock-back-to-top.is-hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* =====================================================================
+       Portfolio Chatbot Widget (Floating Launcher + Slide-Up Drawer)
+       ===================================================================== */
+    .avatar-circle {
+      position: relative;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex: none;
+      background: #e3e6e4;
+      border: 1px solid #cbd1ce;
+      display: grid;
+      place-items: center;
+      font: 700 0.75rem/1 var(--sans);
+      color: var(--ink);
+    }
+    .avatar-circle img {
+      position: absolute;
+      width: 150%;
+      max-width: none;
+      height: auto;
+      left: 50%;
+      top: 0;
+      transform: translateX(-50%);
+    }
+
+    .chat-launcher {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 40;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 52px;
+      padding: 6px 18px 6px 8px;
+      border-radius: 999px;
+      background: var(--slate-dark);
+      color: #f5f6f3;
+      border: 1px solid #59636d;
+      box-shadow: 0 10px 28px rgba(23, 35, 47, 0.24);
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: transform 220ms cubic-bezier(.22, 1, .36, 1), background-color 200ms ease, box-shadow 200ms ease;
+    }
+    .chat-launcher:hover {
+      transform: translateY(-2px);
+      background: var(--slate);
+      box-shadow: 0 14px 32px rgba(23, 35, 47, 0.3);
+    }
+    .chat-launcher .avatar-circle {
+      width: 38px;
+      height: 38px;
+      border-color: #8395a3;
+    }
+    .chat-launcher-dot {
+      position: absolute;
+      right: 1px;
+      bottom: 1px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #6cc293;
+      border: 2px solid var(--slate-dark);
+    }
+    .chat-launcher-avatar-wrap {
+      position: relative;
+      display: inline-flex;
+    }
+
+    .chat-drawer {
+      position: fixed;
+      right: 24px;
+      bottom: 88px;
+      z-index: 45;
+      width: min(390px, calc(100vw - 32px));
+      height: min(560px, calc(100dvh - 120px));
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid #cfd5da;
+      border-radius: 14px;
+      box-shadow: 0 22px 54px rgba(24, 34, 44, 0.2);
+      overflow: hidden;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(16px) scale(0.97);
+      transform-origin: bottom right;
+      transition:
+        opacity 240ms ease,
+        transform 280ms cubic-bezier(.22, 1, .36, 1),
+        visibility 0s linear 260ms;
+    }
+    .chat-drawer.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+      transition-delay: 0s;
+    }
+
+    .chat-header {
+      flex: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      background: var(--slate-dark);
+      color: #f5f6f3;
+    }
+    .chat-header-info {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+    .chat-header-title {
+      font: 700 0.98rem/1.2 var(--serif);
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .chat-header-sub {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.74rem;
+      color: #c5cfd6;
+      margin-top: 2px;
+    }
+    .chat-status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #6cc293;
+      flex: none;
+    }
+    .chat-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .chat-icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: transparent;
+      color: #d6dde2;
+      display: grid;
+      place-items: center;
+      transition: background-color 160ms ease, color 160ms ease;
+    }
+    .chat-icon-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+    }
+
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: var(--paper);
+    }
+    .chat-msg {
+      max-width: 86%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 0.875rem;
+      line-height: 1.55;
+      animation: msgIn 220ms cubic-bezier(.22, 1, .36, 1) both;
+    }
+    @keyframes msgIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .chat-msg.bot {
+      align-self: flex-start;
+      background: var(--surface);
+      border: 1px solid #dfe3e6;
+      color: var(--ink);
+      border-bottom-left-radius: 4px;
+    }
+    .chat-msg.user {
+      align-self: flex-end;
+      background: var(--slate);
+      color: #fff;
+      border-bottom-right-radius: 4px;
+    }
+    .chat-msg p { margin: 0; }
+    .chat-msg p + p { margin-top: 8px; }
+    .chat-msg-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .chat-msg-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 5px;
+      border: 1px solid #b9c5cf;
+      background: var(--accent-soft);
+      color: #344858;
+      font-size: 0.78rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+    }
+    .chat-msg-link:hover {
+      background: var(--slate);
+      border-color: var(--slate);
+      color: #fff;
+    }
+
+    .chat-typing {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 12px 14px;
+    }
+    .chat-typing span {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #8b96a0;
+      animation: bounce 1.1s infinite ease-in-out;
+    }
+    .chat-typing span:nth-child(2) { animation-delay: 0.15s; }
+    .chat-typing span:nth-child(3) { animation-delay: 0.3s; }
+    @keyframes bounce {
+      0%, 80%, 100% { transform: translateY(0); opacity: 0.45; }
+      40% { transform: translateY(-4px); opacity: 1; }
+    }
+
+    .chat-chips {
+      flex: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 10px 14px;
+      background: var(--surface);
+      border-top: 1px solid #e6e9ec;
+    }
+    .chat-chip {
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid #cfd6dc;
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 0.76rem;
+      transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+    }
+    .chat-chip:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: #263643;
+    }
+
+    .chat-form {
+      flex: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      background: var(--surface);
+      border-top: 1px solid var(--line);
+    }
+    .chat-input {
+      flex: 1;
+      min-width: 0;
+      min-height: 42px;
+      padding: 8px 12px;
+      border: 1px solid #cfd5da;
+      border-radius: 8px;
+      background: var(--paper);
+      color: var(--ink);
+      font: 400 0.875rem/1.4 var(--sans);
+    }
+    .chat-input::placeholder { color: #7b848d; }
+    .chat-send {
+      flex: none;
+      min-width: 42px;
+      min-height: 42px;
+      border-radius: 8px;
+      background: var(--slate);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      transition: background-color 160ms ease, transform 160ms ease;
+    }
+    .chat-send:hover { background: var(--slate-dark); transform: translateY(-1px); }
+
+    @media (max-width: 700px) {
+      .preview-header-inner { width: calc(100% - 32px); }
+      .preview-brand small, .preview-badge { display: none; }
+      .preview-card { padding: 24px 20px; }
+      .mock-back-to-top { right: 16px; bottom: 80px; }
+      .chat-launcher {
+        right: 16px;
+        bottom: 16px;
+        padding: 6px;
+        min-width: 52px;
+        min-height: 52px;
+        justify-content: center;
+      }
+      .chat-launcher-label { display: none; }
+      .chat-drawer {
+        right: 12px;
+        left: 12px;
+        bottom: 76px;
+        width: auto;
+        height: min(74dvh, 540px);
+        transform-origin: bottom center;
+      }
+      .chat-chip { padding: 7px 11px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="preview-header">
+    <div class="preview-header-inner">
+      <div class="preview-brand">
+        <span class="avatar-circle">
+          SY
+          <img src="../public/images/swemm-glasses-hero.png" alt="" onerror="this.remove()" />
+        </span>
+        <span>SWEMM YEE LINN<small>ENGLISH LANGUAGE EDUCATOR</small></span>
+      </div>
+      <span class="preview-badge">Chatbot UI Prototype</span>
+    </div>
+  </header>
+
+  <main class="preview-hero">
+    <section class="preview-card">
+      <p class="preview-eyebrow">INTERACTIVE PROTOTYPE</p>
+      <h1>Swemm <em>Yee Linn</em></h1>
+      <p>
+        This standalone prototype previews how a floating portfolio assistant fits your site's
+        neutral slate &amp; steel-blue design without crowding the hero section.
+      </p>
+      <ul class="preview-notes">
+        <li><strong>Bottom-right launcher:</strong> Always reachable; coordinates cleanly below the Back-to-Top button.</li>
+        <li><strong>Grounded local Q&amp;A:</strong> Try clicking a quick-reply chip or asking about teaching experience, TEFL/Diploma, philosophy, or CV.</li>
+        <li><strong>Ready for Gemini:</strong> Swap the local <code>getBotReply()</code> function with a serverless Gemini proxy whenever you want live AI responses.</li>
+      </ul>
+    </section>
+  </main>
+
+  <!-- Mock Back-to-Top button to demonstrate non-overlapping stack -->
+  <button type="button" id="mockBackToTop" class="mock-back-to-top" aria-label="Back to top preview" title="Back to top (stacked cleanly above chatbot)">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="m6 14 6-6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+  </button>
+
+  <!-- Floating Chatbot Drawer -->
+  <section id="chatDrawer" class="chat-drawer is-open" role="dialog" aria-label="Swemm Yee Linn portfolio assistant" aria-modal="false">
+    <header class="chat-header">
+      <div class="chat-header-info">
+        <span class="avatar-circle">
+          SY
+          <img src="../public/images/swemm-glasses-hero.png" alt="" onerror="this.remove()" />
+        </span>
+        <div>
+          <div class="chat-header-title">Swemm's Assistant</div>
+          <div class="chat-header-sub"><span class="chat-status-dot" aria-hidden="true"></span> Portfolio guide · Instant replies</div>
+        </div>
+      </div>
+      <div class="chat-header-actions">
+        <button type="button" id="chatReset" class="chat-icon-btn" aria-label="Reset conversation" title="Reset conversation">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8m0-5v5h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+        <button type="button" id="chatClose" class="chat-icon-btn" aria-label="Close chat" title="Close chat">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <div id="chatMessages" class="chat-messages" aria-live="polite"></div>
+
+    <div class="chat-chips" aria-label="Suggested questions">
+      <button type="button" class="chat-chip" data-q="Tell me about Swemm's teaching experience">Teaching experience</button>
+      <button type="button" class="chat-chip" data-q="What are Swemm's qualifications?">Qualifications</button>
+      <button type="button" class="chat-chip" data-q="What is Swemm's teaching philosophy?">Philosophy</button>
+      <button type="button" class="chat-chip" data-q="How can I contact Swemm or view his CV?">Contact &amp; CV</button>
+    </div>
+
+    <form id="chatForm" class="chat-form" autocomplete="off">
+      <input id="chatInput" class="chat-input" type="text" placeholder="Ask about experience, TEFL, CV..." aria-label="Type your message" />
+      <button type="submit" class="chat-send" aria-label="Send message">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
+    </form>
+  </section>
+
+  <!-- Floating Launcher Button -->
+  <button type="button" id="chatLauncher" class="chat-launcher" aria-expanded="true" aria-controls="chatDrawer" aria-label="Toggle portfolio assistant">
+    <span class="chat-launcher-avatar-wrap">
+      <span class="avatar-circle">
+        SY
+        <img src="../public/images/swemm-glasses-hero.png" alt="" onerror="this.remove()" />
+      </span>
+      <span class="chat-launcher-dot" aria-hidden="true"></span>
+    </span>
+    <span class="chat-launcher-label">Ask Swemm's AI</span>
+  </button>
+
+  <script>
+    const LINKS = {
+      cv: 'https://canva.link/n5wu7x9bei7p7af',
+      linkedin: 'https://www.linkedin.com/in/swemm-yee-linn-0a3864371',
+      email: 'mailto:swemmyeelinnedu@gmail.com',
+      gemini: 'https://lnkd.in/g4crRngr',
+      errors: 'https://canva.link/ojfudfw3u3udq7v'
+    };
+
+    const drawer = document.getElementById('chatDrawer');
+    const launcher = document.getElementById('chatLauncher');
+    const closeBtn = document.getElementById('chatClose');
+    const resetBtn = document.getElementById('chatReset');
+    const backToTop = document.getElementById('mockBackToTop');
+    const messagesEl = document.getElementById('chatMessages');
+    const form = document.getElementById('chatForm');
+    const input = document.getElementById('chatInput');
+
+    function setOpen(open) {
+      drawer.classList.toggle('is-open', open);
+      launcher.setAttribute('aria-expanded', String(open));
+      backToTop.classList.toggle('is-hidden', open);
+      if (open) setTimeout(() => input.focus(), 180);
+    }
+
+    function addMessage(sender, paragraphs, links = []) {
+      const bubble = document.createElement('div');
+      bubble.className = `chat-msg ${sender}`;
+      paragraphs.forEach(text => {
+        const p = document.createElement('p');
+        p.textContent = text;
+        bubble.appendChild(p);
+      });
+      if (links.length) {
+        const row = document.createElement('div');
+        row.className = 'chat-msg-links';
+        links.forEach(item => {
+          const a = document.createElement('a');
+          a.className = 'chat-msg-link';
+          a.href = item.href;
+          a.textContent = item.label;
+          if (!item.href.startsWith('mailto:')) {
+            a.target = '_blank';
+            a.rel = 'noreferrer';
+          }
+          row.appendChild(a);
+        });
+        bubble.appendChild(row);
+      }
+      messagesEl.appendChild(bubble);
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+    }
+
+    function showGreeting() {
+      messagesEl.innerHTML = '';
+      addMessage('bot', [
+        'Hello! I am Swemm Yee Linn’s portfolio assistant.',
+        'Ask me about his English teaching experience, qualifications, teaching philosophy, resources, or how to get in touch.'
+      ]);
+    }
+
+    function getBotReply(raw) {
+      const q = raw.toLowerCase();
+      if (q.includes('experience') || q.includes('work') || q.includes('school') || q.includes('mercury') || q.includes('teach')) {
+        return {
+          paragraphs: [
+            'Swemm has been teaching English since 2017—starting as a freelance assistant teacher supporting matriculation students in Yangon, Myanmar.',
+            'From 2023 to 2025, he also worked full-time as an Assistant Teacher at Mercury Private High School, supporting lesson preparation, classroom routines, and learner participation.'
+          ],
+          links: [{ label: 'View full CV', href: LINKS.cv }]
+        };
+      }
+      if (q.includes('qualif') || q.includes('education') || q.includes('degree') || q.includes('tefl') || q.includes('diploma') || q.includes('celta') || q.includes('study')) {
+        return {
+          paragraphs: [
+            'Swemm’s qualifications and ongoing studies include:',
+            '• Diploma in English Language Teaching (Impact Institute · Ongoing)\n• B.A. in English (Dagon University · 2026)\n• 120-Hour TEFL Certificate (Teacher Record)\n• Pre-CELTA for Teachers (Teaching Agency)'
+          ],
+          links: [{ label: 'View CV', href: LINKS.cv }, { label: 'LinkedIn', href: LINKS.linkedin }]
+        };
+      }
+      if (q.includes('philosoph') || q.includes('approach') || q.includes('method') || q.includes('style')) {
+        return {
+          paragraphs: [
+            'Swemm’s teaching approach focuses on three pillars: Clear foundations (breaking goals into manageable steps), Thoughtful feedback (treating errors as places to grow), and Purposeful technology (using AI tools thoughtfully to prepare reading and guided practice materials).'
+          ]
+        };
+      }
+      if (q.includes('project') || q.includes('resource') || q.includes('linguist') || q.includes('error') || q.includes('ai') || q.includes('gemini')) {
+        return {
+          paragraphs: [
+            'Swemm’s selected work includes "Linguistics in Language Teaching" (psycholinguistics & pronunciation), "The Role of Errors" (collaborative TKT research), and his personalised Gemini chat model for English teaching and linguistics.'
+          ],
+          links: [
+            { label: 'Explore on Gemini', href: LINKS.gemini },
+            { label: 'Read TKT Research', href: LINKS.errors }
+          ]
+        };
+      }
+      if (q.includes('contact') || q.includes('email') || q.includes('cv') || q.includes('hire') || q.includes('linkedin') || q.includes('where') || q.includes('yangon')) {
+        return {
+          paragraphs: [
+            'Swemm is based in Yangon, Myanmar and welcomes teaching enquiries and collaborations.',
+            'You can reach him at swemmyeelinnedu@gmail.com or view his CV and LinkedIn below.'
+          ],
+          links: [
+            { label: 'Email Swemm', href: LINKS.email },
+            { label: 'View CV', href: LINKS.cv },
+            { label: 'LinkedIn', href: LINKS.linkedin }
+          ]
+        };
+      }
+      return {
+        paragraphs: [
+          'I can help with Swemm’s teaching experience, qualifications (TEFL, Diploma in ELT, B.A. in English), teaching philosophy, selected resources, or contact details.',
+          'Try one of the quick-reply buttons below, or ask a specific question!'
+        ],
+        links: [{ label: 'View CV', href: LINKS.cv }, { label: 'Email Swemm', href: LINKS.email }]
+      };
+    }
+
+    function sendQuery(text) {
+      const trimmed = text.trim();
+      if (!trimmed) return;
+      addMessage('user', [trimmed]);
+      input.value = '';
+
+      const typing = document.createElement('div');
+      typing.className = 'chat-msg bot chat-typing';
+      typing.innerHTML = '<span></span><span></span><span></span>';
+      messagesEl.appendChild(typing);
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+
+      setTimeout(() => {
+        typing.remove();
+        const reply = getBotReply(trimmed);
+        addMessage('bot', reply.paragraphs, reply.links);
+      }, 360);
+    }
+
+    launcher.addEventListener('click', () => setOpen(!drawer.classList.contains('is-open')));
+    closeBtn.addEventListener('click', () => setOpen(false));
+    resetBtn.addEventListener('click', showGreeting);
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && drawer.classList.contains('is-open')) setOpen(false);
+    });
+    document.querySelectorAll('.chat-chip').forEach(btn => {
+      btn.addEventListener('click', () => sendQuery(btn.dataset.q || btn.textContent));
+    });
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      sendQuery(input.value);
+    });
+
+    showGreeting();
+    setOpen(window.innerWidth > 700);
+  </script>
+</body>
+</html>
