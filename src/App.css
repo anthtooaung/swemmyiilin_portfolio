@@ -519,7 +519,8 @@
 .about-copy .large-copy { font-size: 1.3rem; }
 .about-copy > p { color: #4d5660; }
 .about-copy .experience-button { margin-top: 4px; }
-@media (max-width: 1000px) and (min-width: 701px) {
+/* Keep the portrait clear of the text on compact desktops, including 1024px. */
+@media (max-width: 1100px) and (min-width: 701px) {
   .about-layout.container { padding: 56px 0 24px; }
   .about-heading, .about-copy { width: 58%; }
   .about-section::before { inset: 0 0 -20px 0; background-position: 24px bottom; background-size: min(36vw, 310px) auto; }
