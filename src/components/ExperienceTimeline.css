@@ -109,3 +109,14 @@
   .certificate-placeholder { padding: 24px 16px; margin-top: 20px; }
 }
 @media (max-width: 360px) { .certificate-dialog-content { padding: 24px 18px; } }
+
+.role-dialog-meta { margin-top: 8px; color: #536d82; font-size: .875rem; }
+.role-dialog-overview { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--muted); font-size: 1rem; line-height: 1.7; }
+
+/* Anchored role tips float above the document without affecting layout. */
+.role-tooltip { position: fixed; z-index: 60; width: min(340px, calc(100vw - 32px)); padding: 16px 18px; border: 1px solid #59636d; border-radius: 8px; background: #343d46; color: #f5f5ef; box-shadow: 0 8px 24px #17232f33; font-size: .9375rem; line-height: 1.6; }
+.role-tooltip .role-tooltip-place { margin-bottom: 8px; font-size: .8125rem; font-weight: 600; color: #c8d1d8; }
+.role-tooltip::before { content: ''; position: absolute; left: var(--tip-x, 24px); width: 10px; height: 10px; background: #343d46; transform: translateX(-50%) rotate(45deg); }
+.role-tooltip[data-side=above]::before { bottom: -5px; }
+.role-tooltip[data-side=below]::before { top: -5px; }
+@media (prefers-reduced-motion: no-preference) { .role-tooltip { animation: role-tip-enter 150ms ease-out; } @keyframes role-tip-enter { from { opacity: 0; } to { opacity: 1; } } }

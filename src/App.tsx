@@ -32,10 +32,13 @@ function App() {
   const [hoveredNav, setHoveredNav] = useState<NavSection | null>(null)
   const [navIndicator, setNavIndicator] = useState<{ left: number; width: number }>({ left: 0, width: 0 })
   const [approach, setApproach] = useState(0)
+  const [openPrinciple, setOpenPrinciple] = useState<number | null>(0)
   const [selected, setSelected] = useState<number | null>(null)
   const [copied, setCopied] = useState(false)
   const [showBackToTop, setShowBackToTop] = useState(false)
   const [chatOpen, setChatOpen] = useState(false)
+  const menuDialog = useRef<HTMLDialogElement>(null)
+  const menuTrigger = useRef<HTMLButtonElement>(null)
   const dialog = useRef<HTMLDialogElement>(null)
   const hero = useRef<HTMLDivElement>(null)
   const about = useRef<HTMLElement>(null)
@@ -93,10 +96,20 @@ function App() {
   }, [])
 
   useEffect(() => {
-    if (!menuOpen) return
-    const onKeyDown = (e: KeyboardEvent) => { if (e.key === 'Escape') setMenuOpen(false) }
-    window.addEventListener('keydown', onKeyDown)
-    return () => window.removeEventListener('keydown', onKeyDown)
+    if (!menuOpen || !menuDialog.current) return
+    const drawer = menuDialog.current
+    drawer.showModal()
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    const desktop = matchMedia('(min-width: 701px)')
+    const onResize = () => { if (desktop.matches) setMenuOpen(false) }
+    desktop.addEventListener('change', onResize)
+    return () => {
+      drawer.close()
+      document.body.style.overflow = previousOverflow
+      desktop.removeEventListener('change', onResize)
+      if (!desktop.matches) menuTrigger.current?.focus({ preventScroll: true })
+    }
   }, [menuOpen])
 
   useEffect(() => {
@@ -259,7 +272,7 @@ function App() {
     <a className="skip-link" href="#main">Skip to content</a>
     <header className="site-header"><div className="container nav-wrap">
       <a className="brand" href="#home" aria-label="Swemm Yee Linn home"><span className="brand-avatar"><img src="/images/swemm-glasses-hero.png" alt="" width="1136" height="1385"/></span><span>SWEMM YEE LINN<small>ENGLISH LANGUAGE EDUCATOR</small></span></a>
-      <button className="menu-toggle" aria-expanded={menuOpen} aria-controls="navigation" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? 'Close' : 'Menu'}</button>
+      <button ref={menuTrigger} className="menu-toggle" aria-haspopup="dialog" aria-expanded={menuOpen} aria-controls="mobile-navigation" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? 'Close' : 'Menu'}</button>
       <nav id="navigation" className={menuOpen ? 'navigation open' : 'navigation'} aria-label="Main navigation" onMouseLeave={() => setHoveredNav(null)}>
         {navItems.map(item => {
           const isCurrent = activeNav === item.id
@@ -285,6 +298,25 @@ function App() {
         <span className="nav-indicator" aria-hidden="true" style={{ width: navIndicator.width, transform: `translate3d(${navIndicator.left}px, 0, 0)`, opacity: navIndicator.width > 0 && (hoveredNav ?? activeNav) !== 'contact' ? 1 : 0 }} />
       </nav>
     </div></header>
+    <dialog ref={menuDialog} id="mobile-navigation" className="mobile-menu-drawer" aria-labelledby="mobile-menu-title"
+      onCancel={() => setMenuOpen(false)} onClose={() => setMenuOpen(false)}
+      onClick={event => {
+        if (event.target !== event.currentTarget) return
+        const bounds = event.currentTarget.getBoundingClientRect()
+        if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) setMenuOpen(false)
+      }}>
+      <div className="mobile-menu-content">
+        <div className="mobile-menu-heading"><div><h2 id="mobile-menu-title">Swemm Yee Linn</h2><p>English language educator</p></div><button className="mobile-menu-close" aria-label="Close menu" autoFocus onClick={() => setMenuOpen(false)}>×</button></div>
+        <nav className="mobile-menu-links" aria-label="Mobile navigation">{navItems.map(item => <a key={item.id} href={`#${item.id}`} aria-current={activeNav === item.id ? 'location' : undefined} className={item.isContact ? 'mobile-menu-contact' : undefined} onClick={() => {
+          manualNavUntilRef.current = Date.now() + 850
+          activeNavRef.current = item.id
+          setActiveNav(item.id)
+          setHoveredNav(null)
+          setMenuOpen(false)
+        }}>{item.label}</a>)}</nav>
+        <div className="mobile-menu-footer"><p>Based in Yangon, Myanmar</p><a href={`mailto:${email}`}>{email}</a></div>
+      </div>
+    </dialog>
     <main id="main">
       <div ref={hero} className="hero-backdrop hero-entered"><section id="home" className="hero-section container">
         <div className="hero-copy"><p className="eyebrow"><span className="short-line"/> ENGLISH LANGUAGE EDUCATOR</p><h1 className="hero-wordmark">Swemm <em>Yee Linn</em></h1><p className="hero-intro">I help learners build confidence in English through structured lessons, guided practice, and feedback they can use.</p><div className="hero-location"><span className="location-symbol" aria-hidden="true">⌖</span> Based in Yangon, Myanmar</div></div>
@@ -293,7 +325,7 @@ function App() {
       </section>
       <div className="credentials-strip"><dl className="container credentials"><div><dt>Teaching experience</dt><dd><span className="credential-full">Since 2017</span><span className="credential-mobile">Since 2017</span><small>Freelance teaching and learner support</small></dd></div><div><dt><span className="credential-full">Teaching qualification</span><span className="credential-mobile">TEFL certificate</span></dt><dd><span className="credential-full">120-hour TEFL certificate</span><span className="credential-mobile">120 hours</span><small>Teacher Record</small></dd></div><div><dt><span className="credential-full">Current study</span><span className="credential-mobile">English language teaching</span></dt><dd><span className="credential-full">Diploma in English Language Teaching</span><span className="credential-mobile">Diploma · ongoing</span><small>Impact Institute · Ongoing</small></dd></div></dl></div></div>
       <section ref={about} id="about" className="about-section"><div className="section container about-layout"><div className="about-heading"><p className="eyebrow">ABOUT ME</p><h2>My background in<br/><em>English teaching.</em></h2></div><div className="about-copy"><p className="large-copy">I believe confidence grows when learning feels clear, supportive, and meaningful.</p><p>My teaching journey began in 2017, supporting matriculation students as a freelance assistant teacher. Alongside freelance teaching, I worked as an assistant teacher at Mercury Private High School from 2023 to 2024.</p><p>Today, my interests bring together English language teaching, applied linguistics, and thoughtful uses of educational technology. I continue to learn through training, collaborative research, and developing teaching resources.</p><a className="button experience-button" href="#experience">Explore my experience <span aria-hidden="true">→</span></a></div></div></section>
-      <section className="approach-section"><div className="container approach-layout"><div className="approach-heading"><p className="eyebrow">TEACHING PHILOSOPHY</p><h2>How I support<br/><em>my learners.</em></h2><p>Structure gives learners a starting point.<br/>Support helps them keep going.</p></div><div className="approach-interactive"><div className="approach-tabs" role="tablist" aria-label="Teaching approaches">{approaches.map((item, i) => <button key={item.name} role="tab" id={`tab-${i}`} aria-selected={approach === i} aria-controls="approach-panel" tabIndex={approach === i ? 0 : -1} onClick={() => setApproach(i)} onKeyDown={e => { if (['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(e.key)) { e.preventDefault(); const next = e.key === 'Home' ? 0 : e.key === 'End' ? 2 : (approach + (e.key === 'ArrowRight' ? 1 : 2)) % 3; setApproach(next); document.getElementById(`tab-${next}`)?.focus() } }}>{item.name}</button>)}</div><div id="approach-panel" role="tabpanel" aria-labelledby={`tab-${approach}`} tabIndex={0}><BookIcon/><h3>{approaches[approach].title}</h3><p>{approaches[approach].text}</p><div className="tags">{approaches[approach].tags.map(tag => <span key={tag}>{tag}</span>)}</div></div></div><div className="lesson-notes">{approaches.map((item, index) => <details key={item.name} name="teaching-principles" open={index === 0}><summary>{item.name}</summary><article><h3>{item.title}</h3><p>{item.text}</p></article></details>)}</div></div></section>
+      <section className="approach-section"><div className="container approach-layout"><div className="approach-heading"><p className="eyebrow">TEACHING PHILOSOPHY</p><h2>How I support<br/><em>my learners.</em></h2><p>Structure gives learners a starting point.<br/>Support helps them keep going.</p></div><div className="approach-interactive"><div className="approach-tabs" role="tablist" aria-label="Teaching approaches">{approaches.map((item, i) => <button key={item.name} role="tab" id={`tab-${i}`} aria-selected={approach === i} aria-controls="approach-panel" tabIndex={approach === i ? 0 : -1} onClick={() => setApproach(i)} onKeyDown={e => { if (['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(e.key)) { e.preventDefault(); const next = e.key === 'Home' ? 0 : e.key === 'End' ? 2 : (approach + (e.key === 'ArrowRight' ? 1 : 2)) % 3; setApproach(next); document.getElementById(`tab-${next}`)?.focus() } }}>{item.name}</button>)}</div><div id="approach-panel" role="tabpanel" aria-labelledby={`tab-${approach}`} tabIndex={0}><BookIcon/><h3>{approaches[approach].title}</h3><p>{approaches[approach].text}</p><div className="tags">{approaches[approach].tags.map(tag => <span key={tag}>{tag}</span>)}</div></div></div><div className="lesson-notes">{approaches.map((item, index) => <div className="lesson-item" key={item.name}><h3 className="lesson-question"><button className="lesson-toggle" id={`principle-toggle-${index}`} aria-expanded={openPrinciple === index} aria-controls={`principle-panel-${index}`} onClick={() => setOpenPrinciple(current => current === index ? null : index)}>{item.name}</button></h3><div className={`lesson-panel${openPrinciple === index ? ' is-open' : ''}`} id={`principle-panel-${index}`} role="region" aria-labelledby={`principle-toggle-${index}`} aria-hidden={openPrinciple !== index} inert={openPrinciple !== index}><div className="lesson-panel-inner"><article><h3>{item.title}</h3><p>{item.text}</p></article></div></div></div>)}</div></div></section>
       <section id="work" className="section container selected-work">
         <div className="work-intro"><div><p className="eyebrow">SELECTED WORK</p><h2>Language teaching,<br/><em>in practice.</em></h2></div><p>A selection of resources I’ve developed, research I’ve worked on with colleagues, and tools I’m exploring for English education.</p></div>
         <div className="work-list">{resources.map((item, i) => <article className="work-entry" key={item.title}>

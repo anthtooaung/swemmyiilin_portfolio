@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import './ExperienceTimeline.css'
 
 const roles = [
@@ -25,28 +26,60 @@ const qualifications: Qualification[] = [
 
 function RoleOverview({ role, index }: { role: typeof roles[number]; index: number }) {
   const [open, setOpen] = useState(false)
+  const trigger = useRef<HTMLButtonElement>(null)
+  const tip = useRef<HTMLDivElement>(null)
   const pinned = useRef(false)
-  const intro = useRef<HTMLDivElement>(null)
-  useEffect(() => {
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const cancelClose = () => { if (closeTimer.current) clearTimeout(closeTimer.current) }
+  const close = () => { cancelClose(); pinned.current = false; setOpen(false) }
+  const leave = () => {
+    cancelClose()
+    if (!pinned.current && !trigger.current?.matches(':focus-visible')) closeTimer.current = setTimeout(() => setOpen(false), 140)
+  }
+  useLayoutEffect(() => {
     if (!open) return
-    const close = () => { pinned.current = false; setOpen(false) }
-    const outside = (event: PointerEvent) => { if (!intro.current?.contains(event.target as Node)) close() }
+    const position = () => {
+      if (!trigger.current || !tip.current) return
+      const anchor = trigger.current.getBoundingClientRect()
+      const popup = tip.current
+      const width = popup.offsetWidth
+      const height = popup.offsetHeight
+      const left = Math.max(16, Math.min(anchor.left, document.documentElement.clientWidth - width - 16))
+      const above = anchor.top >= height + 24
+      const top = above ? anchor.top - height - 10 : anchor.bottom + 10
+      popup.style.left = `${left}px`
+      popup.style.top = `${Math.max(12, Math.min(top, innerHeight - height - 12))}px`
+      popup.style.setProperty('--tip-x', `${Math.max(14, Math.min(width - 14, anchor.left + Math.min(anchor.width / 2, 36) - left))}px`)
+      popup.dataset.side = above ? 'above' : 'below'
+    }
+    position()
+    window.addEventListener('scroll', position, true)
+    window.addEventListener('resize', position)
+    const outside = (event: PointerEvent) => {
+      if (!trigger.current?.contains(event.target as Node) && !tip.current?.contains(event.target as Node)) close()
+    }
     const escape = (event: KeyboardEvent) => { if (event.key === 'Escape') close() }
     document.addEventListener('pointerdown', outside)
     document.addEventListener('keydown', escape)
-    return () => { document.removeEventListener('pointerdown', outside); document.removeEventListener('keydown', escape) }
+    return () => {
+      window.removeEventListener('scroll', position, true)
+      window.removeEventListener('resize', position)
+      document.removeEventListener('pointerdown', outside)
+      document.removeEventListener('keydown', escape)
+      cancelClose()
+    }
   }, [open])
-  return <div ref={intro} className="experience-role-intro"
-    onPointerLeave={event => { if (event.pointerType === 'mouse' && !pinned.current && !intro.current?.querySelector(':focus-visible')) setOpen(false) }}
-    onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) { pinned.current = false; setOpen(false) } }}>
-    <h4><button className="experience-role-title" aria-expanded={open} aria-controls={`role-overview-${index}`}
-      onPointerEnter={event => { if (event.pointerType === 'mouse') setOpen(true) }}
+  return <div className="experience-role-intro">
+    <h4><button ref={trigger} className="experience-role-title" aria-expanded={open} aria-controls={`role-overview-${index}`} aria-describedby={open ? `role-overview-${index}` : undefined}
+      onPointerEnter={event => { if (event.pointerType === 'mouse') { cancelClose(); setOpen(true) } }}
+      onPointerLeave={event => { if (event.pointerType === 'mouse') leave() }}
       onFocus={event => { if (event.currentTarget.matches(':focus-visible')) setOpen(true) }}
-      onClick={() => { pinned.current = !pinned.current; setOpen(pinned.current) }}>{role.title}</button></h4>
+      onBlur={close}
+      onClick={() => { cancelClose(); pinned.current = !pinned.current; setOpen(pinned.current) }}>{role.title}</button></h4>
     <p className="experience-org">{role.organisation}</p>
-    <div id={`role-overview-${index}`} className="experience-overview" hidden={!open}>
-      <p className="experience-place">Yangon, Myanmar</p><p>{role.overview}</p>
-    </div>
+    {open && createPortal(<div ref={tip} id={`role-overview-${index}`} role="tooltip" className="role-tooltip" onPointerEnter={cancelClose} onPointerLeave={leave}>
+      <p className="role-tooltip-place">{role.date} · Yangon, Myanmar</p><p>{role.overview}</p>
+    </div>, document.body)}
   </div>
 }
 
@@ -122,7 +155,12 @@ export function ExperienceTimeline({ cv }: { cv: string }) {
         <span className="certificate-action">View certificate <span aria-hidden="true">▤</span></span>
       </button></li>)}
     </ul></aside></div>
-    <dialog ref={certificateDialog} className="certificate-dialog" aria-labelledby="certificate-heading" onCancel={() => setCertificate(null)} onClose={() => setCertificate(null)}>
+    <dialog ref={certificateDialog} className="certificate-dialog" aria-labelledby="certificate-heading"
+      onClick={event => {
+        if (event.target !== event.currentTarget) return
+        const bounds = event.currentTarget.getBoundingClientRect()
+        if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) setCertificate(null)
+      }} onCancel={() => setCertificate(null)} onClose={() => setCertificate(null)}>
       {certificate && <div className="certificate-dialog-content">
         <button className="certificate-close" aria-label="Close certificate" autoFocus onClick={() => setCertificate(null)}>×</button>
         <p className="eyebrow">EDUCATION & TRAINING</p><h3 id="certificate-heading">{certificate.title}</h3>

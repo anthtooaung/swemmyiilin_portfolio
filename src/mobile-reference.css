@@ -37,21 +37,24 @@
   .approach-heading .eyebrow { color: #536d82; }
   .approach-heading > p:last-child, .approach-interactive { display: none; }
   .lesson-notes { display: block; border-block: 1px solid #b7c2c9; }
-  .lesson-notes details + details { border-top: 1px solid #c8d0d5; }
-  .lesson-notes summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; cursor: pointer; list-style: none; padding: 16px 0; font: 600 1.2rem/1.3 var(--serif); }
-  .lesson-notes summary::-webkit-details-marker { display: none; }
-  .lesson-notes summary::after { content: ''; flex: none; width: 9px; height: 9px; margin-right: 7px; border: solid #566978; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
-  .lesson-notes details[open] summary::after { transform: rotate(225deg); }
-  .lesson-notes summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+  .lesson-notes .lesson-item + .lesson-item { border-top: 1px solid #c8d0d5; }
+  .lesson-notes .lesson-toggle { display: flex; align-items: center; justify-content: space-between; gap: 16px; cursor: pointer; list-style: none; padding: 16px 0; font: 600 1.2rem/1.3 var(--serif); }
+  .lesson-notes .lesson-toggle::-webkit-details-marker { display: none; }
+  .lesson-notes .lesson-toggle::after { content: ''; flex: none; width: 9px; height: 9px; margin-right: 7px; border: solid #566978; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+  .lesson-notes .lesson-toggle[aria-expanded=true]::after { transform: rotate(225deg); }
+  .lesson-notes .lesson-toggle:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
   .lesson-notes article { border-left: 2px solid #91a3af; padding-left: 14px; margin-bottom: 20px; }
   .lesson-notes h3 { font: italic 1.25rem/1.25 var(--serif); margin-bottom: 10px; }
   .lesson-notes p { font-size: 1rem; line-height: 1.6; color: var(--muted); }
   #work .work-list { display: grid; gap: 14px; border: 0; }
-  #work .work-entry { display: block; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 20px 18px 12px; }
+  #work .work-entry { display: block; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 20px 18px 18px; }
   #work .work-cover, #work .work-facts { display: none; }
   #work .work-description h3 { font: 600 1.5rem/1.15 var(--serif); margin: 8px 0 10px; }
-  #work .project-details-button { width: auto; justify-content: flex-start; padding: 8px 0; margin-top: 8px; border: 0; background: transparent; color: #405969; font-size: .875rem; min-height: 44px; box-shadow: none; }
-  #work .project-details-button:hover { text-decoration: underline; }
+  #work .project-details-button { width: 100%; justify-content: space-between; gap: 16px; padding: 12px 16px; margin-top: 20px; border: 1px solid #454b54; border-radius: 6px; background: #454b54; color: #fff; font-size: .9375rem; font-weight: 600; min-height: 48px; box-shadow: 0 2px 3px #26323b10; }
+  #work .project-details-button > span { color: inherit; font-size: 1.25rem; }
+  #work .project-details-button:hover { background: #30373f; border-color: #30373f; text-decoration: none; }
+  #work .project-details-button:active { background: #25303a; transform: translateY(1px); }
+  #work .project-details-button:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
   .experience-education { background: var(--paper); color: var(--ink); padding: 12px 0 0; border-radius: 0; }
   .experience-education > h3 { font-size: 1.9rem; font-weight: 600; }
   .experience-education ul { display: block; }
@@ -72,4 +75,54 @@
   .dialog-content > .eyebrow { padding-right: 36px; }
   .dialog-close { top: 12px; right: 12px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; line-height: 1; font-size: 1.6rem; border: 1px solid transparent; border-radius: 50%; }
   .dialog-close:hover, .dialog-close:active { border-color: #d9dfe3; background: #edf0f2; }
+}
+
+/* Mobile contact composition from the reference, in the portfolio palette. */
+@media (max-width: 700px) {
+  #contact .contact-layout { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); gap: 0 16px; padding-bottom: 36px; }
+  #contact .contact-copy { display: contents; }
+  #contact .contact-copy > * { grid-column: 1 / -1; }
+  #contact .contact-copy > .eyebrow { grid-row: 1; margin: 0 0 10px; }
+  #contact .contact-copy h2 { grid-row: 2; margin: 0 0 22px; font-size: clamp(1.7rem, 7vw, 2.4rem); line-height: 1.12; }
+  #contact .contact-portrait { display: block; grid-column: 1; grid-row: 3; width: 100%; margin: 0; align-self: center; opacity: 1; transform: none; }
+  #contact .contact-portrait img { width: 100%; height: auto; max-height: 260px; margin: 0; object-fit: contain; }
+  #contact .contact-copy > h2 + p { grid-column: 2; grid-row: 3; align-self: center; margin: 0; max-width: none; font-size: 1rem; line-height: 1.55; text-align: right; }
+  #contact .contact-copy .contact-location { margin-top: 18px; font-size: .875rem; }
+  #contact .contact-email { justify-self: start; margin-top: 14px; font-size: clamp(1rem, 4.6vw, 1.4rem); }
+  #contact .contact-actions { margin-top: 22px; gap: 12px 20px; }
+}
+
+/* Animate both expansion and collapse without hiding the panel mid-transition. */
+.lesson-question { margin: 0; }
+.lesson-toggle { width: 100%; text-align: left; background: transparent; color: inherit; }
+.lesson-panel { display: grid; grid-template-rows: 0fr; opacity: 0; visibility: hidden; transition: grid-template-rows 320ms cubic-bezier(.22, 1, .36, 1), opacity 220ms ease, visibility 0s linear 320ms; }
+.lesson-panel.is-open { grid-template-rows: 1fr; opacity: 1; visibility: visible; transition-delay: 0s; }
+.lesson-panel-inner { min-height: 0; overflow: hidden; }
+.lesson-toggle::after { transition: transform 280ms ease; }
+@media (max-width: 700px) { .lesson-notes .lesson-question { margin: 0; font: inherit; } }
+@media (prefers-reduced-motion: reduce) { .lesson-panel, .lesson-toggle::after { transition: none; } }
+
+/* A modal right-hand navigation drawer for phones. */
+.mobile-menu-drawer { position: fixed; inset: 0 0 0 auto; width: min(340px, 86vw); max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; border-left: 1px solid var(--line); background: var(--paper); color: var(--ink); box-shadow: -16px 0 48px #17232f26; }
+.mobile-menu-drawer::backdrop { background: #17232f80; }
+.mobile-menu-content { display: flex; flex-direction: column; min-height: 100%; padding: max(20px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom)); }
+.mobile-menu-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
+.mobile-menu-heading h2 { font: 600 .73rem/1.5 Arial, Helvetica, sans-serif; text-transform: uppercase; letter-spacing: .1em; margin: 8px 0 6px; }
+.mobile-menu-heading p { color: var(--muted); font-size: .875rem; }
+.mobile-menu-close { flex: none; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; font-size: 1.7rem; line-height: 1; border: 1px solid transparent; border-radius: 50%; background: transparent; }
+.mobile-menu-close:hover, .mobile-menu-close:active { background: #e9ecee; border-color: var(--line); }
+.mobile-menu-links { display: flex; flex-direction: column; gap: 8px; padding-block: 24px; }
+.mobile-menu-links a { position: relative; display: flex; align-items: center; min-height: 48px; padding: 12px 4px; border: 0; border-bottom: 1px solid transparent; border-radius: 0; color: var(--muted); font-size: .875rem; transition: color 180ms ease, border-color 180ms ease, background-color 180ms ease; }
+.mobile-menu-links a:hover, .mobile-menu-links a[aria-current=location] { color: var(--ink); border-bottom-color: var(--focus); }
+.mobile-menu-links a[aria-current=location] { font-weight: 500; }
+.mobile-menu-links .mobile-menu-contact { justify-content: center; margin-top: 16px; padding: 12px 16px; border: 1px solid #aab2b8; border-radius: 3px; color: var(--ink); }
+.mobile-menu-links .mobile-menu-contact:hover, .mobile-menu-links .mobile-menu-contact[aria-current=location] { background: var(--green); border-color: var(--green); color: #fff; }
+.mobile-menu-footer { margin-top: auto; padding-top: 24px; border-top: 1px solid var(--line); color: var(--muted); font-size: .875rem; }
+.mobile-menu-footer a { display: inline-block; padding-top: 10px; overflow-wrap: anywhere; }
+@media (max-width: 700px) { .site-header .navigation, .site-header .navigation.open { display: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .mobile-menu-drawer[open] { animation: mobile-menu-enter 280ms cubic-bezier(.22, 1, .36, 1); }
+  .mobile-menu-drawer[open]::backdrop { animation: mobile-menu-dim 220ms ease-out; }
+  @keyframes mobile-menu-enter { from { transform: translateX(100%); } to { transform: translateX(0); } }
+  @keyframes mobile-menu-dim { from { opacity: 0; } to { opacity: 1; } }
 }
