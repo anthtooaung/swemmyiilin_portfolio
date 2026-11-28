@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Swemm Yee Linn · Living Travel to Blended Commitment Box</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <style>
+      :root {
+        font-family: Arial, Helvetica, sans-serif;
+        --ink: #343a42;
+        --muted: #626b75;
+        --paper: #f8f8f6;
+        --surface: #e9ecee;
+        --accent: #536d82;
+        --accent-rule: #91a3af;
+        --line: #cfd4d8;
+        --lead: #30373f;
+        --serif: Georgia, 'Times New Roman', serif;
+        color: var(--ink);
+        background: var(--paper);
+        font-size: 16px;
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      * { box-sizing: border-box; }
+      html, body { margin: 0; overflow-x: clip; }
+      h1, h2, h3, p, figure { margin: 0; }
+      h1, h2, h3 { font-family: var(--serif); font-weight: 700; }
+      em { font-style: italic; font-weight: 700; color: var(--accent); }
+      img { display: block; max-width: 100%; }
+
+      .container {
+        width: min(1200px, calc(100% - 64px));
+        margin-inline: auto;
+      }
+
+      /* Sticky top bar with live morph status */
+      .proto-bar {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        background: rgba(48, 55, 63, 0.96);
+        color: #f5f6f3;
+        border-bottom: 1px solid #454f59;
+        backdrop-filter: blur(12px);
+      }
+      .proto-bar-inner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px 20px;
+        padding-block: 12px;
+      }
+      .proto-title {
+        font-size: 0.78rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: #c6d0d8;
+        font-weight: 600;
+      }
+      .proto-status {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 0.8rem;
+        color: #d6dde3;
+      }
+      .status-pill {
+        padding: 4px 11px;
+        border-radius: 999px;
+        background: rgba(167, 187, 202, 0.18);
+        color: #e4edf3;
+        font-weight: 600;
+        font-size: 0.74rem;
+        letter-spacing: 0.04em;
+        transition: background-color 220ms ease, color 220ms ease;
+      }
+      .status-pill.is-docked {
+        background: #f8f8f6;
+        color: var(--ink);
+      }
+
+      /* Contextual note strip */
+      .proto-note {
+        background: #f2f4f5;
+        border-bottom: 1px solid var(--line);
+        padding-block: 13px;
+        font-size: 0.86rem;
+        color: var(--muted);
+      }
+      .proto-note strong { color: var(--ink); }
+
+      /* Section canvas with subtle graph-paper grid */
+      .approach-section {
+        position: relative;
+        overflow: clip;
+        padding-block: 84px 110px;
+        background-color: var(--surface);
+        background-image:
+          linear-gradient(to right, rgba(52, 58, 66, 0.045) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(52, 58, 66, 0.045) 1px, transparent 1px);
+        background-size: 40px 40px;
+        /* Driven smoothly 0 -> 1 as the traveling image docks into My Commitment */
+        --dock: 0;
+      }
+
+      .eyebrow {
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 0.75rem;
+        letter-spacing: 0.15em;
+        font-weight: 600;
+        color: var(--accent);
+        text-transform: uppercase;
+      }
+      .section-title {
+        font-size: clamp(2.3rem, 3.7vw, 3.4rem);
+        letter-spacing: -0.04em;
+        line-height: 1.1;
+        margin: 18px 0 20px;
+        color: var(--ink);
+      }
+      .approach-lead {
+        color: var(--muted);
+        font-size: 0.96rem;
+        line-height: 1.78;
+        max-width: 38ch;
+      }
+
+      /* ==========================================================
+         UNIFIED 2-ROW, 2-COLUMN GRID
+         - Col 1, Row 1: Heading + Lead (top)
+         - Col 2, Row 1: Pillars 01–05
+         - Col 1–2, Row 2: Full-width Blended Commitment Box
+         - Col 1, Rows 1–2: Sticky Traveling Image Rail that starts
+           under the lead and lands directly in the left photo slot
+           of the Commitment Box!
+         ========================================================== */
+      .approach-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+        grid-template-rows: auto auto;
+        column-gap: clamp(40px, 6vw, 84px);
+        row-gap: 56px;
+        align-items: start;
+      }
+
+      /* Left column wrapper spanning both rows so sticky travels all the way into Row 2 */
+      .left-travel-column {
+        grid-column: 1;
+        grid-row: 1 / 3;
+        align-self: stretch;
+        display: flex;
+        flex-direction: column;
+        position: relative;
+        z-index: 3;
+        pointer-events: none;
+      }
+      .approach-heading-copy {
+        pointer-events: auto;
+        padding-bottom: 28px;
+      }
+
+      .travel-rail {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+      }
+      .travel-sticky {
+        position: sticky;
+        top: 120px;
+      }
+
+      /* State 0: Living, unboxed elliptical classroom backdrop */
+      @keyframes livingBreath {
+        0% { transform: scale(1.01) translate3d(0, 0, 0); }
+        50% { transform: scale(1.05) translate3d(-5px, -3px, 0); }
+        100% { transform: scale(1.01) translate3d(0, 0, 0); }
+      }
+      .living-traveler {
+        position: relative;
+        height: 255px;
+        width: 100%;
+        opacity: calc(1 - var(--dock));
+        transform: scale(calc(1 + var(--dock) * 0.02));
+        transition: opacity 220ms linear;
+        -webkit-mask-image: radial-gradient(ellipse 68% 66% at 48% 50%, #000 28%, rgba(0, 0, 0, 0.72) 54%, rgba(0, 0, 0, 0.22) 76%, transparent 98%);
+        mask-image: radial-gradient(ellipse 68% 66% at 48% 50%, #000 28%, rgba(0, 0, 0, 0.72) 54%, rgba(0, 0, 0, 0.22) 76%, transparent 98%);
+      }
+      .living-traveler img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 56%;
+        mix-blend-mode: multiply;
+        opacity: 0.88;
+        filter: saturate(0.76) contrast(0.98) brightness(1.04);
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .living-traveler img {
+          animation: livingBreath 18s ease-in-out infinite;
+        }
+      }
+
+      /* Right column, Row 1: Pillars 01–05 */
+      .approach-pillars {
+        grid-column: 2;
+        grid-row: 1;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        border-top: 1px solid var(--line);
+      }
+      .approach-pillar {
+        display: grid;
+        grid-template-columns: 38px minmax(0, 1fr);
+        gap: 16px;
+        padding: 24px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .approach-pillar-num {
+        font-size: 0.76rem;
+        letter-spacing: 0.1em;
+        font-weight: 600;
+        color: var(--accent);
+        padding-top: 4px;
+      }
+      .approach-pillar-body h3 {
+        font-size: 1.18rem;
+        line-height: 1.3;
+        letter-spacing: -0.015em;
+        color: var(--ink);
+        margin-bottom: 6px;
+      }
+      .approach-pillar-body p {
+        font-size: 0.93rem;
+        line-height: 1.72;
+        color: var(--muted);
+        max-width: 56ch;
+      }
+
+      /* ==========================================================
+         ROW 2 (FULL WIDTH): DOCKED BLENDED COMMITMENT BOX
+         Matches the exact Selected Work card style:
+         - Single rounded box with subtle border + #f1f3f4 surface
+         - Classroom photo on the left fading smoothly into the right
+         - My Commitment typography cleanly on the solid right surface
+         ========================================================== */
+      .commitment-dock-panel {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        display: grid;
+        grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+        column-gap: clamp(40px, 6vw, 84px);
+        align-items: center;
+        min-height: 255px;
+        border-radius: 14px;
+        border: 1px solid rgba(213, 218, 220, var(--dock));
+        background: rgba(241, 243, 244, var(--dock));
+        box-shadow: 0 8px 26px rgba(48, 55, 63, calc(var(--dock) * 0.05));
+        transition:
+          background-color 260ms ease,
+          border-color 260ms ease,
+          box-shadow 260ms ease;
+      }
+
+      /* Docked left photo fading horizontally rightward into #f1f3f4 */
+      .dock-photo-blend {
+        position: absolute;
+        inset: 0 auto 0 0;
+        width: 45%;
+        pointer-events: none;
+        opacity: var(--dock);
+        transition: opacity 220ms linear;
+      }
+      .dock-photo-blend img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 56%;
+      }
+      .dock-photo-blend::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(90deg, transparent 32%, rgba(241, 243, 244, 0.82) 78%, #f1f3f4 96%);
+      }
+
+      /* Right side copy inside the unified blended box */
+      .commitment-dock-body {
+        position: relative;
+        z-index: 2;
+        grid-column: 2;
+        padding: clamp(28px, 3.2vw, 42px) clamp(24px, 3vw, 44px) clamp(28px, 3.2vw, 42px) 0;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .commitment-head {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .commitment-head h3 {
+        font-size: clamp(1.45rem, 2.2vw, 1.9rem);
+        line-height: 1.2;
+        letter-spacing: -0.025em;
+        color: var(--ink);
+      }
+      .commitment-copy {
+        font-size: 0.96rem;
+        line-height: 1.76;
+        color: var(--muted);
+        max-width: 54ch;
+      }
+      .commitment-copy strong { color: var(--ink); font-weight: 600; }
+
+      .commitment-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 24px;
+        margin-top: 4px;
+        padding-top: 14px;
+        border-top: 1px solid rgba(207, 212, 216, 0.75);
+        font-size: 0.82rem;
+        color: var(--muted);
+      }
+      .commitment-meta dt {
+        display: inline;
+        color: var(--accent);
+        font-weight: 600;
+        margin-right: 8px;
+      }
+      .commitment-meta dd {
+        display: inline;
+        margin: 0;
+      }
+
+      /* Next section preview so you can feel the scroll end */
+      .next-section-preview {
+        background: var(--paper);
+        border-top: 1px solid var(--line);
+        padding-block: 96px;
+        color: var(--muted);
+      }
+      .next-section-preview h2 {
+        font-size: clamp(1.8rem, 2.8vw, 2.5rem);
+        color: var(--ink);
+        margin: 12px 0 10px;
+      }
+
+      /* Mobile */
+      @media (max-width: 900px) {
+        .container { width: calc(100% - 40px); }
+        .approach-section {
+          padding-block: 56px 72px;
+          --dock: 1 !important;
+        }
+        .approach-grid {
+          grid-template-columns: 1fr;
+          grid-template-rows: auto auto auto;
+          row-gap: 32px;
+        }
+        .left-travel-column {
+          grid-column: 1;
+          grid-row: 1;
+        }
+        .approach-heading-copy { padding-bottom: 0; }
+        .travel-rail { display: none; }
+        .approach-pillars {
+          grid-column: 1;
+          grid-row: 2;
+        }
+        .commitment-dock-panel {
+          grid-column: 1;
+          grid-row: 3;
+          display: block;
+          min-height: 0;
+        }
+        .dock-photo-blend {
+          position: relative;
+          width: 100%;
+          height: clamp(185px, 52vw, 240px);
+        }
+        .dock-photo-blend::after {
+          background: linear-gradient(180deg, transparent 42%, #f1f3f4 100%);
+        }
+        .commitment-dock-body {
+          margin-top: -16px;
+          padding: 0 22px 26px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="proto-bar">
+      <div class="container proto-bar-inner">
+        <span class="proto-title">Living Travel → Blended Commitment Box</span>
+        <div class="proto-status">
+          <span>Scroll down to watch it dock:</span>
+          <span class="status-pill" id="dock-pill">Living Backdrop (Top)</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="proto-note">
+      <div class="container">
+        <strong>How it works:</strong> At the top, the classroom image floats under the intro as a <strong>living, unboxed backdrop</strong>. As you scroll through pillars 01–05, it rides smoothly down the left column and <strong>docks directly into the full-width blended box</strong> beside <em>My Commitment</em> (matching your <em>Selected Work</em> card style).
+      </div>
+    </div>
+
+    <main>
+      <section class="approach-section" id="approach-section" aria-label="Teaching Philosophy">
+        <div class="container">
+          <div class="approach-grid">
+            <!-- LEFT COLUMN (Spans Rows 1 & 2): Heading + Sticky Living Image -->
+            <div class="left-travel-column">
+              <div class="approach-heading-copy">
+                <p class="eyebrow">Teaching Philosophy</p>
+                <h2 class="section-title">How I support<br /><em>my learners.</em></h2>
+                <p class="approach-lead">Every learner deserves to feel valued, supported, and confident. As a Teaching Assistant, I support students academically, socially, and emotionally—working closely with the class teacher to guide each learner forward.</p>
+              </div>
+
+              <div class="travel-rail" id="travel-rail">
+                <div class="travel-sticky" id="travel-sticky">
+                  <div class="living-traveler" aria-hidden="true">
+                    <img src="../public/images/teaching-classroom.jpg" alt="" width="1280" height="960" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- RIGHT COLUMN, ROW 1: Pillars 01–05 -->
+            <ol class="approach-pillars">
+              <li class="approach-pillar"><span class="approach-pillar-num">01</span><div class="approach-pillar-body"><h3>Individualised support</h3><p>I break challenging tasks into manageable steps with clear explanations, offering extra guidance when needed while encouraging learners to think independently rather than giving answers away.</p></div></li>
+              <li class="approach-pillar"><span class="approach-pillar-num">02</span><div class="approach-pillar-body"><h3>Positive behaviour</h3><p>Through consistency, clear expectations, and calm encouragement, I use positive reinforcement to help students build self-discipline, responsibility, and mutual respect.</p></div></li>
+              <li class="approach-pillar"><span class="approach-pillar-num">03</span><div class="approach-pillar-body"><h3>Inclusive environment</h3><p>I help create a welcoming classroom where differences are respected, every student feels safe to participate, and learners grow by learning from one another.</p></div></li>
+              <li class="approach-pillar"><span class="approach-pillar-num">04</span><div class="approach-pillar-body"><h3>Monitoring progress</h3><p>I observe participation and understanding during lessons, stepping in early when difficulties arise and sharing key observations with the class teacher.</p></div></li>
+              <li class="approach-pillar"><span class="approach-pillar-num">05</span><div class="approach-pillar-body"><h3>Social &amp; emotional support</h3><p>Through active listening, patience, and empathy, I build trusting relationships that help students express themselves, cooperate, and grow in confidence.</p></div></li>
+            </ol>
+
+            <!-- FULL WIDTH, ROW 2: Docked Blended Commitment Box -->
+            <aside class="commitment-dock-panel" id="commitment-panel" aria-label="My Commitment">
+              <div class="dock-photo-blend" aria-hidden="true">
+                <img src="../public/images/teaching-classroom.jpg" alt="" width="1280" height="960" />
+              </div>
+              <div class="commitment-dock-body">
+                <div class="commitment-head">
+                  <p class="eyebrow">My Commitment</p>
+                  <h3>Empowering confident, <em>independent learners.</em></h3>
+                </div>
+                <p class="commitment-copy">As a <strong>dependable, proactive part of the teaching team</strong>, I go beyond helping students finish tasks—empowering them to become confident, motivated, independent learners.</p>
+                <dl class="commitment-meta">
+                  <div><dt>In the classroom</dt><dd>Supporting learning, together.</dd></div>
+                  <div><dt>Role</dt><dd>Teaching Assistant · Yangon</dd></div>
+                </dl>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="next-section-preview">
+        <div class="container">
+          <p class="eyebrow">Selected Work</p>
+          <h2>Language teaching, <em>in practice.</em></h2>
+          <p>(Scroll buffer to preview how the docked Commitment box settles cleanly above Selected Work.)</p>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const section = document.getElementById('approach-section');
+      const rail = document.getElementById('travel-rail');
+      const sticky = document.getElementById('travel-sticky');
+      const pill = document.getElementById('dock-pill');
+      let rafId = 0;
+
+      function updateDock() {
+        rafId = 0;
+        if (window.innerWidth <= 900) {
+          section.style.setProperty('--dock', '1');
+          pill.textContent = 'Docked · Blended Box';
+          pill.classList.add('is-docked');
+          return;
+        }
+
+        const railRect = rail.getBoundingClientRect();
+        const stickyRect = sticky.getBoundingClientRect();
+        // Remaining scroll distance until sticky image lands inside the bottom Commitment row
+        const remaining = railRect.bottom - stickyRect.bottom;
+        // Morph smoothly over the final 170px of travel
+        const raw = 1 - remaining / 170;
+        const clamped = Math.max(0, Math.min(1, raw));
+        const eased = clamped * clamped * (3 - 2 * clamped);
+
+        section.style.setProperty('--dock', eased.toFixed(3));
+
+        if (eased >= 0.85) {
+          pill.textContent = 'Docked · Blended Box';
+          pill.classList.add('is-docked');
+        } else if (eased > 0.08) {
+          pill.textContent = 'Docking into Box…';
+          pill.classList.remove('is-docked');
+        } else {
+          pill.textContent = 'Living Backdrop (Traveling)';
+          pill.classList.remove('is-docked');
+        }
+      }
+
+      function onScroll() {
+        if (!rafId) rafId = window.requestAnimationFrame(updateDock);
+      }
+
+      updateDock();
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll, { passive: true });
+    </script>
+  </body>
+</html>

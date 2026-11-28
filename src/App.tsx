@@ -46,6 +46,10 @@ function App() {
   const dialog = useRef<HTMLDialogElement>(null)
   const hero = useRef<HTMLDivElement>(null)
   const about = useRef<HTMLElement>(null)
+  const approachSection = useRef<HTMLElement>(null)
+  const approachHeading = useRef<HTMLDivElement>(null)
+  const travelRail = useRef<HTMLDivElement>(null)
+  const travelSticky = useRef<HTMLDivElement>(null)
   const contact = useRef<HTMLElement>(null)
   const navLinkRefs = useRef<Record<NavSection, HTMLAnchorElement | null>>({ home: null, about: null, work: null, experience: null, contact: null })
   const manualNavUntilRef = useRef(0)
@@ -257,6 +261,55 @@ function App() {
       })
     }
   }, [])
+  useEffect(() => {
+    const section = approachSection.current
+    const heading = approachHeading.current
+    const rail = travelRail.current
+    const sticky = travelSticky.current
+    if (!section || !heading || !rail || !sticky) return
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    let frame = 0
+    function syncHeadingOffset() {
+      if (!section || !heading) return
+      section.style.setProperty('--approach-heading-h', `${Math.ceil(heading.offsetHeight) + 22}px`)
+    }
+    function updateDock() {
+      frame = 0
+      if (!section || !rail || !sticky) return
+      if (window.innerWidth <= 900 || reducedMotion.matches) {
+        section.style.setProperty('--approach-dock', '1')
+        return
+      }
+      const railRect = rail.getBoundingClientRect()
+      const stickyRect = sticky.getBoundingClientRect()
+      const remaining = railRect.bottom - stickyRect.bottom
+      const raw = 1 - remaining / 170
+      const clamped = Math.max(0, Math.min(1, raw))
+      const eased = clamped * clamped * (3 - 2 * clamped)
+      section.style.setProperty('--approach-dock', eased.toFixed(3))
+    }
+    function scheduleDock() {
+      if (!frame) frame = window.requestAnimationFrame(updateDock)
+    }
+    function onResize() {
+      syncHeadingOffset()
+      scheduleDock()
+    }
+    syncHeadingOffset()
+    updateDock()
+    document.fonts?.ready.then(onResize)
+    window.addEventListener('scroll', scheduleDock, { passive: true })
+    window.addEventListener('resize', onResize, { passive: true })
+    reducedMotion.addEventListener('change', scheduleDock)
+    return () => {
+      window.cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', scheduleDock)
+      window.removeEventListener('resize', onResize)
+      reducedMotion.removeEventListener('change', scheduleDock)
+      section.style.removeProperty('--approach-dock')
+      section.style.removeProperty('--approach-heading-h')
+    }
+  }, [])
   const resource = selected === null ? null : resources[selected]
   function movePortrait(event: PointerEvent<HTMLDivElement>) {
     if (event.pointerType !== 'mouse' || !window.matchMedia('(prefers-reduced-motion: no-preference) and (hover: hover) and (min-width: 701px)').matches) return
@@ -329,13 +382,22 @@ function App() {
       </section>
       <div className="credentials-strip"><dl className="container credentials"><div><dt>Teaching experience</dt><dd><span className="credential-full">Since 2017</span><span className="credential-mobile">Since 2017</span><small>Freelance teaching and learner support</small><a className="credential-hit-area" href="#experience" aria-label="View teaching experience"/></dd></div><div><dt><span className="credential-full">Teaching qualification</span><span className="credential-mobile">TEFL certificate</span></dt><dd><span className="credential-full">120-hour TEFL certificate</span><span className="credential-mobile">120 hours</span><small>Teacher Record</small><button className="credential-hit-area" aria-label="View TEFL certificate" aria-haspopup="dialog" onClick={event => experienceTimeline.current?.openCertificate(2, event.currentTarget)}/></dd></div><div><dt><span className="credential-full">Current study</span><span className="credential-mobile">English language teaching</span></dt><dd><span className="credential-full">Diploma in English Language Teaching</span><span className="credential-mobile">Diploma · ongoing</span><small>Impact Institute · Ongoing</small><button className="credential-hit-area" aria-label="View Diploma in English Language Teaching certificate" aria-haspopup="dialog" onClick={event => experienceTimeline.current?.openCertificate(0, event.currentTarget)}/></dd></div></dl></div></div>
       <section ref={about} id="about" className="about-section"><div className="section container about-layout"><div className="about-heading"><p className="eyebrow">ABOUT ME</p><h2>My background in<br/><em>English teaching.</em></h2></div><div className="about-copy"><p className="large-copy">I believe confidence grows when learning feels clear, supportive, and meaningful.</p><p>My teaching journey began in 2017 as a Volunteer English Teacher at the Free Funeral Service Society (F.F.S.S.) in Yangon, followed by five years as a Freelance Private English Tutor (2018–2023) and serving as a Teaching Assistant at Mercury Private High School (2024–2025).</p><p>Today, my interests bring together English language teaching, applied linguistics, and thoughtful uses of educational technology. I continue to learn through training, collaborative research, and developing teaching resources.</p><a className="button experience-button" href="#experience">Explore my experience <span aria-hidden="true">→</span></a></div></div></section>
-      <section className="approach-section">
+      <section ref={approachSection} className="approach-section">
         <div className="container">
           <div className="approach-layout">
-            <div className="approach-heading">
-              <p className="eyebrow">TEACHING PHILOSOPHY</p>
-              <h2>How I support<br/><em>my learners.</em></h2>
-              <p className="approach-lead">Every learner deserves to feel valued, supported, and confident. As a Teaching Assistant, I support students academically, socially, and emotionally—working closely with the class teacher to guide each learner forward.</p>
+            <div className="approach-heading-rail">
+              <div ref={approachHeading} className="approach-heading">
+                <p className="eyebrow">TEACHING PHILOSOPHY</p>
+                <h2>How I support<br/><em>my learners.</em></h2>
+                <p className="approach-lead">Every learner deserves to feel valued, supported, and confident. As a Teaching Assistant, I support students academically, socially, and emotionally—working closely with the class teacher to guide each learner forward.</p>
+              </div>
+            </div>
+            <div ref={travelRail} className="approach-travel-rail" aria-hidden="true">
+              <div ref={travelSticky} className="approach-travel-sticky">
+                <div className="approach-living-photo">
+                  <img src="/images/teaching-classroom.jpg" alt="" width="1280" height="960" loading="lazy" />
+                </div>
+              </div>
             </div>
             <div className="approach-interactive">
               <ol className="approach-pillars">
@@ -368,27 +430,40 @@ function App() {
                 </div>
               ))}
             </div>
+            <aside className="approach-commitment" aria-label="My Commitment">
+              <div className="commitment-photo-blend" aria-hidden="true">
+                <img src="/images/teaching-classroom.jpg" alt="" width="1280" height="960" loading="lazy" />
+              </div>
+              <div className="approach-commitment-body">
+                <div className="approach-commitment-head">
+                  <p className="eyebrow">MY COMMITMENT</p>
+                  <h3>Empowering confident, <em>independent learners.</em></h3>
+                </div>
+                <p className="approach-commitment-copy">As a <strong>dependable, proactive part of the teaching team</strong>, I go beyond helping students finish tasks—empowering them to become confident, motivated, independent learners.</p>
+                <dl className="commitment-meta">
+                  <div><dt>In the classroom</dt><dd>Supporting learning, together.</dd></div>
+                  <div><dt>Role</dt><dd>Teaching Assistant · Yangon</dd></div>
+                </dl>
+              </div>
+            </aside>
           </div>
-          <aside className="approach-commitment" aria-label="My Commitment">
-            <div className="approach-commitment-head">
-              <p className="eyebrow">MY COMMITMENT</p>
-              <h3>Empowering confident,<br/><em>independent learners.</em></h3>
-            </div>
-            <p className="approach-commitment-copy">As a <strong>dependable, proactive part of the teaching team</strong>, I go beyond helping students finish tasks—empowering them to become confident, motivated, independent learners.</p>
-          </aside>
         </div>
       </section>
       <section id="work" className="section container selected-work">
         <div className="work-intro"><div><p className="eyebrow">SELECTED WORK</p><h2>Language teaching,<br/><em>in practice.</em></h2></div><p>A selection of resources I’ve developed, research I’ve worked on with colleagues, and tools I’m exploring for English education.</p></div>
         <div className="work-list">{resources.map((item, i) => <article className="work-entry work-entry-featured" key={item.title}>
           <div className="work-photo-blend" aria-hidden="true"><img src={i === 0 ? "/images/language-learning-desk.jpg" : i === 1 ? "/images/learner-errors-desk.png" : "/images/ai-education-gemini.png"} alt="" width={i === 0 ? 640 : i === 1 ? 1672 : 2752} height={i === 0 ? 640 : i === 1 ? 941 : 1536} loading="lazy" style={i === 2 ? { objectPosition: "60% center" } : undefined} /></div>
-          <div className="work-description"><p className="eyebrow">{item.category}</p><h3>{item.title}</h3><p>{item.description}</p><dl className="work-facts"><div><dt>Focus</dt><dd>{i === 0 ? 'Language processing and pronunciation' : i === 1 ? 'Learner errors and constructive feedback' : 'English teaching and related subjects'}</dd></div><div><dt>Format</dt><dd>{i === 0 ? 'Teaching resource' : i === 1 ? 'Collaborative research presentation' : 'Personal AI exploration'}</dd></div></dl><button className="button primary project-details-button" aria-label={`View project details for ${item.title}`} onClick={() => openResource(i)} aria-haspopup="dialog">View project details <span aria-hidden="true">+</span></button></div>
+          <div className="work-description"><div className="work-heading"><p className="eyebrow">{item.category}</p><h3>{item.title}</h3></div><p>{item.description}</p><dl className="work-facts"><div><dt>Focus</dt><dd>{i === 0 ? 'Language processing and pronunciation' : i === 1 ? 'Learner errors and constructive feedback' : 'English teaching and related subjects'}</dd></div><div><dt>Format</dt><dd>{i === 0 ? 'Teaching resource' : i === 1 ? 'Collaborative research presentation' : 'Personal AI exploration'}</dd></div></dl><button className="button primary project-details-button" aria-label={`View project details for ${item.title}`} onClick={() => openResource(i)} aria-haspopup="dialog">View project details <span aria-hidden="true">+</span></button></div>
         </article>)}</div>
       </section>
       <ExperienceTimeline ref={experienceTimeline} cv={cv}/>
       <section ref={contact} id="contact" className="contact-section" aria-labelledby="contact-heading"><div className="container contact-layout">
         <div className="contact-portrait"><img src="/images/swemm-glasses-hero.png" alt="Swemm Yee Linn wearing glasses and a navy suit, adjusting his tie" width="1136" height="1385" loading="lazy"/></div>
-        <div className="contact-copy"><p className="eyebrow">LET’S CONNECT</p><h2 id="contact-heading">Teaching enquiries<br/>& <em>collaborations.</em></h2><p>For teaching opportunities, classroom collaborations, or a conversation about English language learning.</p><p className="contact-location">Based in Yangon, Myanmar.</p><a className="contact-email" href={`mailto:${email}`}>{email}</a><div className="contact-actions"><a className="button primary" href={`mailto:${email}`}>Get in touch</a><button className="text-link" onClick={copyEmail}>{copied ? 'Email copied' : 'Copy email address'}</button><span className="sr-only" role="status">{copied ? 'Email address copied to clipboard' : ''}</span></div></div>
+        <div className="contact-copy"><p className="eyebrow">LET’S CONNECT</p><h2 id="contact-heading">Teaching enquiries<br/>& <em>collaborations.</em></h2><p>For teaching opportunities, classroom collaborations, or a conversation about English language learning.</p><p className="contact-location">Based in Yangon, Myanmar.</p><a className="contact-email" href={`mailto:${email}`}>{email}</a><nav className="contact-social-links" aria-label="Social contact links">
+          <a href="https://t.me/Swemm_Yee_Linn" target="_blank" rel="noopener noreferrer">Telegram<span className="sr-only"> (opens in a new tab)</span></a>
+          <a href={linkedin} target="_blank" rel="noopener noreferrer">LinkedIn<span className="sr-only"> (opens in a new tab)</span></a>
+          <a href="https://www.facebook.com/share/14w5G25TBpv/" target="_blank" rel="noopener noreferrer">Facebook<span className="sr-only"> (opens in a new tab)</span></a>
+        </nav><div className="contact-actions"><a className="button primary" href={`mailto:${email}`}>Get in touch</a><button className="text-link" onClick={copyEmail}>{copied ? 'Email copied' : 'Copy email address'}</button><span className="sr-only" role="status">{copied ? 'Email address copied to clipboard' : ''}</span></div></div>
       </div></section>
     </main>
     <footer className="portrait-footer">
