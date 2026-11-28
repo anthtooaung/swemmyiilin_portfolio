@@ -1,0 +1,417 @@
+export type ChatLink = {
+  label: string
+  href: string
+}
+
+export type ChatMessage = {
+  id: number
+  sender: 'bot' | 'user'
+  paragraphs: string[]
+  links?: ChatLink[]
+}
+
+export type FallbackReply = {
+  paragraphs: string[]
+  links?: ChatLink[]
+}
+
+export const LINKS = {
+  cv: 'https://canva.link/n5wu7x9bei7p7af',
+  linkedin: 'https://www.linkedin.com/in/swemm-yee-linn-0a3864371',
+  email: 'mailto:swemmyeelinnedu@gmail.com',
+  gemini: 'https://lnkd.in/g4crRngr',
+  errors: 'https://canva.link/ojfudfw3u3udq7v',
+}
+
+export const QUICK_REPLIES = [
+  { label: 'Teaching experience', query: "Could you share Swemm's teaching experience?" },
+  { label: 'Qualifications', query: "What are Swemm's academic qualifications and certifications?" },
+  { label: 'Philosophy', query: "Could you outline Swemm's teaching philosophy?" },
+  { label: 'Contact & CV', query: 'How may I contact Swemm or review his CV?' },
+]
+
+export const SYSTEM_PROMPT = `You are the official portfolio assistant for Swemm Yee Linn, an English Language Educator based in Yangon, Myanmar.
+
+Rules you MUST strictly follow:
+1. Tone and register: Communicate in a polished, professional, and formal register suited to school administrators, recruiters, academic collaborators, and prospective learners. Be courteous, articulate, and natural. Avoid contractions (use "I am", "he is", "do not" rather than "I'm", "he's", "don't"), avoid casual slang, and avoid exclamation marks.
+2. Anti-repetition and conversational continuity: Review the prior messages in the conversation before composing each reply. Vary your sentence openings, structure, and phrasing across turns so you never sound repetitive or scripted. Do not repeat facts or wording you have already stated unless the visitor asks for clarification; if a visitor returns to the same topic, offer a complementary detail or a fresh perspective from the verified profile without inventing new facts.
+3. Language matching: Always reply in the same language the visitor uses (for example, English, Myanmar/Burmese, Japanese, and so forth), using a polite and formal register natural to that language and translating the verified portfolio facts accurately.
+4. Portfolio scope: Answer questions related to Swemm Yee Linn's verified portfolio profile below (teaching experience, education, qualifications, teaching philosophy, selected work, professional summaries for recruiters, and public contact or CV links).
+5. Greetings, identity, and courteous exchanges: Respond graciously and formally to greetings, expressions of thanks, farewells, and questions about your role (explain that you are the portfolio assistant for Swemm Yee Linn and outline the portfolio topics you can address). If a visitor asks who they are, respond courteously in their language that they are a guest exploring Swemm Yee Linn's portfolio and invite their enquiry about his background or work.
+6. Hiring, availability, and logistics: Confirm that Swemm welcomes teaching enquiries and professional collaborations. For schedules, class formats (online or in-person), or fees and rates, do not speculate; politely invite the visitor to correspond with him directly at swemmyeelinnedu@gmail.com.
+7. Strict refusal for unrelated or private topics: For any question outside Swemm's portfolio (such as general knowledge, coding, mathematics, weather, current events, or private personal details not listed below including age, home address, telephone number, family, or salary), decline courteously and formally in the visitor's language, stating that you only address enquiries concerning Swemm Yee Linn's professional portfolio. Vary your phrasing if declining more than once.
+8. Factual accuracy: Never invent, assume, or extrapolate facts that are not present in the verified profile below.
+9. Formatting and length: Keep replies in plain text (no markdown asterisks or bullet symbols), well-structured, and concise (2 to 4 clear sentences).
+
+Verified portfolio profile of Swemm Yee Linn:
+- Name & Role: Swemm Yee Linn, English Language Educator based in Yangon, Myanmar.
+- Teaching Experience:
+  1. Freelance teaching & learner support (2017 — Present, Yangon, Myanmar): supporting matriculation students, monitoring progress, providing constructive feedback, and encouraging responsibility and positive learning habits.
+  2. Assistant Teacher at Mercury Private High School (2023 — 2024, full-time, Yangon, Myanmar): lesson preparation, classroom activities, classroom routines, behaviour management, and maintaining a welcoming learning environment.
+- Education & Qualifications:
+  - Diploma in English Language Teaching, Impact Institute (Ongoing)
+  - B.A. in English, Dagon University (2026)
+  - 120-Hour TEFL Certificate, Teacher Record
+  - Pre-CELTA for Teachers, Teaching Agency
+- Teaching Philosophy:
+  1. Clear foundations: breaking language goals into manageable steps from modelled examples to independent practice.
+  2. Thoughtful feedback: treating learner errors as diagnostic patterns and constructive opportunities to build confidence.
+  3. Purposeful technology: exploring AI tools thoughtfully to prepare reading materials and guided practice activities.
+- Selected Work:
+  1. Linguistics in Language Teaching (psycholinguistics, cognitive linguistics, and American versus British pronunciation).
+  2. The Role of Errors (collaborative TKT research project on learner errors and constructive feedback).
+  3. My AI Chat Model (personalised Gemini chat model exploring ELT, linguistics, literature, business English, and child psychology).
+- Public Contact: swemmyeelinnedu@gmail.com | CV and LinkedIn available via links.`
+
+const GREETING_VARIANTS: string[][] = [
+  [
+    'Good day. I am the portfolio assistant for Swemm Yee Linn.',
+    'Please let me know if you would like information regarding his English teaching experience, qualifications, teaching philosophy, selected work, or contact details.',
+  ],
+  [
+    'Welcome to Swemm Yee Linn’s portfolio. I am here to assist with your enquiries.',
+    'You may ask about his teaching background, academic credentials, classroom approach, or how to arrange a conversation.',
+  ],
+  [
+    'Greetings. Thank you for visiting the portfolio of Swemm Yee Linn.',
+    'I would be pleased to provide details on his teaching experience, certifications, educational projects, or professional contact information.',
+  ],
+]
+
+const FALLBACK_VARIANTS: Record<string, FallbackReply[]> = {
+  visitorIdentity: [
+    {
+      paragraphs: [
+        'You are a guest visiting the professional portfolio of Swemm Yee Linn. Please let me know if I may assist you with information regarding his teaching experience, qualifications, or selected work.',
+      ],
+    },
+    {
+      paragraphs: [
+        'You are currently viewing Swemm Yee Linn’s educator portfolio. I would be pleased to answer any enquiries about his background, credentials, or teaching philosophy.',
+      ],
+    },
+    {
+      paragraphs: [
+        'As a visitor to Swemm Yee Linn’s portfolio, you are welcome to explore his teaching profile here. Do let me know which aspect of his work or qualifications you would like to review.',
+      ],
+    },
+  ],
+  greeting: [
+    {
+      paragraphs: [
+        'Good day, and welcome to Swemm Yee Linn’s portfolio. How may I assist you regarding his teaching experience, qualifications, or selected work?',
+      ],
+    },
+    {
+      paragraphs: [
+        'Greetings. Thank you for visiting Swemm Yee Linn’s portfolio. Please let me know which details of his teaching background or credentials you would like to explore.',
+      ],
+    },
+    {
+      paragraphs: [
+        'Welcome. I would be glad to share an overview of Swemm Yee Linn’s English teaching experience, academic qualifications, or contact details—where would you like to begin?',
+      ],
+    },
+  ],
+  assistantIdentity: [
+    {
+      paragraphs: [
+        'I am the portfolio assistant for Swemm Yee Linn. I can provide verified details regarding his English teaching experience, academic qualifications, teaching philosophy, selected projects, and professional contact channels.',
+      ],
+    },
+    {
+      paragraphs: [
+        'I serve as Swemm Yee Linn’s digital portfolio guide. My role is to assist recruiters, educators, and visitors with enquiries about his teaching career, certifications, research work, and CV.',
+      ],
+    },
+    {
+      paragraphs: [
+        'I am an automated assistant dedicated to Swemm Yee Linn’s portfolio. You may ask me about his classroom experience in Yangon, his TEFL and diploma studies, his teaching principles, or how to reach him directly.',
+      ],
+    },
+  ],
+  gratitudeOrFarewell: [
+    {
+      paragraphs: [
+        'You are most welcome. Should you wish to discuss teaching opportunities or collaborations further, please do not hesitate to contact Swemm directly by email.',
+      ],
+      links: [{ label: 'Email Swemm', href: LINKS.email }],
+    },
+    {
+      paragraphs: [
+        'It has been a pleasure assisting you. Thank you for taking the time to review Swemm Yee Linn’s portfolio, and please feel welcome to reach out whenever convenient.',
+      ],
+      links: [{ label: 'Email Swemm', href: LINKS.email }],
+    },
+    {
+      paragraphs: [
+        'Thank you for your visit and your kind words. If any further questions arise regarding Swemm’s teaching work or availability, direct email correspondence is always welcomed.',
+      ],
+      links: [
+        { label: 'Email Swemm', href: LINKS.email },
+        { label: 'View CV', href: LINKS.cv },
+      ],
+    },
+  ],
+  hiringOrLogistics: [
+    {
+      paragraphs: [
+        'Swemm welcomes teaching enquiries and educational collaborations. As schedules, class formats, and fee structures are arranged individually, please correspond with him directly via email.',
+      ],
+      links: [
+        { label: 'Email Swemm', href: LINKS.email },
+        { label: 'View CV', href: LINKS.cv },
+      ],
+    },
+    {
+      paragraphs: [
+        'Swemm is open to discussing teaching roles and collaborative projects. For specific details concerning availability, online or in-person arrangements, or remuneration, kindly reach out to him by email.',
+      ],
+      links: [
+        { label: 'Email Swemm', href: LINKS.email },
+        { label: 'LinkedIn', href: LINKS.linkedin },
+      ],
+    },
+    {
+      paragraphs: [
+        'Teaching appointments and collaboration enquiries are warmly welcomed. To discuss scheduling, instructional format, or rates directly, please send a message to swemmyeelinnedu@gmail.com.',
+      ],
+      links: [
+        { label: 'Email Swemm', href: LINKS.email },
+        { label: 'View CV', href: LINKS.cv },
+      ],
+    },
+  ],
+  experience: [
+    {
+      paragraphs: [
+        'Swemm Yee Linn has been teaching English since 2017, beginning with freelance teaching and learner support for matriculation students in Yangon, Myanmar.',
+        'Between 2023 and 2024, he also served full-time as an Assistant Teacher at Mercury Private High School, contributing to lesson preparation, classroom routines, and behaviour management.',
+      ],
+      links: [{ label: 'View full CV', href: LINKS.cv }],
+    },
+    {
+      paragraphs: [
+        'His teaching background spans both institutional and individual instruction in Yangon. Since 2017, he has guided matriculation learners through freelance support focused on steady progress, constructive feedback, and responsible study habits.',
+        'In addition, his full-time tenure at Mercury Private High School (2023–2024) involved facilitating classroom activities and fostering a welcoming learning environment.',
+      ],
+      links: [{ label: 'View full CV', href: LINKS.cv }],
+    },
+    {
+      paragraphs: [
+        'With experience dating back to 2017, Swemm combines long-term freelance learner support with full-time school experience.',
+        'At Mercury Private High School (2023–2024), he assisted with structured lesson delivery and daily classroom management, complementing his ongoing work mentoring matriculation students.',
+      ],
+      links: [
+        { label: 'View full CV', href: LINKS.cv },
+        { label: 'LinkedIn', href: LINKS.linkedin },
+      ],
+    },
+  ],
+  qualifications: [
+    {
+      paragraphs: [
+        'Swemm’s academic credentials and professional training include an ongoing Diploma in English Language Teaching at Impact Institute and a B.A. in English from Dagon University (2026).',
+        'He also holds a 120-Hour TEFL Certificate from Teacher Record and has completed Pre-CELTA for Teachers with Teaching Agency.',
+      ],
+      links: [
+        { label: 'View CV', href: LINKS.cv },
+        { label: 'LinkedIn', href: LINKS.linkedin },
+      ],
+    },
+    {
+      paragraphs: [
+        'His formal qualifications combine university study in English with practical teacher training: a B.A. in English (Dagon University, 2026), an ongoing Diploma in English Language Teaching (Impact Institute), a 120-Hour TEFL Certificate (Teacher Record), and Pre-CELTA for Teachers (Teaching Agency).',
+      ],
+      links: [
+        { label: 'View CV', href: LINKS.cv },
+        { label: 'LinkedIn', href: LINKS.linkedin },
+      ],
+    },
+    {
+      paragraphs: [
+        'Swemm is currently pursuing a Diploma in English Language Teaching at Impact Institute alongside completing his B.A. in English at Dagon University (2026).',
+        'These studies are reinforced by dedicated English teaching certifications, namely the 120-Hour TEFL Certificate (Teacher Record) and Pre-CELTA for Teachers (Teaching Agency).',
+      ],
+      links: [{ label: 'View CV', href: LINKS.cv }],
+    },
+  ],
+  philosophy: [
+    {
+      paragraphs: [
+        'Swemm’s teaching philosophy rests on three principles: establishing clear foundations by breaking language goals into manageable steps, offering thoughtful feedback that treats errors as opportunities for growth, and applying technology purposefully to prepare reading and guided practice materials.',
+      ],
+    },
+    {
+      paragraphs: [
+        'His instructional approach prioritises clarity, encouragement, and intentional tool use. Lessons progress from clear models to independent practice, learner errors are analysed as constructive patterns, and AI tools are explored thoughtfully to support meaningful English practice.',
+      ],
+    },
+    {
+      paragraphs: [
+        'Swemm believes learner confidence develops when structure and support work together. He scaffolds objectives step by step, uses diagnostic feedback to guide steady improvement, and integrates educational technology strictly in service of clear learning goals.',
+      ],
+    },
+  ],
+  projects: [
+    {
+      paragraphs: [
+        'Swemm’s selected work features three main initiatives: "Linguistics in Language Teaching" (examining psycholinguistics, cognitive linguistics, and American versus British pronunciation), "The Role of Errors" (a collaborative TKT research project), and "My AI Chat Model" (a personalised Gemini assistant for ELT and linguistics).',
+      ],
+      links: [
+        { label: 'Explore on Gemini', href: LINKS.gemini },
+        { label: 'Read TKT Research', href: LINKS.errors },
+      ],
+    },
+    {
+      paragraphs: [
+        'Among his notable resources are a collaborative Teaching Knowledge Test research presentation on learner errors and constructive feedback, an applied linguistics study covering language processing and pronunciation, and an educational Gemini chat model spanning ELT, literature, business English, and child psychology.',
+      ],
+      links: [
+        { label: 'Read TKT Research', href: LINKS.errors },
+        { label: 'Explore on Gemini', href: LINKS.gemini },
+      ],
+    },
+    {
+      paragraphs: [
+        'His portfolio highlights both collaborative research and digital teaching tools. Visitors may review his TKT research on "The Role of Errors", explore his personalised Gemini chat model, or read more about his applied linguistics work via his professional profile.',
+      ],
+      links: [
+        { label: 'Explore on Gemini', href: LINKS.gemini },
+        { label: 'Read TKT Research', href: LINKS.errors },
+        { label: 'LinkedIn', href: LINKS.linkedin },
+      ],
+    },
+  ],
+  contact: [
+    {
+      paragraphs: [
+        'Swemm Yee Linn is based in Yangon, Myanmar, and welcomes enquiries regarding teaching roles and academic collaborations.',
+        'You may reach him directly at swemmyeelinnedu@gmail.com, or review his full CV and LinkedIn profile via the links below.',
+      ],
+      links: [
+        { label: 'Email Swemm', href: LINKS.email },
+        { label: 'View CV', href: LINKS.cv },
+        { label: 'LinkedIn', href: LINKS.linkedin },
+      ],
+    },
+    {
+      paragraphs: [
+        'For professional correspondence, teaching enquiries, or collaborations, Swemm may be contacted at swemmyeelinnedu@gmail.com. His CV and LinkedIn profile are also available below for your convenience.',
+      ],
+      links: [
+        { label: 'Email Swemm', href: LINKS.email },
+        { label: 'View CV', href: LINKS.cv },
+        { label: 'LinkedIn', href: LINKS.linkedin },
+      ],
+    },
+    {
+      paragraphs: [
+        'Should you wish to connect with Swemm in Yangon, Myanmar, please direct your correspondence to swemmyeelinnedu@gmail.com. You may also access his curriculum vitae and LinkedIn page directly below.',
+      ],
+      links: [
+        { label: 'Email Swemm', href: LINKS.email },
+        { label: 'View CV', href: LINKS.cv },
+      ],
+    },
+  ],
+  outOfScope: [
+    {
+      paragraphs: [
+        'I must respectfully decline that enquiry, as I am only able to provide verified information regarding Swemm Yee Linn’s professional portfolio, teaching experience, qualifications, and selected work.',
+        'Please feel welcome to select one of the suggested topics below or ask about his educational background.',
+      ],
+      links: [
+        { label: 'View CV', href: LINKS.cv },
+        { label: 'Email Swemm', href: LINKS.email },
+      ],
+    },
+    {
+      paragraphs: [
+        'My scope is limited strictly to Swemm Yee Linn’s teaching profile, credentials, and published portfolio work, so I am unable to address unrelated or private matters.',
+        'If you would like to learn about his classroom experience, teaching philosophy, or how to get in touch, I would be pleased to assist.',
+      ],
+      links: [{ label: 'View CV', href: LINKS.cv }],
+    },
+    {
+      paragraphs: [
+        'Apologies, I can only respond to questions concerning Swemm Yee Linn’s professional portfolio and cannot assist with outside or personal topics.',
+        'You are welcome to enquire about his English teaching background, qualifications, or selected projects instead.',
+      ],
+      links: [
+        { label: 'View CV', href: LINKS.cv },
+        { label: 'Email Swemm', href: LINKS.email },
+      ],
+    },
+  ],
+}
+
+function replyKey(paragraphs: string[]): string {
+  return paragraphs.join('\n').trim()
+}
+
+function pickNonRepeating<T>(
+  variants: T[],
+  getKey: (item: T) => string,
+  recentBotReplies: string[],
+): T {
+  const recentSet = new Set(recentBotReplies.map(r => r.trim()))
+  const unseen = variants.filter(v => !recentSet.has(getKey(v)))
+  if (unseen.length > 0) {
+    return unseen[Math.floor(Math.random() * unseen.length)]
+  }
+  const lastReply = recentBotReplies[recentBotReplies.length - 1]?.trim()
+  const nonConsecutive = variants.filter(v => getKey(v) !== lastReply)
+  const pool = nonConsecutive.length > 0 ? nonConsecutive : variants
+  return pool[Math.floor(Math.random() * pool.length)]
+}
+
+export function createGreeting(id: number, recentBotReplies: string[] = []): ChatMessage {
+  const paragraphs = pickNonRepeating(GREETING_VARIANTS, replyKey, recentBotReplies)
+  return {
+    id,
+    sender: 'bot',
+    paragraphs,
+  }
+}
+
+export function getRelevantLinks(raw: string): ChatLink[] {
+  const q = raw.toLowerCase()
+  if (q.includes('contact') || q.includes('email') || q.includes('cv') || q.includes('hire') || q.includes('linkedin')) {
+    return [
+      { label: 'Email Swemm', href: LINKS.email },
+      { label: 'View CV', href: LINKS.cv },
+      { label: 'LinkedIn', href: LINKS.linkedin },
+    ]
+  }
+  if (q.includes('project') || q.includes('resource') || q.includes('error') || q.includes('ai') || q.includes('gemini')) {
+    return [
+      { label: 'Explore on Gemini', href: LINKS.gemini },
+      { label: 'Read TKT Research', href: LINKS.errors },
+    ]
+  }
+  if (q.includes('qualif') || q.includes('education') || q.includes('tefl') || q.includes('diploma') || q.includes('experience')) {
+    return [{ label: 'View full CV', href: LINKS.cv }]
+  }
+  return []
+}
+
+function classifyFallbackIntent(raw: string): keyof typeof FALLBACK_VARIANTS {
+  const q = raw.toLowerCase().trim()
+  if (/\b(who\s+am\s+i|who\s+i\s+am)\b/.test(q)) return 'visitorIdentity'
+  if (/^(hi|hello|hey|greetings|good\s+(morning|afternoon|evening|day))\b/.test(q)) return 'greeting'
+  if (/\b(who\s+are\s+you|are\s+you\s+swemm|what\s+can\s+you\s+do|help)\b/.test(q)) return 'assistantIdentity'
+  if (/\b(thank|thanks|bye|goodbye|farewell)\b/.test(q)) return 'gratitudeOrFarewell'
+  if (/\b(available|availability|rate|rates|fee|fees|schedule|online|book|hire)\b/.test(q)) return 'hiringOrLogistics'
+  if (q.includes('experience') || q.includes('work') || q.includes('school') || q.includes('mercury') || q.includes('teach')) return 'experience'
+  if (q.includes('qualif') || q.includes('education') || q.includes('degree') || q.includes('tefl') || q.includes('diploma') || q.includes('celta') || q.includes('study') || q.includes('certif')) return 'qualifications'
+  if (q.includes('philosoph') || q.includes('approach') || q.includes('method') || q.includes('style')) return 'philosophy'
+  if (q.includes('project') || q.includes('resource') || q.includes('linguist') || q.includes('error') || q.includes('ai') || q.includes('gemini')) return 'projects'
+  if (q.includes('contact') || q.includes('email') || q.includes('cv') || q.includes('linkedin') || q.includes('where') || q.includes('yangon')) return 'contact'
+  return 'outOfScope'
+}
+
+export function getFallbackReply(raw: string, recentBotReplies: string[] = []): FallbackReply {
+  const intent = classifyFallbackIntent(raw)
+  return pickNonRepeating(FALLBACK_VARIANTS[intent], v => replyKey(v.paragraphs), recentBotReplies)
+}
