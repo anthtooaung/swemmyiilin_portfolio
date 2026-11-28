@@ -10,9 +10,11 @@ const cv = 'https://canva.link/n5wu7x9bei7p7af'
 const linkedin = 'https://www.linkedin.com/in/swemm-yee-linn-0a3864371'
 const email = 'swemmyeelinnedu@gmail.com'
 const approaches = [
-  { name: 'Clear foundations', title: 'Make the next step feel possible.', text: 'I break a language goal into manageable steps, beginning with a model and moving towards independent practice. The pace and materials respond to the learners in front of me.', tags: ['Lesson planning', 'Guided practice', 'Learner support'] },
-  { name: 'Thoughtful feedback', title: 'Every error is a place to begin.', text: 'I look for patterns in learners’ work to understand what needs more practice. Constructive feedback helps students recognise their progress and approach difficult material with confidence.', tags: ['Language awareness', 'Feedback', 'Reflection'] },
-  { name: 'Purposeful technology', title: 'Start with the learning goal.', text: 'I explore AI tools for preparing reading materials and guided practice. My interest is in how technology can support clear explanations and useful learning activities.', tags: ['AI-assisted preparation', 'Digital resources', 'English practice'] },
+  { num: '01', name: 'Individualised support', text: 'I break challenging tasks into manageable steps with clear explanations, offering extra guidance when needed while encouraging learners to think independently rather than giving answers away.' },
+  { num: '02', name: 'Positive behaviour', text: 'Through consistency, clear expectations, and calm encouragement, I use positive reinforcement to help students build self-discipline, responsibility, and mutual respect.' },
+  { num: '03', name: 'Inclusive environment', text: 'I help create a welcoming classroom where differences are respected, every student feels safe to participate, and learners grow by learning from one another.' },
+  { num: '04', name: 'Monitoring progress', text: 'I observe participation and understanding during lessons, stepping in early when difficulties arise and sharing key observations with the class teacher.' },
+  { num: '05', name: 'Social & emotional support', text: 'Through active listening, patience, and empathy, I build trusting relationships that help students express themselves, cooperate, and grow in confidence.' },
 ]
 const resources = [
   { title: 'Linguistics in Language Teaching', category: 'APPLIED LINGUISTICS', kind: 'linguistics', cover: 'Language,\nthought &\nlearning.', description: 'Exploring psycholinguistics and cognitive linguistics, with a look at pronunciation differences between American and British English.', detail: 'This resource brings together perspectives on how learners process language and how linguistic awareness can inform English teaching.', note: 'Focus: language processing and pronunciation', url: linkedin, link: 'Visit professional profile' },
@@ -27,7 +29,6 @@ const navItems: { id: NavSection; label: string; isContact?: boolean }[] = [
   { id: 'experience', label: 'Experience' },
   { id: 'contact', label: 'Let’s connect', isContact: true },
 ]
-function BookIcon() { return <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 8c-4-3-8-3-12-2v19c4-1 8-1 12 2 4-3 8-3 12-2V6c-4-1-8-1-12 2Zm0 0v19" stroke="currentColor" strokeWidth="1.5"/><path d="M8 11h4m-4 5h4m8-5h4m-4 5h4" stroke="currentColor"/></svg> }
 function App() {
   useContentMotion()
   const experienceTimeline = useRef<ExperienceTimelineHandle>(null)
@@ -35,7 +36,6 @@ function App() {
   const [activeNav, setActiveNav] = useState<NavSection>('home')
   const [hoveredNav, setHoveredNav] = useState<NavSection | null>(null)
   const [navIndicator, setNavIndicator] = useState<{ left: number; width: number }>({ left: 0, width: 0 })
-  const [approach, setApproach] = useState(0)
   const [openPrinciple, setOpenPrinciple] = useState<number | null>(0)
   const [selected, setSelected] = useState<number | null>(null)
   const [copied, setCopied] = useState(false)
@@ -328,12 +328,60 @@ function App() {
         <div className="hero-side-actions"><p className="hero-side-label">Selected teaching resources and projects</p><div className="hero-actions"><a className="button primary" href="#work">Explore my teaching work</a><a className="text-link" href={cv} target="_blank" rel="noreferrer">View my CV <span className="tiny-document" aria-hidden="true">▤</span></a></div></div>
       </section>
       <div className="credentials-strip"><dl className="container credentials"><div><dt>Teaching experience</dt><dd><span className="credential-full">Since 2017</span><span className="credential-mobile">Since 2017</span><small>Freelance teaching and learner support</small><a className="credential-hit-area" href="#experience" aria-label="View teaching experience"/></dd></div><div><dt><span className="credential-full">Teaching qualification</span><span className="credential-mobile">TEFL certificate</span></dt><dd><span className="credential-full">120-hour TEFL certificate</span><span className="credential-mobile">120 hours</span><small>Teacher Record</small><button className="credential-hit-area" aria-label="View TEFL certificate" aria-haspopup="dialog" onClick={event => experienceTimeline.current?.openCertificate(2, event.currentTarget)}/></dd></div><div><dt><span className="credential-full">Current study</span><span className="credential-mobile">English language teaching</span></dt><dd><span className="credential-full">Diploma in English Language Teaching</span><span className="credential-mobile">Diploma · ongoing</span><small>Impact Institute · Ongoing</small><button className="credential-hit-area" aria-label="View Diploma in English Language Teaching certificate" aria-haspopup="dialog" onClick={event => experienceTimeline.current?.openCertificate(0, event.currentTarget)}/></dd></div></dl></div></div>
-      <section ref={about} id="about" className="about-section"><div className="section container about-layout"><div className="about-heading"><p className="eyebrow">ABOUT ME</p><h2>My background in<br/><em>English teaching.</em></h2></div><div className="about-copy"><p className="large-copy">I believe confidence grows when learning feels clear, supportive, and meaningful.</p><p>My teaching journey began in 2017, supporting matriculation students as a freelance assistant teacher. Alongside freelance teaching, I worked as an assistant teacher at Mercury Private High School from 2023 to 2024.</p><p>Today, my interests bring together English language teaching, applied linguistics, and thoughtful uses of educational technology. I continue to learn through training, collaborative research, and developing teaching resources.</p><a className="button experience-button" href="#experience">Explore my experience <span aria-hidden="true">→</span></a></div></div></section>
-      <section className="approach-section"><div className="container approach-layout"><div className="approach-heading"><p className="eyebrow">TEACHING PHILOSOPHY</p><h2>How I support<br/><em>my learners.</em></h2><p>Structure gives learners a starting point.<br/>Support helps them keep going.</p></div><div className="approach-interactive"><div className="approach-tabs" role="tablist" aria-label="Teaching approaches">{approaches.map((item, i) => <button key={item.name} role="tab" id={`tab-${i}`} aria-selected={approach === i} aria-controls="approach-panel" tabIndex={approach === i ? 0 : -1} onClick={() => setApproach(i)} onKeyDown={e => { if (['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(e.key)) { e.preventDefault(); const next = e.key === 'Home' ? 0 : e.key === 'End' ? 2 : (approach + (e.key === 'ArrowRight' ? 1 : 2)) % 3; setApproach(next); document.getElementById(`tab-${next}`)?.focus() } }}>{item.name}</button>)}</div><div id="approach-panel" role="tabpanel" aria-labelledby={`tab-${approach}`} tabIndex={0}><BookIcon/><h3>{approaches[approach].title}</h3><p>{approaches[approach].text}</p><div className="tags">{approaches[approach].tags.map(tag => <span key={tag}>{tag}</span>)}</div></div></div><div className="lesson-notes">{approaches.map((item, index) => <div className="lesson-item" key={item.name}><h3 className="lesson-question"><button className="lesson-toggle" id={`principle-toggle-${index}`} aria-expanded={openPrinciple === index} aria-controls={`principle-panel-${index}`} onClick={() => setOpenPrinciple(current => current === index ? null : index)}>{item.name}</button></h3><div className={`lesson-panel${openPrinciple === index ? ' is-open' : ''}`} id={`principle-panel-${index}`} role="region" aria-labelledby={`principle-toggle-${index}`} aria-hidden={openPrinciple !== index} inert={openPrinciple !== index}><div className="lesson-panel-inner"><article><h3>{item.title}</h3><p>{item.text}</p></article></div></div></div>)}</div></div></section>
+      <section ref={about} id="about" className="about-section"><div className="section container about-layout"><div className="about-heading"><p className="eyebrow">ABOUT ME</p><h2>My background in<br/><em>English teaching.</em></h2></div><div className="about-copy"><p className="large-copy">I believe confidence grows when learning feels clear, supportive, and meaningful.</p><p>My teaching journey began in 2017 as a Volunteer English Teacher at the Free Funeral Service Society (F.F.S.S.) in Yangon, followed by five years as a Freelance Private English Tutor (2018–2023) and serving as a Teaching Assistant at Mercury Private High School (2024–2025).</p><p>Today, my interests bring together English language teaching, applied linguistics, and thoughtful uses of educational technology. I continue to learn through training, collaborative research, and developing teaching resources.</p><a className="button experience-button" href="#experience">Explore my experience <span aria-hidden="true">→</span></a></div></div></section>
+      <section className="approach-section">
+        <div className="container">
+          <div className="approach-layout">
+            <div className="approach-heading">
+              <p className="eyebrow">TEACHING PHILOSOPHY</p>
+              <h2>How I support<br/><em>my learners.</em></h2>
+              <p className="approach-lead">Every learner deserves to feel valued, supported, and confident. As a Teaching Assistant, I support students academically, socially, and emotionally—working closely with the class teacher to guide each learner forward.</p>
+            </div>
+            <div className="approach-interactive">
+              <ol className="approach-pillars">
+                {approaches.map(item => (
+                  <li className="approach-pillar" key={item.num}>
+                    <span className="approach-pillar-num">{item.num}</span>
+                    <div className="approach-pillar-body">
+                      <h3>{item.name}</h3>
+                      <p>{item.text}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+            <div className="lesson-notes">
+              {approaches.map((item, index) => (
+                <div className="lesson-item" key={item.num}>
+                  <h3 className="lesson-question">
+                    <button className="lesson-toggle" id={`principle-toggle-${index}`} aria-expanded={openPrinciple === index} aria-controls={`principle-panel-${index}`} onClick={() => setOpenPrinciple(current => current === index ? null : index)}>
+                      <span className="lesson-toggle-label"><span className="lesson-num">{item.num}</span>{item.name}</span>
+                    </button>
+                  </h3>
+                  <div className={`lesson-panel${openPrinciple === index ? ' is-open' : ''}`} id={`principle-panel-${index}`} role="region" aria-labelledby={`principle-toggle-${index}`} aria-hidden={openPrinciple !== index} inert={openPrinciple !== index}>
+                    <div className="lesson-panel-inner">
+                      <article>
+                        <p>{item.text}</p>
+                      </article>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+          <aside className="approach-commitment" aria-label="My Commitment">
+            <div className="approach-commitment-head">
+              <p className="eyebrow">MY COMMITMENT</p>
+              <h3>Empowering confident,<br/><em>independent learners.</em></h3>
+            </div>
+            <p className="approach-commitment-copy">As a <strong>dependable, proactive part of the teaching team</strong>, I go beyond helping students finish tasks—empowering them to become confident, motivated, independent learners.</p>
+          </aside>
+        </div>
+      </section>
       <section id="work" className="section container selected-work">
         <div className="work-intro"><div><p className="eyebrow">SELECTED WORK</p><h2>Language teaching,<br/><em>in practice.</em></h2></div><p>A selection of resources I’ve developed, research I’ve worked on with colleagues, and tools I’m exploring for English education.</p></div>
-        <div className="work-list">{resources.map((item, i) => <article className="work-entry" key={item.title}>
-          <div className={`work-cover work-cover-${i}`} aria-hidden="true"><span>{i === 0 ? 'LANGUAGE STUDIES' : i === 1 ? 'TEACHER DEVELOPMENT' : 'DIGITAL TEACHING TOOLS'}</span><div>{i === 0 ? 'Language & learning' : i === 1 ? 'Understanding learner errors' : 'Exploring AI in education'}</div><span className="work-cover-subtitle">{i === 0 ? 'Psycholinguistics · Cognitive linguistics' : i === 1 ? 'A collaborative TKT project' : 'A personalised Gemini assistant'}</span></div>
+        <div className="work-list">{resources.map((item, i) => <article className="work-entry work-entry-featured" key={item.title}>
+          <div className="work-photo-blend" aria-hidden="true"><img src={i === 0 ? "/images/language-learning-desk.jpg" : i === 1 ? "/images/learner-errors-desk.png" : "/images/ai-education-gemini.png"} alt="" width={i === 0 ? 640 : i === 1 ? 1672 : 2752} height={i === 0 ? 640 : i === 1 ? 941 : 1536} loading="lazy" style={i === 2 ? { objectPosition: "60% center" } : undefined} /></div>
           <div className="work-description"><p className="eyebrow">{item.category}</p><h3>{item.title}</h3><p>{item.description}</p><dl className="work-facts"><div><dt>Focus</dt><dd>{i === 0 ? 'Language processing and pronunciation' : i === 1 ? 'Learner errors and constructive feedback' : 'English teaching and related subjects'}</dd></div><div><dt>Format</dt><dd>{i === 0 ? 'Teaching resource' : i === 1 ? 'Collaborative research presentation' : 'Personal AI exploration'}</dd></div></dl><button className="button primary project-details-button" aria-label={`View project details for ${item.title}`} onClick={() => openResource(i)} aria-haspopup="dialog">View project details <span aria-hidden="true">+</span></button></div>
         </article>)}</div>
       </section>

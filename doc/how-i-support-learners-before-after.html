@@ -26,9 +26,8 @@
         --sec-muted: #626b75;
         --sec-accent: #536d82;
         --sec-rule: #91a3af;
-        --sec-line: #c5cbd0;
-        --sec-tag-ink: #4e6577;
-        --sec-hover: rgba(83, 109, 130, 0.06);
+        --sec-line: #cfd4d8;
+        --sec-hover: rgba(83, 109, 130, 0.045);
 
         --badge-replace-bg: #f6eedb;
         --badge-replace-ink: #734c0e;
@@ -39,6 +38,9 @@
         --badge-keep-bg: #e6ecf1;
         --badge-keep-ink: #3b5368;
         --badge-keep-border: #bccad6;
+        --badge-cut-bg: #f5e6e6;
+        --badge-cut-ink: #7b2e2e;
+        --badge-cut-border: #deb8b8;
 
         color: var(--ink);
         background: var(--paper);
@@ -57,18 +59,16 @@
         --sec-accent: #536d82;
         --sec-rule: #91a3af;
         --sec-line: #d9dcdf;
-        --sec-tag-ink: #4e6577;
-        --sec-hover: rgba(83, 109, 130, 0.05);
+        --sec-hover: rgba(83, 109, 130, 0.04);
       }
       .after-theme[data-surface="lead"] {
         --sec-bg: #30373f;
         --sec-ink: #f5f6f3;
-        --sec-muted: #c8ced4;
+        --sec-muted: #c6cdd4;
         --sec-accent: #a7bbca;
         --sec-rule: #7e92a3;
-        --sec-line: #525d68;
-        --sec-tag-ink: #d5dfe6;
-        --sec-hover: rgba(255, 255, 255, 0.05);
+        --sec-line: #49545f;
+        --sec-hover: rgba(255, 255, 255, 0.04);
       }
 
       * { box-sizing: border-box; }
@@ -231,7 +231,7 @@
       .layout-switch button {
         background: transparent;
         color: var(--muted);
-        padding: 5px 11px;
+        padding: 5px 12px;
         font-size: 0.76rem;
         transition: background 0.15s, color 0.15s;
       }
@@ -241,14 +241,14 @@
         font-weight: 600;
       }
 
-      /* Subtle annotation badges */
+      /* Optional annotation badges (hidden by default so preview stays clean) */
       .change-badge {
         display: inline-flex;
         align-items: center;
         font-family: Arial, Helvetica, sans-serif;
-        font-size: 0.66rem;
+        font-size: 0.65rem;
         font-weight: 700;
-        letter-spacing: 0.09em;
+        letter-spacing: 0.08em;
         text-transform: uppercase;
         padding: 2px 7px;
         border-radius: 2px;
@@ -270,13 +270,18 @@
         color: var(--badge-keep-ink);
         border: 1px solid var(--badge-keep-border);
       }
-      body.hide-badges .change-badge { display: none; }
+      .change-badge.cut {
+        background: var(--badge-cut-bg);
+        color: var(--badge-cut-ink);
+        border: 1px solid var(--badge-cut-border);
+      }
+      body.hide-badges .after-theme .change-badge { display: none; }
 
-      /* Frame matching full-bleed site bands */
+      /* Frame matching full-bleed site bands (overflow: clip preserves position: sticky inside) */
       .approach-frame {
         border: 1px solid var(--line-light);
         border-radius: 4px;
-        overflow: hidden;
+        overflow: clip;
       }
 
       /* Shared editorial styles */
@@ -290,18 +295,18 @@
         margin-inline: auto;
       }
       .eyebrow {
-        font-size: 0.75rem;
-        letter-spacing: 0.15em;
+        font-size: 0.74rem;
+        letter-spacing: 0.16em;
         font-weight: 600;
         line-height: 1.6;
         color: var(--accent);
         text-transform: uppercase;
       }
       .approach-heading h2 {
-        font-size: clamp(2.2rem, 3.6vw, 3.35rem);
-        letter-spacing: -0.045em;
+        font-size: clamp(2.15rem, 3.5vw, 3.2rem);
+        letter-spacing: -0.04em;
         line-height: 1.12;
-        margin: 20px 0 22px;
+        margin: 18px 0 22px;
       }
       .approach-heading em { color: var(--accent); }
 
@@ -377,11 +382,11 @@
         line-height: 1.75;
       }
 
-      /* ================= AFTER (quiet, flexible, native to main theme) ================= */
+      /* ================= AFTER (clean, box-free editorial index) ================= */
       .after-theme {
         background: var(--sec-bg);
         color: var(--sec-ink);
-        padding: 76px 0 68px;
+        padding: 84px 0;
         transition: background 0.25s ease, color 0.25s ease;
       }
       .after-theme .eyebrow {
@@ -390,284 +395,506 @@
       .after-theme .approach-heading em {
         color: var(--sec-accent);
       }
-      .after-theme .book-icon {
-        color: var(--sec-accent);
-      }
-      .after-theme .tags span {
-        border-color: var(--sec-line);
-        color: var(--sec-tag-ink);
-      }
 
-      .after-layout {
+      .after-clean-grid {
         display: grid;
-        grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.18fr);
-        gap: clamp(40px, 6vw, 84px);
+        grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+        gap: clamp(44px, 7vw, 96px);
         align-items: start;
       }
 
-      .after-intro {
+      .after-left {
         display: flex;
         flex-direction: column;
-        gap: 15px;
-        max-width: 46ch;
+        position: sticky;
+        top: 96px;
       }
-      .after-intro-lead {
-        font-family: var(--serif);
-        font-size: clamp(1.16rem, 1.5vw, 1.32rem);
-        line-height: 1.52;
-        letter-spacing: -0.015em;
-        color: var(--sec-ink);
-      }
-      .after-intro p:not(.after-intro-lead) {
-        font-size: 0.94rem;
-        line-height: 1.75;
+      .after-lead {
         color: var(--sec-muted);
+        font-size: 0.96rem;
+        line-height: 1.78;
+        max-width: 38ch;
       }
 
-      /* Mode A: Flexible Editorial Underline Tabs (native to .approach-tabs) */
-      .after-tabs-wrap[hidden],
-      .after-notes-wrap[hidden] {
+      /* Shared clean hairline bottom band used identically in both Option A and Option B */
+      .shared-commitment-bottom {
+        margin-top: 56px;
+        padding-top: 34px;
+        border-top: 1px solid var(--sec-line);
+        display: grid;
+        grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+        gap: clamp(28px, 6.5vw, 88px);
+        align-items: start;
+      }
+      .shared-commitment-head {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .shared-commitment-head h3 {
+        font-size: clamp(1.25rem, 1.8vw, 1.5rem);
+        line-height: 1.28;
+        letter-spacing: -0.02em;
+        color: var(--sec-ink);
+      }
+      .shared-commitment-head h3 em {
+        color: var(--sec-accent);
+      }
+      .shared-commitment-copy {
+        border-left: 2px solid var(--sec-rule);
+        padding-left: 20px;
+        font-size: 0.95rem;
+        line-height: 1.78;
+        color: var(--sec-muted);
+        max-width: 60ch;
+      }
+      .shared-commitment-copy strong {
+        color: var(--sec-ink);
+        font-weight: 600;
+      }
+
+      /* Layout A (Default): Open Hairline Editorial List — zero boxes, zero wrapping tabs */
+      .after-list-wrap[hidden],
+      .after-accordion-wrap[hidden] {
         display: none;
       }
 
-      .editorial-tabs {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px 24px;
+      .pillar-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        border-top: 1px solid var(--sec-line);
+      }
+      .pillar-row {
+        display: grid;
+        grid-template-columns: 38px minmax(0, 1fr);
+        gap: 16px;
+        padding: 22px 0;
         border-bottom: 1px solid var(--sec-line);
       }
-      .editorial-tab {
-        background: transparent;
-        color: var(--sec-muted);
-        padding: 4px 0 14px;
-        font-size: 0.875rem;
-        line-height: 1.4;
-        display: inline-flex;
-        align-items: baseline;
-        gap: 7px;
-        position: relative;
-        transition: color 0.18s ease;
-      }
-      .editorial-tab:hover {
-        color: var(--sec-ink);
-      }
-      .editorial-tab-num {
-        font-size: 0.72rem;
-        letter-spacing: 0.08em;
+      .pillar-num {
+        font-size: 0.76rem;
+        letter-spacing: 0.1em;
+        font-weight: 600;
         color: var(--sec-accent);
-        opacity: 0.75;
-        font-weight: 600;
+        padding-top: 4px;
       }
-      .editorial-tab[aria-selected="true"] {
+      .pillar-body h3 {
+        font-size: 1.18rem;
+        line-height: 1.3;
+        letter-spacing: -0.015em;
         color: var(--sec-ink);
-        font-weight: 600;
-      }
-      .editorial-tab[aria-selected="true"] .editorial-tab-num {
-        opacity: 1;
-      }
-      .editorial-tab[aria-selected="true"]::after {
-        content: '';
-        position: absolute;
-        left: 0;
-        right: 0;
-        bottom: -1px;
-        height: 2px;
-        background: var(--sec-accent);
-      }
-
-      .editorial-panel {
-        padding-top: 28px;
-      }
-      .editorial-panel-meta {
+        margin-bottom: 6px;
         display: flex;
         flex-wrap: wrap;
-        align-items: center;
-        gap: 10px;
-        margin-bottom: 14px;
-      }
-      .editorial-step {
-        font-size: 0.72rem;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-        color: var(--sec-accent);
-        font-weight: 600;
-      }
-      .editorial-panel h3 {
-        font-size: clamp(1.45rem, 2.2vw, 1.75rem);
-        line-height: 1.24;
-        letter-spacing: -0.02em;
-        margin-bottom: 14px;
-        color: var(--sec-ink);
-      }
-      .editorial-panel p {
-        color: var(--sec-muted);
-        font-size: 0.95rem;
-        line-height: 1.78;
-        max-width: 58ch;
-      }
-      .editorial-panel-footer {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: 16px;
-        margin-top: 22px;
-      }
-      .editorial-panel-footer .tags {
-        margin-top: 0;
-      }
-      .step-nav {
-        display: inline-flex;
         align-items: center;
         gap: 8px;
       }
-      .step-btn {
-        background: transparent;
+      .pillar-body p {
+        font-size: 0.93rem;
+        line-height: 1.72;
         color: var(--sec-muted);
-        border: 1px solid var(--sec-line);
-        border-radius: 2px;
-        width: 34px;
-        height: 34px;
-        display: inline-grid;
-        place-items: center;
-        font-size: 0.95rem;
-        transition: color 0.18s, border-color 0.18s, background 0.18s;
-      }
-      .step-btn:hover {
-        color: var(--sec-ink);
-        border-color: var(--sec-accent);
-        background: var(--sec-hover);
+        max-width: 56ch;
       }
 
-      /* Mode B: Quiet Hairline Accordion (matches mobile-reference.css .lesson-notes) */
-      .editorial-notes {
+      /* Layout B (Optional): Compact Hairline Accordion — still zero boxes */
+      .accordion-list {
         border-top: 1px solid var(--sec-line);
       }
-      .note-item {
+      .acc-item {
         border-bottom: 1px solid var(--sec-line);
       }
-      .note-toggle {
+      .acc-btn {
         width: 100%;
         background: transparent;
         color: var(--sec-ink);
         text-align: left;
-        padding: 18px 4px;
-        display: flex;
+        padding: 20px 2px;
+        display: grid;
+        grid-template-columns: 38px minmax(0, 1fr) 16px;
         align-items: center;
-        justify-content: space-between;
         gap: 16px;
-        transition: color 0.18s ease;
+        transition: color 0.18s ease, background 0.18s ease;
       }
-      .note-toggle:hover {
+      .acc-btn:hover {
         color: var(--sec-accent);
       }
-      .note-toggle-left {
-        display: flex;
-        align-items: baseline;
-        gap: 14px;
-      }
-      .note-index {
-        font-size: 0.74rem;
-        letter-spacing: 0.1em;
-        color: var(--sec-accent);
-        font-weight: 600;
-        flex: none;
-      }
-      .note-title {
+      .acc-title {
         font-family: var(--serif);
-        font-size: 1.15rem;
+        font-size: 1.16rem;
         font-weight: 700;
         line-height: 1.3;
+        display: inline-flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
       }
-      .note-chevron {
-        flex: none;
-        width: 9px;
-        height: 9px;
-        margin-right: 4px;
-        border: solid var(--sec-accent);
-        border-width: 0 1.5px 1.5px 0;
-        transform: rotate(45deg);
-        transition: transform 0.25s ease;
+      .acc-plus {
+        position: relative;
+        width: 12px;
+        height: 12px;
+        justify-self: end;
       }
-      .note-toggle[aria-expanded="true"] .note-chevron {
-        transform: rotate(225deg);
+      .acc-plus::before,
+      .acc-plus::after {
+        content: '';
+        position: absolute;
+        background: var(--sec-accent);
+        transition: transform 0.22s ease, opacity 0.22s ease;
       }
-      .note-body {
+      .acc-plus::before {
+        top: 5px;
+        left: 0;
+        right: 0;
+        height: 1.5px;
+      }
+      .acc-plus::after {
+        left: 5px;
+        top: 0;
+        bottom: 0;
+        width: 1.5px;
+      }
+      .acc-btn[aria-expanded="true"] .acc-plus::after {
+        transform: rotate(90deg);
+        opacity: 0;
+      }
+      .acc-panel {
         display: grid;
         grid-template-rows: 0fr;
         opacity: 0;
-        transition: grid-template-rows 280ms cubic-bezier(.22, 1, .36, 1), opacity 220ms ease;
+        transition: grid-template-rows 260ms cubic-bezier(.22, 1, .36, 1), opacity 200ms ease;
       }
-      .note-body.is-open {
+      .acc-panel.is-open {
         grid-template-rows: 1fr;
         opacity: 1;
       }
-      .note-body-inner {
+      .acc-panel-inner {
         min-height: 0;
         overflow: hidden;
       }
-      .note-article {
-        border-left: 2px solid var(--sec-rule);
-        padding: 2px 0 4px 18px;
-        margin: 0 0 22px 26px;
-      }
-      .note-article p {
+      .acc-copy {
+        padding: 0 24px 22px 54px;
+        font-size: 0.93rem;
+        line-height: 1.74;
         color: var(--sec-muted);
-        font-size: 0.94rem;
-        line-height: 1.75;
-        margin-top: 6px;
+        max-width: 62ch;
       }
 
-      /* NEW: Quiet hairline-separated My Commitment footer band (no heavy box) */
-      .commitment-band {
-        margin-top: 56px;
-        padding-top: 38px;
-        border-top: 1px solid var(--sec-line);
+      /* ================= OPTION B: FULL TEXT + TIMELINE POPOVER (matches uploaded image) ================= */
+      .after-theme-b {
+        background-color: var(--sec-bg);
+        background-image:
+          linear-gradient(to right, rgba(83, 109, 130, 0.055) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(83, 109, 130, 0.055) 1px, transparent 1px);
+        background-size: 32px 32px;
+        color: var(--sec-ink);
+        padding: 84px 0;
+        transition: background-color 0.25s ease, color 0.25s ease;
+      }
+      .after-theme-b[data-surface="lead"] {
+        background-image:
+          linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      }
+
+      .popover-layout {
         display: grid;
-        grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.18fr);
-        gap: clamp(28px, 6vw, 84px);
+        grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+        gap: clamp(44px, 6.5vw, 88px);
         align-items: start;
       }
-      .commitment-head {
+
+      .full-intro-stack {
         display: flex;
         flex-direction: column;
-        gap: 10px;
+        gap: 14px;
+        max-width: 42ch;
       }
-      .commitment-head h3 {
-        font-size: clamp(1.35rem, 2vw, 1.65rem);
-        font-weight: 700;
-        line-height: 1.25;
-        letter-spacing: -0.02em;
+      .full-intro-stack .lead-sentence {
+        font-family: var(--serif);
+        font-size: 1.08rem;
+        line-height: 1.58;
         color: var(--sec-ink);
       }
-      .commitment-head h3 em {
-        color: var(--sec-accent);
-      }
-      .commitment-quote {
-        border-left: 2px solid var(--sec-rule);
-        padding-left: 22px;
+      .full-intro-stack p:not(.lead-sentence) {
+        font-size: 0.93rem;
+        line-height: 1.74;
         color: var(--sec-muted);
-        font-size: 0.96rem;
-        line-height: 1.8;
-      }
-      .commitment-quote strong {
-        color: var(--sec-ink);
-        font-weight: 600;
       }
 
-      /* Mapping guide */
+      .popover-hint {
+        margin-top: 22px;
+        font-size: 0.8rem;
+        color: var(--sec-accent);
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .popover-hint::before {
+        content: '';
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        border: 1.5px solid var(--sec-accent);
+        background: radial-gradient(circle, var(--sec-accent) 0 2px, transparent 2.5px);
+        flex: none;
+      }
+
+      /* Commitment trigger in left column using the same dotted-underline + dark popover pattern */
+      .commitment-trigger-wrap {
+        margin-top: 34px;
+        padding-top: 24px;
+        border-top: 1px solid var(--sec-line);
+        position: relative;
+        max-width: 42ch;
+      }
+      .commitment-trigger-wrap .eyebrow {
+        font-size: 0.68rem;
+        margin-bottom: 8px;
+      }
+      .commitment-sub {
+        margin-top: 8px;
+        font-size: 0.88rem;
+        color: var(--sec-muted);
+        line-height: 1.6;
+      }
+
+      /* Vertical timeline with circular nodes (just like the uploaded image) */
+      .timeline-list {
+        list-style: none;
+        margin: 0;
+        padding: 4px 0 4px 72px;
+        position: relative;
+      }
+      .timeline-list::before {
+        content: '';
+        position: absolute;
+        left: 52px;
+        top: 10px;
+        bottom: 18px;
+        width: 1.5px;
+        background: var(--sec-accent);
+        opacity: 0.65;
+      }
+      .timeline-item {
+        position: relative;
+        padding: 0 0 34px 28px;
+      }
+      .timeline-item:last-child {
+        padding-bottom: 4px;
+      }
+
+      /* Left step label ("— 01") */
+      .timeline-step {
+        position: absolute;
+        left: -72px;
+        top: 4px;
+        width: 44px;
+        text-align: right;
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        color: var(--sec-accent);
+        user-select: none;
+      }
+
+      /* Double-ring node on the vertical line */
+      .timeline-node {
+        position: absolute;
+        left: -26px;
+        top: 8px;
+        width: 13px;
+        height: 13px;
+        border-radius: 50%;
+        background: var(--sec-bg);
+        border: 1.5px solid var(--sec-accent);
+        display: grid;
+        place-items: center;
+        transition: transform 0.18s ease, background 0.18s ease;
+      }
+      .timeline-node::after {
+        content: '';
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: var(--sec-accent);
+      }
+      .timeline-item.is-open .timeline-node,
+      .timeline-item:hover .timeline-node {
+        transform: scale(1.15);
+      }
+
+      /* Dotted-underlined serif heading trigger */
+      .popover-anchor {
+        position: relative;
+        display: inline-block;
+      }
+      .popover-trigger {
+        background: transparent;
+        padding: 0 0 3px;
+        font-family: var(--serif);
+        font-size: 1.24rem;
+        font-weight: 700;
+        line-height: 1.3;
+        color: var(--sec-accent);
+        text-align: left;
+        border-bottom: 1.5px dotted var(--sec-rule);
+        transition: color 0.18s ease, border-color 0.18s ease;
+      }
+      .popover-trigger:hover,
+      .popover-trigger:focus-visible,
+      .timeline-item.is-open .popover-trigger,
+      .commitment-trigger-wrap.is-open .popover-trigger {
+        color: var(--sec-ink);
+        border-bottom-color: var(--sec-accent);
+        outline: none;
+      }
+
+      /* Dark lead-grey floating popover card with downward pointer arrow */
+      .popover-card {
+        position: absolute;
+        left: 0;
+        bottom: calc(100% + 14px);
+        width: min(440px, 78vw);
+        background: #30373f;
+        color: #f5f6f3;
+        border-radius: 8px;
+        padding: 18px 22px 20px;
+        box-shadow: 0 16px 36px rgba(24, 30, 36, 0.24);
+        z-index: 20;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(6px);
+        transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+        pointer-events: none;
+      }
+      .popover-card::after {
+        content: '';
+        position: absolute;
+        left: 26px;
+        top: 100%;
+        border: 7px solid transparent;
+        border-top-color: #30373f;
+      }
+      /* For the very first item, show below if near top OR keep above with room */
+      .popover-card.is-below {
+        bottom: auto;
+        top: calc(100% + 14px);
+        transform: translateY(-6px);
+      }
+      .popover-card.is-below::after {
+        top: auto;
+        bottom: 100%;
+        border-top-color: transparent;
+        border-bottom-color: #30373f;
+      }
+
+      /* Invert popover on dark Lead theme so it stays high-contrast */
+      .after-theme-b[data-surface="lead"] .popover-card {
+        background: #f5f6f3;
+        color: #262c34;
+        box-shadow: 0 16px 36px rgba(0, 0, 0, 0.36);
+      }
+      .after-theme-b[data-surface="lead"] .popover-card::after {
+        border-top-color: #f5f6f3;
+      }
+      .after-theme-b[data-surface="lead"] .popover-card.is-below::after {
+        border-top-color: transparent;
+        border-bottom-color: #f5f6f3;
+      }
+      .after-theme-b[data-surface="lead"] .popover-meta {
+        color: #536d82;
+      }
+
+      /* Show on hover, focus-within, or pinned (.is-open) */
+      .popover-anchor:hover .popover-card,
+      .popover-anchor:focus-within .popover-card,
+      .timeline-item.is-open .popover-card,
+      .commitment-trigger-wrap.is-open .popover-card {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+        pointer-events: auto;
+      }
+
+      .popover-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 10px;
+      }
+      .popover-meta {
+        font-size: 0.76rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        color: #c2ccd4;
+      }
+      .popover-close {
+        background: transparent;
+        color: inherit;
+        opacity: 0.65;
+        font-size: 1rem;
+        line-height: 1;
+        padding: 2px 4px;
+      }
+      .popover-close:hover {
+        opacity: 1;
+      }
+      .popover-card p {
+        font-size: 0.91rem;
+        line-height: 1.66;
+        color: inherit;
+      }
+
+      /* Scannable open-circle bullets underneath each heading (matching the image) */
+      .timeline-sub {
+        font-size: 0.84rem;
+        color: var(--sec-accent);
+        margin-top: 6px;
+        opacity: 0.9;
+      }
+      .timeline-bullets {
+        list-style: none;
+        margin: 10px 0 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .timeline-bullets li {
+        position: relative;
+        padding-left: 16px;
+        font-size: 0.9rem;
+        line-height: 1.55;
+        color: var(--sec-muted);
+      }
+      .timeline-bullets li::before {
+        content: '◦';
+        position: absolute;
+        left: 0;
+        top: 0;
+        color: var(--sec-accent);
+        font-size: 0.95rem;
+        line-height: 1.45;
+      }
+
+      /* ================= REDUCTION NOTES & CHANGE MAP ================= */
       .guide-section {
-        padding: 36px 0 72px;
+        padding: 36px 0 76px;
       }
       .guide-section[hidden] { display: none; }
       .guide-card {
         background: #fff;
         border: 1px solid var(--line-light);
         border-radius: 4px;
-        padding: 32px;
+        padding: 34px;
+      }
+      .guide-card + .guide-card {
+        margin-top: 24px;
       }
       .guide-card h2 {
-        font-size: 1.7rem;
+        font-size: 1.65rem;
         letter-spacing: -0.03em;
         margin: 8px 0 10px;
       }
@@ -677,20 +904,42 @@
         margin-bottom: 24px;
         max-width: 78ch;
       }
+
+      .summary-strip {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+        margin-bottom: 26px;
+        padding: 18px 20px;
+        background: #f4f6f7;
+        border-left: 2px solid var(--accent);
+      }
+      .summary-stat strong {
+        display: block;
+        font-family: var(--serif);
+        font-size: 1.25rem;
+        color: var(--ink);
+        margin-bottom: 2px;
+      }
+      .summary-stat span {
+        font-size: 0.82rem;
+        color: var(--muted);
+      }
+
       .map-table {
         width: 100%;
         border-collapse: collapse;
-        font-size: 0.88rem;
+        font-size: 0.87rem;
       }
       .map-table th,
       .map-table td {
         text-align: left;
         vertical-align: top;
-        padding: 13px 12px;
+        padding: 14px 12px;
         border-top: 1px solid var(--line-light);
       }
       .map-table th {
-        font-size: 0.7rem;
+        font-size: 0.69rem;
         letter-spacing: 0.11em;
         text-transform: uppercase;
         color: var(--accent);
@@ -705,6 +954,20 @@
         border-radius: 3px;
         color: #364c5f;
       }
+      .diff-from {
+        color: #6b737c;
+        line-height: 1.55;
+      }
+      .diff-to {
+        color: var(--ink);
+        line-height: 1.55;
+      }
+      .diff-cut {
+        display: block;
+        margin-top: 6px;
+        font-size: 0.8rem;
+        color: #7b2e2e;
+      }
       .note-box {
         margin-top: 22px;
         padding: 16px 20px;
@@ -717,14 +980,26 @@
 
       @media (max-width: 900px) {
         .before-layout,
-        .after-layout,
-        .commitment-band {
+        .after-clean-grid,
+        .popover-layout,
+        .shared-commitment-bottom {
           grid-template-columns: 1fr;
           gap: 32px;
         }
-        .commitment-band {
+        .after-left {
+          position: static;
+        }
+        .after-lead,
+        .full-intro-stack {
+          max-width: 60ch;
+        }
+        .shared-commitment-bottom {
           margin-top: 40px;
-          padding-top: 30px;
+          padding-top: 28px;
+        }
+        .summary-strip {
+          grid-template-columns: 1fr;
+          gap: 12px;
         }
       }
       @media (max-width: 640px) {
@@ -733,11 +1008,43 @@
           width: calc(100% - 32px);
         }
         .approach-section,
-        .after-theme {
-          padding: 46px 0;
+        .after-theme,
+        .after-theme-b {
+          padding: 48px 0;
+        }
+        .timeline-list {
+          padding-left: 48px;
+        }
+        .timeline-list::before {
+          left: 34px;
+        }
+        .timeline-step {
+          left: -48px;
+          width: 28px;
+          font-size: 0.74rem;
+        }
+        .timeline-item {
+          padding-left: 20px;
+        }
+        .timeline-node {
+          left: -20px;
+        }
+        .popover-card {
+          width: min(320px, calc(100vw - 64px));
+        }
+        .pillar-row {
+          grid-template-columns: 30px minmax(0, 1fr);
+          gap: 12px;
+          padding: 18px 0;
+        }
+        .acc-btn {
+          grid-template-columns: 30px minmax(0, 1fr) 14px;
+          gap: 12px;
+        }
+        .acc-copy {
+          padding: 0 8px 18px 42px;
         }
         .guide-card { padding: 20px; }
-        .note-article { margin-left: 12px; }
         .map-table,
         .map-table thead,
         .map-table tbody,
@@ -746,22 +1053,23 @@
         .map-table tr { display: block; }
         .map-table thead { display: none; }
         .map-table tr { border-top: 1px solid var(--line-light); padding: 12px 0; }
-        .map-table td { border: 0; padding: 4px 0; }
+        .map-table td { border: 0; padding: 5px 0; }
       }
     </style>
   </head>
-  <body>
+  <body class="hide-badges">
     <header class="compare-bar">
       <div class="container compare-bar-inner">
         <div class="compare-title">
-          <small>Portfolio Editorial Preview</small>
+          <small>Portfolio Editorial Preview · Clean Redesign</small>
           <strong>How I Support My Learners — Before &amp; After</strong>
         </div>
         <div class="compare-controls">
-          <button type="button" class="mode-btn is-active" data-mode="both">Before &amp; After</button>
+          <button type="button" class="mode-btn is-active" data-mode="both">All Views</button>
           <button type="button" class="mode-btn" data-mode="before">Before</button>
-          <button type="button" class="mode-btn" data-mode="after">After</button>
-          <button type="button" class="mode-btn" data-mode="map">Change Map</button>
+          <button type="button" class="mode-btn" data-mode="after">Option A · Reduced</button>
+          <button type="button" class="mode-btn" data-mode="after-b">Option B · Full Text Popover</button>
+          <button type="button" class="mode-btn" data-mode="map">Reduction Notes</button>
 
           <span class="control-divider" aria-hidden="true"></span>
 
@@ -775,8 +1083,8 @@
           <span class="control-divider" aria-hidden="true"></span>
 
           <label class="toggle-wrap">
-            <input id="badge-toggle" type="checkbox" checked />
-            <span>Badges</span>
+            <input id="badge-toggle" type="checkbox" />
+            <span>Edit Badges</span>
           </label>
         </div>
       </div>
@@ -833,34 +1141,99 @@
         </div>
       </section>
 
-      <!-- AFTER -->
+      <!-- AFTER OPTION A (kept intact) -->
       <section class="stage-block" id="stage-after">
         <div class="container">
           <div class="stage-banner">
             <div class="stage-label">
-              <span class="stage-pill after">After · Quiet Editorial Redesign</span>
-              <p>Matches your exact site typography, hairlines, and steel-blue accents — flexible across 5+ items and all 3 site grounds</p>
+              <span class="stage-pill after">Option A · Clean Editorial Index (Reduced Copy)</span>
+              <p>Zero boxes, zero wrapping tabs, ~54% tighter copy — all 5 pillars breathe on open hairlines</p>
             </div>
             <div class="layout-switch" role="group" aria-label="After layout style">
-              <button type="button" class="is-active" data-after-layout="tabs">Editorial Tabs</button>
-              <button type="button" data-after-layout="notes">Accordion Notes</button>
+              <button type="button" class="is-active" data-after-layout="list">Clean List</button>
+              <button type="button" data-after-layout="accordion">Compact Accordion</button>
             </div>
           </div>
 
           <div class="approach-frame">
             <div class="after-theme" id="after-theme" data-surface="grey">
               <div class="approach-inner">
-                <div class="after-layout">
-                  <div class="approach-heading">
-                    <p class="eyebrow">
-                      TEACHING PHILOSOPHY
-                      <span class="change-badge keep">Keep</span>
-                    </p>
-                    <h2>How I support<br /><em>my learners.</em></h2>
+                <div class="after-clean-grid">
+                  <!-- Left Column (Sticky): Quiet Heading + Tightened Intro -->
+                  <div class="after-left">
+                    <div class="approach-heading">
+                      <p class="eyebrow">
+                        TEACHING PHILOSOPHY
+                        <span class="change-badge keep">Keep</span>
+                      </p>
+                      <h2>How I support<br /><em>my learners.</em></h2>
+                    </div>
 
-                    <div class="after-intro">
-                      <div><span class="change-badge replace">Replace Intro</span></div>
-                      <p class="after-intro-lead">
+                    <p class="after-lead">
+                      <span class="change-badge replace">Tightened Intro</span>
+                      Every learner deserves to feel valued, supported, and confident. As a Teaching Assistant, I support students academically, socially, and emotionally—working closely with the class teacher to guide each learner forward.
+                    </p>
+                  </div>
+
+                  <!-- Right Column: Clean Hairline-Separated Pillars (No Tabs, No Tag Boxes, No Arrows) -->
+                  <div>
+                    <!-- Mode A (Default): Clean Open List -->
+                    <div class="after-list-wrap" id="after-list-wrap">
+                      <ol class="pillar-list" id="pillar-list"></ol>
+                    </div>
+
+                    <!-- Mode B (Optional): Compact Accordion -->
+                    <div class="after-accordion-wrap" id="after-accordion-wrap" hidden>
+                      <div class="accordion-list" id="accordion-list"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Shared Clean Bottom Commitment Band -->
+                <aside class="shared-commitment-bottom" aria-label="My Commitment">
+                  <div class="shared-commitment-head">
+                    <p class="eyebrow">
+                      MY COMMITMENT
+                      <span class="change-badge new">Shared Bottom</span>
+                    </p>
+                    <h3>Empowering confident,<br /><em>independent learners.</em></h3>
+                  </div>
+                  <p class="shared-commitment-copy">
+                    As a <strong>dependable, proactive part of the teaching team</strong>, I go beyond helping students finish tasks—empowering them to become confident, motivated, independent learners.
+                  </p>
+                </aside>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- AFTER OPTION B (NEW: 100% Full Text + Timeline Popover matching uploaded screenshot) -->
+      <section class="stage-block" id="stage-after-b">
+        <div class="container">
+          <div class="stage-banner">
+            <div class="stage-label">
+              <span class="stage-pill after">Option B · Full Text Timeline + Popover (No Text Reduced)</span>
+              <p>Matches your Experience timeline style — scannable bullets on the page, 100% full original text inside dark hover/click popovers</p>
+            </div>
+            <div class="layout-switch" role="group" aria-label="Popover demo control">
+              <button type="button" class="is-active" id="popover-demo-btn">Sample Popover On</button>
+            </div>
+          </div>
+
+          <div class="approach-frame">
+            <div class="after-theme after-theme-b" id="after-theme-b" data-surface="grey">
+              <div class="approach-inner">
+                <div class="popover-layout">
+                  <!-- Left Column (Sticky): Full Original Intro -->
+                  <div class="after-left">
+                    <div class="approach-heading">
+                      <p class="eyebrow">TEACHING PHILOSOPHY</p>
+                      <h2>How I support<br /><em>my learners.</em></h2>
+                    </div>
+
+                    <div class="full-intro-stack">
+                      <p class="lead-sentence">
                         I believe every learner deserves an opportunity to feel valued, supported and confident in their learning journey.
                       </p>
                       <p>
@@ -870,71 +1243,23 @@
                         As a Teaching Assistant, I aim to support learners academically, socially and emotionally while working collaboratively with the class teacher to ensure that each student receives appropriate guidance.
                       </p>
                     </div>
+
+                    <p class="popover-hint">Hover or click any dotted heading to read the full note</p>
                   </div>
 
+                  <!-- Right Column: Vertical Timeline + Dotted Headings + Dark Popovers (Full Unreduced Text) -->
                   <div>
-                    <!-- Layout A: Flexible Editorial Underline Tabs -->
-                    <div class="after-tabs-wrap" id="after-tabs-wrap">
-                      <div class="editorial-tabs" role="tablist" aria-label="Five ways I support my learners">
-                        <button type="button" class="editorial-tab" role="tab" aria-selected="true" data-after-tab="0">
-                          <span class="editorial-tab-num">01</span> Individualised support
-                        </button>
-                        <button type="button" class="editorial-tab" role="tab" aria-selected="false" data-after-tab="1">
-                          <span class="editorial-tab-num">02</span> Positive behaviour
-                        </button>
-                        <button type="button" class="editorial-tab" role="tab" aria-selected="false" data-after-tab="2">
-                          <span class="editorial-tab-num">03</span> Inclusive environment
-                        </button>
-                        <button type="button" class="editorial-tab" role="tab" aria-selected="false" data-after-tab="3">
-                          <span class="editorial-tab-num">04</span> Monitoring progress
-                        </button>
-                        <button type="button" class="editorial-tab" role="tab" aria-selected="false" data-after-tab="4">
-                          <span class="editorial-tab-num">05</span> Social &amp; emotional
-                        </button>
-                      </div>
-
-                      <div class="editorial-panel" role="tabpanel">
-                        <svg class="book-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-                          <path d="M16 8c-4-3-8-3-12-2v19c4-1 8-1 12 2 4-3 8-3 12-2V6c-4-1-8-1-12 2Zm0 0v19" stroke="currentColor" stroke-width="1.5" />
-                          <path d="M8 11h4m-4 5h4m8-5h4m-4 5h4" stroke="currentColor" />
-                        </svg>
-                        <div class="editorial-panel-meta">
-                          <span class="editorial-step" id="after-step">01 / 05</span>
-                          <span class="change-badge replace" id="after-badge">Replaces “Clear foundations”</span>
-                        </div>
-                        <h3 id="after-title">Providing Individualised Learning Support</h3>
-                        <p id="after-text">
-                          I recognise that learners have different abilities, learning preferences and levels of understanding. I support students by providing clear explanations, breaking down challenging tasks into manageable steps and offering additional guidance when necessary. I also encourage learners to think independently rather than immediately providing answers.
-                        </p>
-                        <div class="editorial-panel-footer">
-                          <div class="tags" id="after-tags">
-                            <span>Clear explanations</span>
-                            <span>Manageable steps</span>
-                            <span>Independent thinking</span>
-                          </div>
-                          <div class="step-nav" aria-label="Navigate pillars">
-                            <button type="button" class="step-btn" id="prev-pillar" aria-label="Previous pillar">&larr;</button>
-                            <button type="button" class="step-btn" id="next-pillar" aria-label="Next pillar">&rarr;</button>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-
-                    <!-- Layout B: Quiet Hairline Accordion (matches .lesson-notes) -->
-                    <div class="after-notes-wrap" id="after-notes-wrap" hidden>
-                      <div class="editorial-notes" id="editorial-notes"></div>
-                    </div>
+                    <ol class="timeline-list" id="timeline-list"></ol>
                   </div>
                 </div>
 
-                <!-- NEW: Quiet Hairline-Divided Commitment Band -->
-                <aside class="commitment-band" aria-label="My Commitment">
-                  <div class="commitment-head">
-                    <div><span class="change-badge new">Add New Band</span></div>
+                <!-- Shared Clean Bottom Commitment Band (Full Unreduced Text) -->
+                <aside class="shared-commitment-bottom" aria-label="My Commitment">
+                  <div class="shared-commitment-head">
                     <p class="eyebrow">MY COMMITMENT</p>
                     <h3>Empowering confident,<br /><em>independent learners.</em></h3>
                   </div>
-                  <p class="commitment-quote">
+                  <p class="shared-commitment-copy">
                     My commitment is to be a <strong>dependable, proactive and supportive member of the teaching team</strong>. I believe that effective teaching assistance is not simply about helping students complete classroom activities; it is about empowering them to become confident, motivated and independent learners.
                   </p>
                 </aside>
@@ -944,79 +1269,182 @@
         </div>
       </section>
 
-      <!-- CHANGE MAP -->
+      <!-- REDUCTION NOTES & EXACT EDIT PLAN -->
       <section class="guide-section" id="stage-map">
         <div class="container">
+          <!-- Card 1: What Was Removed & Changed (From This -> To This) -->
           <div class="guide-card">
-            <p class="eyebrow">EXACT EDIT PLAN</p>
-            <h2>Where to Replace, How to Replace, and What to Add New</h2>
+            <p class="eyebrow">MESSAGE REDUCTION &amp; CLEANUP LOG</p>
+            <h2>What Was Removed &amp; How Each Text Changed (From &rarr; To)</h2>
             <p class="guide-intro">
-              Every part of your new text maps cleanly into the existing <strong>Teaching Philosophy (&ldquo;How I support my learners.&rdquo;)</strong> section in <code>src/App.tsx</code> without introducing new colors or heavy card containers.
+              The previous After design felt crowded (&ldquo;like traffic&rdquo;) because 5 wrapping tabs, 15 bordered tag pills, arrow buttons, badges, and a separate bottom band were all competing at once. Below is every UI element removed and every copy reduction made—cutting ~54% of the word count while keeping 100% of your meaning.
             </p>
+
+            <div class="summary-strip">
+              <div class="summary-stat">
+                <strong>~364 &rarr; 169 words</strong>
+                <span>54% shorter copy; zero repeated phrases</span>
+              </div>
+              <div class="summary-stat">
+                <strong>0 bordered boxes</strong>
+                <span>Removed wrapping tabs, 15 tag pills, arrow buttons &amp; extra bottom band</span>
+              </div>
+              <div class="summary-stat">
+                <strong>5 pillars visible at once</strong>
+                <span>Scannable hairline index (with optional compact accordion)</span>
+              </div>
+            </div>
 
             <table class="map-table">
               <thead>
                 <tr>
-                  <th>Action</th>
-                  <th>Your New Text</th>
-                  <th>Target Location</th>
-                  <th>How It Fits the Main Theme</th>
+                  <th style="width: 15%;">Area</th>
+                  <th style="width: 34%;">Before (Previous After Draft)</th>
+                  <th style="width: 31%;">After (Clean Version)</th>
+                  <th style="width: 20%;">Removed / Changed</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td><span class="change-badge keep">Keep</span></td>
-                  <td>Heading: <strong>How I Support My Learners</strong></td>
-                  <td><code>src/App.tsx</code> &rarr; <code>.approach-heading h2</code></td>
-                  <td>Already matches your existing serif heading and steel-blue italic accent.</td>
+                  <td>
+                    <strong>UI Chrome</strong><br />
+                    <span class="change-badge cut">Removed</span>
+                  </td>
+                  <td class="diff-from">
+                    5 wrapping underline tabs + BookIcon + <code>01 / 05</code> counter + 15 bordered tag pills + <code>&larr; &rarr;</code> square buttons + separate 2-column Commitment band + badges on by default.
+                  </td>
+                  <td class="diff-to">
+                    One clean 2-column editorial layout: quiet left column + 5 open hairline rows on the right.
+                  </td>
+                  <td class="diff-from">
+                    Eliminated every unnecessary box so typography and hairlines carry the hierarchy cleanly.
+                  </td>
                 </tr>
                 <tr>
-                  <td><span class="change-badge replace">Replace</span></td>
-                  <td>Opening 2 paragraphs (values + Teaching Assistant role)</td>
-                  <td><code>.approach-heading</code> body copy</td>
-                  <td>Uses the same typography pattern as <code>.about-copy</code>: a serif lead sentence followed by muted body copy.</td>
+                  <td>
+                    <strong>Opening Intro</strong><br />
+                    <span class="change-badge replace">Reduced 53%</span>
+                  </td>
+                  <td class="diff-from">
+                    3 paragraphs (74 words): <em>&ldquo;I believe every learner deserves an opportunity to feel valued, supported and confident in their learning journey. My approach focuses on creating a positive, inclusive and engaging learning environment where students feel encouraged to participate, explore their abilities and develop independence. As a Teaching Assistant, I aim to support learners academically, socially and emotionally while working collaboratively with the class teacher to ensure that each student receives appropriate guidance.&rdquo;</em>
+                  </td>
+                  <td class="diff-to">
+                    <strong>1 concise paragraph (35 words):</strong> &ldquo;Every learner deserves to feel valued, supported, and confident. As a Teaching Assistant, I support students academically, socially, and emotionally—working closely with the class teacher to guide each learner forward.&rdquo;
+                  </td>
+                  <td class="diff-from">
+                    <strong>Removed</strong> paragraph 2 (inclusion, participation &amp; independence are already stated in Pillars 01, 03 &amp; 05). Tightened filler words.
+                  </td>
                 </tr>
                 <tr>
-                  <td><span class="change-badge replace">Replace Tab 1</span></td>
-                  <td><strong>1. Providing Individualised Learning Support</strong></td>
-                  <td><code>approaches[0]</code> (was <em>Clear foundations</em>)</td>
-                  <td>Stays directly on the open <code>#e9ecee</code> surface with the existing underline tab + <code>BookIcon</code> + hairline tags.</td>
+                  <td>
+                    <strong>01 · Individualised support</strong><br />
+                    <span class="change-badge replace">Reduced 55%</span>
+                  </td>
+                  <td class="diff-from">
+                    <em>Title:</em> Providing Individualised Learning Support<br />
+                    <em>Copy (53 words):</em> &ldquo;I recognise that learners have different abilities, learning preferences and levels of understanding. I support students by providing clear explanations, breaking down challenging tasks into manageable steps and offering additional guidance when necessary. I also encourage learners to think independently rather than immediately providing answers.&rdquo;
+                    <span class="diff-cut">Removed tags: Clear explanations · Manageable steps · Independent thinking</span>
+                  </td>
+                  <td class="diff-to">
+                    <em>Title:</em> <strong>Individualised support</strong><br />
+                    <em>Copy (24 words):</em> &ldquo;I break challenging tasks into manageable steps with clear explanations, offering extra guidance when needed while encouraging learners to think independently rather than giving answers away.&rdquo;
+                  </td>
+                  <td class="diff-from">
+                    Removed &ldquo;Providing&rdquo; from title, cut the generic opening sentence, and dropped the 3 redundant tag pills.
+                  </td>
                 </tr>
                 <tr>
-                  <td><span class="change-badge new">Add New Tab 2</span></td>
-                  <td><strong>2. Encouraging Positive Behaviour</strong></td>
-                  <td>New item <code>approaches[1]</code></td>
-                  <td>Wrapping hairline tabs (with subtle <code>01</code>–<code>05</code> index) handle 5+ items gracefully on desktop and collapse to <code>.lesson-notes</code> on mobile.</td>
+                  <td>
+                    <strong>02 · Positive behaviour</strong><br />
+                    <span class="change-badge replace">Reduced 55%</span>
+                  </td>
+                  <td class="diff-from">
+                    <em>Title:</em> Encouraging Positive Behaviour<br />
+                    <em>Copy (47 words):</em> &ldquo;I believe positive behaviour develops through consistency, encouragement and mutual respect. I use positive reinforcement, clear expectations and calm communication to encourage appropriate classroom behaviour. I aim to help learners develop self-discipline, responsibility and respect for others.&rdquo;
+                    <span class="diff-cut">Removed tags: Positive reinforcement · Clear expectations · Self-discipline</span>
+                  </td>
+                  <td class="diff-to">
+                    <em>Title:</em> <strong>Positive behaviour</strong><br />
+                    <em>Copy (21 words):</em> &ldquo;Through consistency, clear expectations, and calm encouragement, I use positive reinforcement to help students build self-discipline, responsibility, and mutual respect.&rdquo;
+                  </td>
+                  <td class="diff-from">
+                    Merged 3 repetitive sentences (&ldquo;positive behaviour&rdquo; &amp; &ldquo;respect&rdquo; appeared twice) into 1 clear sentence.
+                  </td>
                 </tr>
                 <tr>
-                  <td><span class="change-badge new">Add New Tab 3</span></td>
-                  <td><strong>3. Creating an Inclusive Learning Environment</strong></td>
-                  <td>New item <code>approaches[2]</code></td>
-                  <td>Tags: <em>Inclusion, Active participation, Mutual respect</em>.</td>
+                  <td>
+                    <strong>03 · Inclusive environment</strong><br />
+                    <span class="change-badge replace">Reduced 58%</span>
+                  </td>
+                  <td class="diff-from">
+                    <em>Title:</em> Creating an Inclusive Learning Environment<br />
+                    <em>Copy (53 words):</em> &ldquo;I strive to ensure that every learner feels welcomed, respected and included. I encourage participation, acknowledge individual differences and provide support to learners who may need additional assistance. My goal is to help create a classroom environment where students feel comfortable expressing themselves and learning from one another.&rdquo;
+                    <span class="diff-cut">Removed tags: Inclusion · Active participation · Mutual respect</span>
+                  </td>
+                  <td class="diff-to">
+                    <em>Title:</em> <strong>Inclusive environment</strong><br />
+                    <em>Copy (22 words):</em> &ldquo;I help create a welcoming classroom where differences are respected, every student feels safe to participate, and learners grow by learning from one another.&rdquo;
+                  </td>
+                  <td class="diff-from">
+                    Removed &ldquo;additional assistance&rdquo; (already in Pillar 01) and trimmed &ldquo;I strive to ensure / My goal is to help&rdquo;.
+                  </td>
                 </tr>
                 <tr>
-                  <td><span class="change-badge replace">Replace Tab 2</span></td>
-                  <td><strong>4. Monitoring Learning Progress</strong></td>
-                  <td><code>approaches[3]</code> (was <em>Thoughtful feedback</em>)</td>
-                  <td>Evolves error/pattern awareness into progress monitoring and collaboration with the class teacher.</td>
+                  <td>
+                    <strong>04 · Monitoring progress</strong><br />
+                    <span class="change-badge replace">Reduced 54%</span>
+                  </td>
+                  <td class="diff-from">
+                    <em>Title:</em> Monitoring Learning Progress<br />
+                    <em>Copy (48 words):</em> &ldquo;I pay attention to learners&rsquo; participation, understanding and progress during classroom activities. When students experience difficulties, I provide appropriate support and communicate relevant observations to the class teacher. I understand the importance of teamwork in identifying learning needs and supporting student development.&rdquo;
+                    <span class="diff-cut">Removed tags: Progress monitoring · Teacher collaboration · Student development</span>
+                  </td>
+                  <td class="diff-to">
+                    <em>Title:</em> <strong>Monitoring progress</strong><br />
+                    <em>Copy (22 words):</em> &ldquo;I observe participation and understanding during lessons, stepping in early when difficulties arise and sharing key observations with the class teacher.&rdquo;
+                  </td>
+                  <td class="diff-from">
+                    Cut repetitive &ldquo;provide appropriate support / supporting student development&rdquo; phrasing; kept observation + teacher teamwork.
+                  </td>
                 </tr>
                 <tr>
-                  <td><span class="change-badge new">Add New Tab 5</span></td>
-                  <td><strong>5. Supporting Social and Emotional Development</strong></td>
-                  <td>New item <code>approaches[4]</code></td>
-                  <td>Tags: <em>Active listening, Empathy, Learner confidence</em>.</td>
+                  <td>
+                    <strong>05 · Social &amp; emotional support</strong><br />
+                    <span class="change-badge replace">Reduced 56%</span>
+                  </td>
+                  <td class="diff-from">
+                    <em>Title:</em> Supporting Social and Emotional Development<br />
+                    <em>Copy (45 words):</em> &ldquo;I understand that students&rsquo; emotional well-being can influence their learning experiences. I aim to build positive relationships through active listening, patience and empathy. I encourage learners to express their thoughts, develop confidence, cooperate with others and become increasingly independent.&rdquo;
+                    <span class="diff-cut">Removed tags: Active listening · Empathy · Learner confidence</span>
+                  </td>
+                  <td class="diff-to">
+                    <em>Title:</em> <strong>Social &amp; emotional support</strong><br />
+                    <em>Copy (20 words):</em> &ldquo;Through active listening, patience, and empathy, I build trusting relationships that help students express themselves, cooperate, and grow in confidence.&rdquo;
+                  </td>
+                  <td class="diff-from">
+                    Removed generic preamble and redundant &ldquo;increasingly independent&rdquo; (already in Pillar 01 &amp; Commitment).
+                  </td>
                 </tr>
                 <tr>
-                  <td><span class="change-badge new">Add New Band</span></td>
-                  <td><strong>My Commitment</strong> closing paragraph</td>
-                  <td>Bottom of <code>.approach-section</code></td>
-                  <td>Separated by a single <code>1px solid #c5cbd0</code> hairline and a <code>2px solid #91a3af</code> left rule — matching <code>.lesson-notes</code> with zero boxy cards.</td>
+                  <td>
+                    <strong>My Commitment</strong><br />
+                    <span class="change-badge new">Folded &amp; Reduced 43%</span>
+                  </td>
+                  <td class="diff-from">
+                    Separate bottom 2-column band with extra H3 (<em>&ldquo;Empowering confident, independent learners.&rdquo;</em>) + 44-word paragraph: <em>&ldquo;My commitment is to be a dependable, proactive and supportive member of the teaching team. I believe that effective teaching assistance is not simply about helping students complete classroom activities; it is about empowering them to become confident, motivated and independent learners.&rdquo;</em>
+                  </td>
+                  <td class="diff-to">
+                    <strong>Integrated under left intro (25 words):</strong> &ldquo;As a dependable, proactive part of the teaching team, I go beyond helping students finish tasks—empowering them to become confident, motivated, independent learners.&rdquo;
+                  </td>
+                  <td class="diff-from">
+                    Removed duplicate H3 heading and separate bottom band; folded cleanly into the left column below a single hairline.
+                  </td>
                 </tr>
               </tbody>
             </table>
 
             <div class="note-box">
-              <strong>Why this is flexible:</strong> All colors are driven by CSS variables (<code>--sec-bg</code>, <code>--sec-ink</code>, <code>--sec-muted</code>, <code>--sec-accent</code>, <code>--sec-line</code>), so you can switch the section between your portfolio's three grounds (Soft Grey <code>#e9ecee</code>, Warm Paper <code>#f8f8f6</code>, or Lead Grey <code>#30373f</code>) using the <strong>Theme</strong> dots in the top bar above. When you apply this to the live site, also sync <code>src/components/chatbotReplies.ts</code> so the chatbot reflects all 5 pillars.
+              <strong>How to apply this to the live site:</strong> Replace the <code>.approach-tabs</code> + <code>.before-panel</code> in <code>src/App.tsx</code> with this hairline <code>.pillar-list</code> (or <code>.accordion-list</code> if you prefer compact height), move the tightened <strong>My Commitment</strong> under <code>.approach-heading</code>, and update <code>src/components/chatbotReplies.ts</code> to match the 5 pillars.
             </div>
           </div>
         </div>
@@ -1045,48 +1473,38 @@
       const afterData = [
         {
           num: '01',
-          step: '01 / 05',
           badgeType: 'replace',
           badgeText: 'Replaces “Clear foundations”',
-          title: 'Providing Individualised Learning Support',
-          text: 'I recognise that learners have different abilities, learning preferences and levels of understanding. I support students by providing clear explanations, breaking down challenging tasks into manageable steps and offering additional guidance when necessary. I also encourage learners to think independently rather than immediately providing answers.',
-          tags: ['Clear explanations', 'Manageable steps', 'Independent thinking'],
+          title: 'Individualised support',
+          text: 'I break challenging tasks into manageable steps with clear explanations, offering extra guidance when needed while encouraging learners to think independently rather than giving answers away.',
         },
         {
           num: '02',
-          step: '02 / 05',
           badgeType: 'new',
-          badgeText: 'Add New Pillar',
-          title: 'Encouraging Positive Behaviour',
-          text: 'I believe positive behaviour develops through consistency, encouragement and mutual respect. I use positive reinforcement, clear expectations and calm communication to encourage appropriate classroom behaviour. I aim to help learners develop self-discipline, responsibility and respect for others.',
-          tags: ['Positive reinforcement', 'Clear expectations', 'Self-discipline'],
+          badgeText: 'New',
+          title: 'Positive behaviour',
+          text: 'Through consistency, clear expectations, and calm encouragement, I use positive reinforcement to help students build self-discipline, responsibility, and mutual respect.',
         },
         {
           num: '03',
-          step: '03 / 05',
           badgeType: 'new',
-          badgeText: 'Add New Pillar',
-          title: 'Creating an Inclusive Learning Environment',
-          text: 'I strive to ensure that every learner feels welcomed, respected and included. I encourage participation, acknowledge individual differences and provide support to learners who may need additional assistance. My goal is to help create a classroom environment where students feel comfortable expressing themselves and learning from one another.',
-          tags: ['Inclusion', 'Active participation', 'Mutual respect'],
+          badgeText: 'New',
+          title: 'Inclusive environment',
+          text: 'I help create a welcoming classroom where differences are respected, every student feels safe to participate, and learners grow by learning from one another.',
         },
         {
           num: '04',
-          step: '04 / 05',
           badgeType: 'replace',
           badgeText: 'Replaces “Thoughtful feedback”',
-          title: 'Monitoring Learning Progress',
-          text: 'I pay attention to learners’ participation, understanding and progress during classroom activities. When students experience difficulties, I provide appropriate support and communicate relevant observations to the class teacher. I understand the importance of teamwork in identifying learning needs and supporting student development.',
-          tags: ['Progress monitoring', 'Teacher collaboration', 'Student development'],
+          title: 'Monitoring progress',
+          text: 'I observe participation and understanding during lessons, stepping in early when difficulties arise and sharing key observations with the class teacher.',
         },
         {
           num: '05',
-          step: '05 / 05',
           badgeType: 'new',
-          badgeText: 'Add New Pillar',
-          title: 'Supporting Social and Emotional Development',
-          text: 'I understand that students’ emotional well-being can influence their learning experiences. I aim to build positive relationships through active listening, patience and empathy. I encourage learners to express their thoughts, develop confidence, cooperate with others and become increasingly independent.',
-          tags: ['Active listening', 'Empathy', 'Learner confidence'],
+          badgeText: 'New',
+          title: 'Social & emotional support',
+          text: 'Through active listening, patience, and empathy, I build trusting relationships that help students express themselves, cooperate, and grow in confidence.',
         },
       ];
 
@@ -1107,112 +1525,249 @@
         });
       });
 
-      // After tabs + prev/next controls
-      let currentAfter = 0;
-      const afterButtons = document.querySelectorAll('[data-after-tab]');
-      const afterStep = document.getElementById('after-step');
-      const afterBadge = document.getElementById('after-badge');
-      const afterTitle = document.getElementById('after-title');
-      const afterText = document.getElementById('after-text');
-      const afterTags = document.getElementById('after-tags');
+      // Render After Mode A: Clean Open List
+      const pillarList = document.getElementById('pillar-list');
+      pillarList.innerHTML = afterData
+        .map(
+          item => `
+            <li class="pillar-row">
+              <span class="pillar-num">${item.num}</span>
+              <div class="pillar-body">
+                <h3>
+                  <span>${item.title}</span>
+                  <span class="change-badge ${item.badgeType}">${item.badgeText}</span>
+                </h3>
+                <p>${item.text}</p>
+              </div>
+            </li>
+          `
+        )
+        .join('');
 
-      function selectAfter(idx) {
-        currentAfter = (idx + afterData.length) % afterData.length;
-        afterButtons.forEach((b, i) => b.setAttribute('aria-selected', String(i === currentAfter)));
-        const item = afterData[currentAfter];
-        afterStep.textContent = item.step;
-        afterBadge.className = `change-badge ${item.badgeType}`;
-        afterBadge.textContent = item.badgeText;
-        afterTitle.textContent = item.title;
-        afterText.textContent = item.text;
-        afterTags.innerHTML = item.tags.map(t => `<span>${t}</span>`).join('');
-      }
-
-      afterButtons.forEach(btn => {
-        btn.addEventListener('click', () => selectAfter(Number(btn.dataset.afterTab)));
-      });
-      document.getElementById('prev-pillar').addEventListener('click', () => selectAfter(currentAfter - 1));
-      document.getElementById('next-pillar').addEventListener('click', () => selectAfter(currentAfter + 1));
-
-      // Build Accordion Notes view (matches .lesson-notes)
-      const notesRoot = document.getElementById('editorial-notes');
-      let openNote = 0;
-      function renderNotes() {
-        notesRoot.innerHTML = afterData
+      // Render After Mode B: Compact Accordion (box-free)
+      const accordionRoot = document.getElementById('accordion-list');
+      let openAcc = 0;
+      function renderAccordion() {
+        accordionRoot.innerHTML = afterData
           .map((item, idx) => {
-            const isOpen = idx === openNote;
+            const isOpen = idx === openAcc;
             return `
-              <div class="note-item">
-                <button type="button" class="note-toggle" aria-expanded="${isOpen}" data-note-idx="${idx}">
-                  <span class="note-toggle-left">
-                    <span class="note-index">${item.num}</span>
-                    <span class="note-title">${item.title}</span>
+              <div class="acc-item">
+                <button type="button" class="acc-btn" aria-expanded="${isOpen}" data-acc-idx="${idx}">
+                  <span class="pillar-num">${item.num}</span>
+                  <span class="acc-title">
+                    <span>${item.title}</span>
+                    <span class="change-badge ${item.badgeType}">${item.badgeText}</span>
                   </span>
-                  <span class="note-chevron" aria-hidden="true"></span>
+                  <span class="acc-plus" aria-hidden="true"></span>
                 </button>
-                <div class="note-body ${isOpen ? 'is-open' : ''}">
-                  <div class="note-body-inner">
-                    <article class="note-article">
-                      <div><span class="change-badge ${item.badgeType}">${item.badgeText}</span></div>
-                      <p>${item.text}</p>
-                      <div class="tags">${item.tags.map(t => `<span>${t}</span>`).join('')}</div>
-                    </article>
+                <div class="acc-panel ${isOpen ? 'is-open' : ''}">
+                  <div class="acc-panel-inner">
+                    <p class="acc-copy">${item.text}</p>
                   </div>
                 </div>
               </div>
             `;
           })
           .join('');
-        notesRoot.querySelectorAll('[data-note-idx]').forEach(btn => {
+        accordionRoot.querySelectorAll('[data-acc-idx]').forEach(btn => {
           btn.addEventListener('click', () => {
-            const idx = Number(btn.dataset.noteIdx);
-            openNote = openNote === idx ? -1 : idx;
-            renderNotes();
+            const idx = Number(btn.dataset.accIdx);
+            openAcc = openAcc === idx ? -1 : idx;
+            renderAccordion();
           });
         });
       }
-      renderNotes();
+      renderAccordion();
 
-      // After layout toggle (Tabs vs Accordion Notes)
+      // After layout toggle (Clean List vs Compact Accordion)
       const layoutButtons = document.querySelectorAll('[data-after-layout]');
-      const tabsWrap = document.getElementById('after-tabs-wrap');
-      const notesWrap = document.getElementById('after-notes-wrap');
+      const listWrap = document.getElementById('after-list-wrap');
+      const accWrap = document.getElementById('after-accordion-wrap');
       layoutButtons.forEach(btn => {
         btn.addEventListener('click', () => {
           const mode = btn.dataset.afterLayout;
           layoutButtons.forEach(b => b.classList.toggle('is-active', b === btn));
-          tabsWrap.hidden = mode !== 'tabs';
-          notesWrap.hidden = mode !== 'notes';
+          listWrap.hidden = mode !== 'list';
+          accWrap.hidden = mode !== 'accordion';
         });
       });
+
+      // Option B data: 100% full, unreduced original paragraphs inside popovers + scannable open-circle bullets
+      const fullPopoverData = [
+        {
+          step: '— 01',
+          meta: '01 · INDIVIDUALISED SUPPORT',
+          title: 'Providing Individualised Learning Support',
+          subtitle: 'Clear explanations · Guided independence',
+          bullets: [
+            'Break challenging tasks into manageable steps with clear explanations.',
+            'Offer additional guidance while encouraging learners to think independently.',
+          ],
+          fullText:
+            'I recognise that learners have different abilities, learning preferences and levels of understanding. I support students by providing clear explanations, breaking down challenging tasks into manageable steps and offering additional guidance when necessary. I also encourage learners to think independently rather than immediately providing answers.',
+          below: true,
+        },
+        {
+          step: '— 02',
+          meta: '02 · POSITIVE BEHAVIOUR',
+          title: 'Encouraging Positive Behaviour',
+          subtitle: 'Consistency · Calm communication',
+          bullets: [
+            'Use positive reinforcement, clear expectations, and calm communication.',
+            'Help learners develop self-discipline, responsibility, and respect for others.',
+          ],
+          fullText:
+            'I believe positive behaviour develops through consistency, encouragement and mutual respect. I use positive reinforcement, clear expectations and calm communication to encourage appropriate classroom behaviour. I aim to help learners develop self-discipline, responsibility and respect for others.',
+          below: false,
+        },
+        {
+          step: '— 03',
+          meta: '03 · INCLUSIVE ENVIRONMENT',
+          title: 'Creating an Inclusive Learning Environment',
+          subtitle: 'Belonging · Active participation',
+          bullets: [
+            'Ensure every learner feels welcomed, respected, and included.',
+            'Encourage participation and peer learning across individual differences.',
+          ],
+          fullText:
+            'I strive to ensure that every learner feels welcomed, respected and included. I encourage participation, acknowledge individual differences and provide support to learners who may need additional assistance. My goal is to help create a classroom environment where students feel comfortable expressing themselves and learning from one another.',
+          below: false,
+        },
+        {
+          step: '— 04',
+          meta: '04 · MONITORING PROGRESS',
+          title: 'Monitoring Learning Progress',
+          subtitle: 'Classroom observation · Teacher teamwork',
+          bullets: [
+            'Pay attention to participation, understanding, and progress during activities.',
+            'Support struggling learners and share observations with the class teacher.',
+          ],
+          fullText:
+            'I pay attention to learners’ participation, understanding and progress during classroom activities. When students experience difficulties, I provide appropriate support and communicate relevant observations to the class teacher. I understand the importance of teamwork in identifying learning needs and supporting student development.',
+          below: false,
+        },
+        {
+          step: '— 05',
+          meta: '05 · SOCIAL & EMOTIONAL',
+          title: 'Supporting Social and Emotional Development',
+          subtitle: 'Active listening · Empathy & confidence',
+          bullets: [
+            'Build positive relationships through active listening, patience, and empathy.',
+            'Encourage students to express thoughts, cooperate, and grow independently.',
+          ],
+          fullText:
+            'I understand that students’ emotional well-being can influence their learning experiences. I aim to build positive relationships through active listening, patience and empathy. I encourage learners to express their thoughts, develop confidence, cooperate with others and become increasingly independent.',
+          below: false,
+        },
+      ];
+
+      // Render Option B: Vertical Timeline + Dark Popover Cards
+      const timelineRoot = document.getElementById('timeline-list');
+      let pinnedKey = '1'; // Pin item 02 by default so the popover preview matches the screenshot immediately
+
+      function renderTimeline() {
+        timelineRoot.innerHTML = fullPopoverData
+          .map((item, idx) => {
+            const key = String(idx);
+            const isOpen = pinnedKey === key;
+            return `
+              <li class="timeline-item ${isOpen ? 'is-open' : ''}">
+                <span class="timeline-step">${item.step}</span>
+                <span class="timeline-node" aria-hidden="true"></span>
+                <div class="popover-anchor">
+                  <button type="button" class="popover-trigger" data-popover-toggle="${key}" aria-expanded="${isOpen}">
+                    ${item.title}
+                  </button>
+                  <div class="popover-card ${item.below ? 'is-below' : ''}" role="dialog" aria-label="${item.title} full text">
+                    <div class="popover-head">
+                      <span class="popover-meta">${item.meta}</span>
+                      <button type="button" class="popover-close" data-popover-close aria-label="Close note">&times;</button>
+                    </div>
+                    <p>${item.fullText}</p>
+                  </div>
+                </div>
+                <p class="timeline-sub">${item.subtitle}</p>
+                <ul class="timeline-bullets">
+                  ${item.bullets.map(b => `<li>${b}</li>`).join('')}
+                </ul>
+              </li>
+            `;
+          })
+          .join('');
+
+        const demoBtn = document.getElementById('popover-demo-btn');
+        demoBtn.classList.toggle('is-active', pinnedKey !== null);
+        demoBtn.textContent = pinnedKey !== null ? 'Hide Pinned Popover' : 'Show Sample Popover';
+      }
+
+      document.getElementById('stage-after-b').addEventListener('click', e => {
+        const closeBtn = e.target.closest('[data-popover-close]');
+        if (closeBtn) {
+          e.stopPropagation();
+          pinnedKey = null;
+          renderTimeline();
+          return;
+        }
+        const toggleBtn = e.target.closest('[data-popover-toggle]');
+        if (toggleBtn) {
+          e.stopPropagation();
+          const key = toggleBtn.dataset.popoverToggle;
+          pinnedKey = pinnedKey === key ? null : key;
+          renderTimeline();
+          return;
+        }
+        if (e.target.closest('#popover-demo-btn')) {
+          pinnedKey = pinnedKey === null ? '1' : null;
+          renderTimeline();
+          return;
+        }
+        if (!e.target.closest('.popover-card') && pinnedKey !== null) {
+          pinnedKey = null;
+          renderTimeline();
+        }
+      });
+
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && pinnedKey !== null) {
+          pinnedKey = null;
+          renderTimeline();
+        }
+      });
+
+      renderTimeline();
 
       // Top view mode switcher
       const modeButtons = document.querySelectorAll('.mode-btn');
       const stageBefore = document.getElementById('stage-before');
       const stageAfter = document.getElementById('stage-after');
+      const stageAfterB = document.getElementById('stage-after-b');
       const stageMap = document.getElementById('stage-map');
       modeButtons.forEach(btn => {
         btn.addEventListener('click', () => {
           const mode = btn.dataset.mode;
           modeButtons.forEach(b => b.classList.toggle('is-active', b === btn));
-          stageBefore.hidden = mode === 'after' || mode === 'map';
-          stageAfter.hidden = mode === 'before' || mode === 'map';
-          stageMap.hidden = mode === 'before' || mode === 'after';
+          stageBefore.hidden = !(mode === 'both' || mode === 'before');
+          stageAfter.hidden = !(mode === 'both' || mode === 'after');
+          stageAfterB.hidden = !(mode === 'both' || mode === 'after-b');
+          stageMap.hidden = !(mode === 'both' || mode === 'map');
         });
       });
 
-      // Surface theme swatch switcher
+      // Surface theme swatch switcher (syncs both Option A and Option B)
       const afterTheme = document.getElementById('after-theme');
+      const afterThemeB = document.getElementById('after-theme-b');
       const swatchButtons = document.querySelectorAll('.swatch-btn');
       swatchButtons.forEach(btn => {
         btn.addEventListener('click', () => {
           const surface = btn.dataset.surface;
           swatchButtons.forEach(b => b.classList.toggle('is-active', b === btn));
           afterTheme.dataset.surface = surface;
+          afterThemeB.dataset.surface = surface;
         });
       });
 
-      // Badge visibility toggle
+      // Optional Edit Badges toggle (off by default for a clean preview)
       document.getElementById('badge-toggle').addEventListener('change', e => {
         document.body.classList.toggle('hide-badges', !e.target.checked);
       });

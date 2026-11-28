@@ -4,14 +4,40 @@ import './ExperienceTimeline.css'
 
 const roles = [
   {
-    date: '2017 — Present', title: 'Freelance teaching & learner support', organisation: 'Independent practice',
-    overview: 'I began by supporting matriculation students as a freelance assistant teacher, helping learners work through difficult material and build confidence in their studies.',
-    duties: ['Monitor learning progress and provide constructive feedback.', 'Guide students through academic challenges with encouragement.', 'Encourage responsibility and positive learning habits.'],
+    date: '2024 — 2025',
+    title: 'Teaching Assistant',
+    organisation: 'Mercury Private High School · Teaching Support Experience',
+    overview: 'Worked alongside another teacher, supporting classroom activities and contributing to students’ learning experiences.',
+    duties: [
+      'Assisted the lead teacher in facilitating daily classroom learning and collaborative tasks.',
+      'Provided targeted one-to-one guidance to learners needing extra help understanding lesson content.',
+      'Encouraged active participation while maintaining a positive, organised, and supportive classroom.',
+    ],
+    competencies: ['Classroom Support', 'Student Engagement', 'Teacher Collaboration', 'Learner Assistance'],
   },
   {
-    date: '2023 — 2024', title: 'Assistant Teacher', organisation: 'Mercury Private High School · Full-time',
-    overview: 'I supported lead teachers with lesson preparation and daily classroom activities, helping maintain an organised and supportive learning environment.',
-    duties: ['Prepare classroom activities and learning materials with lead teachers.', 'Support classroom routines and behaviour management.', 'Help students participate in a safe, welcoming classroom.'],
+    date: '2018 — 2023',
+    title: 'Freelance Private English Tutor',
+    organisation: 'One-to-One English Language Instruction',
+    overview: 'Provided personalised English language tutoring, supporting individual learners in developing their English language skills according to their learning needs and proficiency levels.',
+    duties: [
+      'Planned and delivered individualised grammar, vocabulary, and skills lessons with supplementary practice materials.',
+      'Adapted explanations and methods to address each learner’s proficiency level and learning difficulties.',
+      'Monitored progress with constructive feedback to build confidence and independent learning habits.',
+    ],
+    competencies: ['Individualised Instruction', 'Lesson Planning', 'Differentiated Learning', 'Progress Monitoring', 'Learner Motivation'],
+  },
+  {
+    date: '2017 — 2018',
+    title: 'Volunteer English Teacher',
+    organisation: 'Free Funeral Service Society (F.F.S.S.), Yangon · Volunteer Teaching',
+    overview: 'Contributed to educational activities as a volunteer English teacher, demonstrating a commitment to community engagement and providing learning support.',
+    duties: [
+      'Explained foundational English concepts using clear, accessible approaches for community learners.',
+      'Supported classroom activities to strengthen students’ understanding and active participation.',
+      'Helped foster a welcoming, encouraging learning environment.',
+    ],
+    competencies: ['Community Engagement', 'Educational Support', 'Communication', 'Patience', 'Social Responsibility'],
   },
 ]
 
@@ -148,16 +174,28 @@ export function ExperienceTimeline({ cv, ref }: { cv: string; ref?: Ref<Experien
     return () => { cancelAnimationFrame(frame); observer.disconnect(); window.removeEventListener('scroll', schedule); window.removeEventListener('resize', schedule); motion.removeEventListener('change', schedule) }
   }, [])
   return <section id="experience" className="experience-section-new" aria-labelledby="career-heading"><div className="container">
-    <header className="experience-header"><p className="eyebrow">EXPERIENCE & EDUCATION</p><div className="experience-heading-row">
-      <h2 id="career-heading">Rooted in teaching.<br/><em>Always learning.</em></h2>
-      <a className="text-link" href={cv} target="_blank" rel="noreferrer">View full CV <span className="tiny-document" aria-hidden="true">▤</span></a>
-    </div></header>
+    <header className="experience-header">
+      <div className="experience-header-left">
+        <p className="eyebrow">EXPERIENCE & EDUCATION</p>
+        <h2 id="career-heading">Rooted in teaching.<br/><em>Always learning.</em></h2>
+      </div>
+      <div className="experience-header-right">
+        <p className="experience-intro">
+          My journey spans community-based teaching, one-to-one English tutoring, and classroom support—adapting my approach to help every learner build confidence in a positive environment.
+          <a className="text-link cv-inline-end" href={cv} target="_blank" rel="noreferrer">View full CV <span className="tiny-document" aria-hidden="true">▤</span></a>
+        </p>
+      </div>
+    </header>
     <div className="experience-grid"><div>
       <div className="experience-column-heading"><h3>Teaching experience</h3><span>Yangon, Myanmar</span></div>
       <div ref={history} className="experience-history"><div className="experience-track" aria-hidden="true"><i/></div><ol>
         {roles.map((role, index) => <li key={role.title} className="experience-record">
           <p className="experience-date">{role.date}<span className="experience-dot" aria-hidden="true"/></p>
-          <article className="experience-body"><RoleOverview role={role} index={index}/><ul className="experience-duties" aria-label="Responsibilities">{role.duties.map(duty => <li key={duty}>{duty}</li>)}</ul></article>
+          <article className="experience-body">
+            <RoleOverview role={role} index={index}/>
+            <ul className="experience-duties" aria-label="Responsibilities">{role.duties.map(duty => <li key={duty}>{duty}</li>)}</ul>
+            <p className="experience-competencies"><strong>Competencies</strong> {role.competencies.join(' · ')}</p>
+          </article>
         </li>)}
       </ol></div>
     </div><aside id="education" className="experience-education" aria-labelledby="education-heading"><h3 id="education-heading">Education & training</h3><ul>

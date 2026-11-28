@@ -1398,3 +1398,144 @@ footer {
   .footer-links a { display: inline-flex; align-items: center; min-height: 44px; }
   .portrait-footer .footer-bottom { flex-wrap: wrap; gap: 8px 20px; padding-bottom: 80px; }
 }
+
+/* A single photo-and-text panel, with a readable solid surface behind the copy. */
+#work .work-entry-featured {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+  gap: 0;
+  margin-block: 28px;
+  padding: 0;
+  border: 1px solid #dce0df;
+  border-radius: 14px;
+  background: #e9edeb;
+}
+.work-photo-blend { position: absolute; inset: 0 auto 0 0; width: 49%; pointer-events: none; }
+.work-photo-blend img { width: 100%; height: 100%; object-fit: cover; object-position: 42% center; }
+.work-photo-blend::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, transparent 35%, #e9edeb 95%); }
+.work-entry-featured .work-description { position: relative; grid-column: 2; min-width: 0; padding: clamp(28px, 4vw, 52px) clamp(24px, 3vw, 40px) clamp(28px, 4vw, 52px) clamp(32px, 4vw, 52px); }
+@media (max-width: 700px) {
+  #work .work-entry-featured { display: block; margin: 0; }
+  .work-photo-blend { position: relative; width: 100%; height: clamp(220px, 65vw, 340px); }
+  .work-photo-blend img { object-position: center 55%; }
+  .work-photo-blend::after { background: linear-gradient(180deg, transparent 45%, #e9edeb 100%); }
+  .work-entry-featured .work-description { margin-top: -18px; padding: 0 22px 26px; }
+}
+
+/* Option A: Clean Editorial Index for "How I support my learners." with sticky left column & shared bottom commitment. */
+.approach-section {
+  overflow: clip;
+  padding-block: 84px;
+}
+.approach-section .approach-layout {
+  display: grid;
+  grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr);
+  gap: clamp(44px, 7vw, 96px);
+  align-items: start;
+}
+.approach-section .approach-heading {
+  position: sticky;
+  top: 112px;
+}
+.approach-section .approach-lead {
+  color: var(--muted);
+  font-size: .96rem;
+  line-height: 1.78;
+  max-width: 38ch;
+  margin-top: 0;
+}
+.approach-pillars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid #cfd4d8;
+}
+.approach-pillar {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr);
+  gap: 16px;
+  padding: 22px 0;
+  border-bottom: 1px solid #cfd4d8;
+}
+.approach-pillar-num {
+  font-size: .76rem;
+  letter-spacing: .1em;
+  font-weight: 600;
+  color: #536d82;
+  padding-top: 4px;
+}
+.approach-pillar-body h3 {
+  font-family: var(--serif);
+  font-size: 1.18rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -.015em;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+.approach-pillar-body p {
+  font-size: .93rem;
+  line-height: 1.72;
+  color: var(--muted);
+  max-width: 56ch;
+}
+.approach-commitment {
+  margin-top: 56px;
+  padding-top: 34px;
+  border-top: 1px solid #cfd4d8;
+  display: grid;
+  grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr);
+  gap: clamp(28px, 7vw, 96px);
+  align-items: start;
+}
+.approach-commitment-head {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.approach-commitment-head .eyebrow {
+  color: #536d82;
+}
+.approach-commitment-head h3 {
+  font-family: var(--serif);
+  font-size: clamp(1.25rem, 1.8vw, 1.5rem);
+  font-weight: 700;
+  line-height: 1.28;
+  letter-spacing: -.02em;
+  color: var(--ink);
+}
+.approach-commitment-head h3 em {
+  color: #536d82;
+}
+.approach-commitment-copy {
+  border-left: 2px solid #91a3af;
+  padding-left: 20px;
+  font-size: .95rem;
+  line-height: 1.78;
+  color: var(--muted);
+  max-width: 60ch;
+}
+.approach-commitment-copy strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+@media (max-width: 900px) {
+  .approach-section .approach-layout,
+  .approach-commitment {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .approach-section .approach-heading {
+    position: static;
+  }
+  .approach-section .approach-lead {
+    max-width: 60ch;
+  }
+  .approach-commitment {
+    margin-top: 40px;
+    padding-top: 28px;
+  }
+}

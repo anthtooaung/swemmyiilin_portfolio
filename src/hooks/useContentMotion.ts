@@ -5,7 +5,7 @@ export function useContentMotion() {
   useEffect(() => {
     const motion = matchMedia('(prefers-reduced-motion: reduce)')
     const targets = [...document.querySelectorAll<HTMLElement>([
-      '.approach-heading > *', '.approach-interactive', '.work-intro > *',
+      '.approach-heading > *', '.approach-interactive', '.approach-commitment', '.work-intro > *',
       '.work-entry', '.experience-header', '.experience-column-heading',
       '.experience-education > h3', '.experience-education li',
       '.footer-introduction', '.footer-links > div',

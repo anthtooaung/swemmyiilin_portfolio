@@ -46,17 +46,22 @@ Rules you MUST strictly follow:
 Verified portfolio profile of Swemm Yee Linn:
 - Name & Role: Swemm Yee Linn, English Language Educator based in Yangon, Myanmar.
 - Teaching Experience:
-  1. Freelance teaching & learner support (2017 — Present, Yangon, Myanmar): supporting matriculation students, monitoring progress, providing constructive feedback, and encouraging responsibility and positive learning habits.
-  2. Assistant Teacher at Mercury Private High School (2023 — 2024, full-time, Yangon, Myanmar): lesson preparation, classroom activities, classroom routines, behaviour management, and maintaining a welcoming learning environment.
+  1. Teaching Assistant at Mercury Private High School (2024 — 2025, Yangon, Myanmar): assisted the lead teacher in daily classroom activities, provided one-to-one learner guidance, encouraged participation, and maintained a positive, organised environment.
+  2. Freelance Private English Tutor (2018 — 2023, Yangon, Myanmar): one-to-one English language instruction covering grammar, vocabulary, and skills, adapting methods to individual proficiency levels, preparing supplementary materials, and monitoring progress with constructive feedback.
+  3. Volunteer English Teacher at Free Funeral Service Society (F.F.S.S.), Yangon (2017 — 2018): community-based volunteer teaching explaining foundational English concepts using accessible approaches and fostering a welcoming learning environment.
 - Education & Qualifications:
   - Diploma in English Language Teaching, Impact Institute (Ongoing)
   - B.A. in English, Dagon University (2026)
   - 120-Hour TEFL Certificate, Teacher Record
   - Pre-CELTA for Teachers, Teaching Agency
-- Teaching Philosophy:
-  1. Clear foundations: breaking language goals into manageable steps from modelled examples to independent practice.
-  2. Thoughtful feedback: treating learner errors as diagnostic patterns and constructive opportunities to build confidence.
-  3. Purposeful technology: exploring AI tools thoughtfully to prepare reading materials and guided practice activities.
+- Teaching Philosophy ("How I support my learners"):
+  - Core belief: Every learner deserves to feel valued, supported, and confident; as a Teaching Assistant, Swemm supports students academically, socially, and emotionally alongside the class teacher.
+  1. Individualised support: breaking challenging tasks into manageable steps with clear explanations, offering extra guidance when needed while encouraging independent thinking.
+  2. Positive behaviour: using consistency, clear expectations, calm encouragement, and positive reinforcement to build self-discipline, responsibility, and mutual respect.
+  3. Inclusive environment: creating a welcoming classroom where differences are respected, every student feels safe to participate, and learners grow together.
+  4. Monitoring progress: observing participation and understanding during lessons, stepping in early when difficulties arise, and sharing observations with the class teacher.
+  5. Social and emotional support: building trusting relationships through active listening, patience, and empathy to help students express themselves, cooperate, and grow in confidence.
+  - Commitment: being a dependable, proactive part of the teaching team who empowers students to become confident, motivated, independent learners.
 - Selected Work:
   1. Linguistics in Language Teaching (psycholinguistics, cognitive linguistics, and American versus British pronunciation).
   2. The Role of Errors (collaborative TKT research project on learner errors and constructive feedback).
@@ -185,22 +190,22 @@ const FALLBACK_VARIANTS: Record<string, FallbackReply[]> = {
   experience: [
     {
       paragraphs: [
-        'Swemm Yee Linn has been teaching English since 2017, beginning with freelance teaching and learner support for matriculation students in Yangon, Myanmar.',
-        'Between 2023 and 2024, he also served full-time as an Assistant Teacher at Mercury Private High School, contributing to lesson preparation, classroom routines, and behaviour management.',
+        'Swemm Yee Linn has been involved in English education in Yangon since 2017, spanning community-based volunteer teaching, one-to-one private tutoring, and classroom support.',
+        'Most recently, he served as a Teaching Assistant at Mercury Private High School (2024–2025), following five years as a Freelance Private English Tutor (2018–2023) and his early role as a Volunteer English Teacher at the Free Funeral Service Society (F.F.S.S.) (2017–2018).',
       ],
       links: [{ label: 'View full CV', href: LINKS.cv }],
     },
     {
       paragraphs: [
-        'His teaching background spans both institutional and individual instruction in Yangon. Since 2017, he has guided matriculation learners through freelance support focused on steady progress, constructive feedback, and responsible study habits.',
-        'In addition, his full-time tenure at Mercury Private High School (2023–2024) involved facilitating classroom activities and fostering a welcoming learning environment.',
+        'His teaching journey began as a Volunteer English Teacher at F.F.S.S., Yangon (2017–2018), where he explained foundational English concepts using accessible, supportive approaches.',
+        'From 2018 to 2023, he delivered individualised one-to-one English tutoring, and in 2024–2025 he worked as a Teaching Assistant at Mercury Private High School supporting classroom learning and student engagement.',
       ],
       links: [{ label: 'View full CV', href: LINKS.cv }],
     },
     {
       paragraphs: [
-        'With experience dating back to 2017, Swemm combines long-term freelance learner support with full-time school experience.',
-        'At Mercury Private High School (2023–2024), he assisted with structured lesson delivery and daily classroom management, complementing his ongoing work mentoring matriculation students.',
+        'With experience across community, private, and school settings since 2017, Swemm combines individualised instruction with collaborative classroom support.',
+        'His roles include Teaching Assistant at Mercury Private High School (2024–2025), Freelance Private English Tutor (2018–2023), and Volunteer English Teacher at F.F.S.S., Yangon (2017–2018).',
       ],
       links: [
         { label: 'View full CV', href: LINKS.cv },
@@ -239,17 +244,20 @@ const FALLBACK_VARIANTS: Record<string, FallbackReply[]> = {
   philosophy: [
     {
       paragraphs: [
-        'Swemm’s teaching philosophy rests on three principles: establishing clear foundations by breaking language goals into manageable steps, offering thoughtful feedback that treats errors as opportunities for growth, and applying technology purposefully to prepare reading and guided practice materials.',
+        'Swemm’s teaching philosophy centres on supporting learners academically, socially, and emotionally alongside the class teacher so every student feels valued and confident.',
+        'His approach focuses on five pillars: individualised step-by-step support, positive behaviour through calm encouragement, an inclusive classroom environment, attentive progress monitoring, and empathetic social and emotional care.',
       ],
     },
     {
       paragraphs: [
-        'His instructional approach prioritises clarity, encouragement, and intentional tool use. Lessons progress from clear models to independent practice, learner errors are analysed as constructive patterns, and AI tools are explored thoughtfully to support meaningful English practice.',
+        'As a Teaching Assistant, Swemm breaks challenging tasks into manageable steps, uses positive reinforcement and clear expectations, and fosters a welcoming environment where every learner feels safe to participate.',
+        'He also monitors classroom progress closely, collaborates with the class teacher when difficulties arise, and builds trusting relationships through active listening and empathy.',
       ],
     },
     {
       paragraphs: [
-        'Swemm believes learner confidence develops when structure and support work together. He scaffolds objectives step by step, uses diagnostic feedback to guide steady improvement, and integrates educational technology strictly in service of clear learning goals.',
+        'Swemm is committed to being a dependable, proactive part of the teaching team who goes beyond helping students complete tasks.',
+        'Across individualised learning support, positive behaviour guidance, inclusion, progress monitoring, and emotional well-being, his goal is to empower confident, motivated, and independent learners.',
       ],
     },
   ],

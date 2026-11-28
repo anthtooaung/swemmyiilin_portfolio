@@ -1,0 +1,1310 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Swemm Yee Linn · Teaching Experience (Before &amp; After)</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <style>
+      :root {
+        font-family: Arial, Helvetica, sans-serif;
+        --ink: #343a42;
+        --muted: #626b75;
+        --paper: #f8f8f6;
+        --surface: #e9ecee;
+        --accent: #536d82;
+        --accent-rule: #91a3af;
+        --line: #c5cbd0;
+        --line-light: #d9dcdf;
+        --lead: #30373f;
+        --serif: Georgia, 'Times New Roman', serif;
+
+        --badge-replace-bg: #f6eedb;
+        --badge-replace-ink: #734c0e;
+        --badge-replace-border: #dec691;
+        --badge-new-bg: #e3efe8;
+        --badge-new-ink: #25543a;
+        --badge-new-border: #adcbb9;
+        --badge-keep-bg: #e6ecf1;
+        --badge-keep-ink: #3b5368;
+        --badge-keep-border: #bccad6;
+
+        color: var(--ink);
+        background: var(--paper);
+        font-size: 16px;
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        text-rendering: optimizeLegibility;
+      }
+
+      * { box-sizing: border-box; }
+      html, body { margin: 0; overflow-x: clip; }
+      h1, h2, h3, h4, p { margin: 0; }
+      h1, h2, h3 { font-family: var(--serif); font-weight: 700; }
+      em { font-style: italic; font-weight: 700; }
+      button { font: inherit; color: inherit; border: 0; cursor: pointer; }
+      a { color: inherit; text-decoration: none; }
+
+      .container {
+        width: min(1200px, calc(100% - 64px));
+        margin-inline: auto;
+      }
+
+      /* Sticky comparison bar */
+      .compare-bar {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        background: rgba(48, 55, 63, 0.96);
+        color: #f5f6f3;
+        border-bottom: 1px solid #454f59;
+        backdrop-filter: blur(14px);
+      }
+      .compare-bar-inner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px 18px;
+        padding: 13px 0;
+      }
+      .compare-title small {
+        display: block;
+        font-size: 0.68rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #b8c9d5;
+      }
+      .compare-title strong {
+        font-family: var(--serif);
+        font-size: 1.06rem;
+        font-weight: 700;
+      }
+      .compare-controls {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+      }
+      .mode-btn {
+        background: transparent;
+        color: #d0d6dc;
+        border: 1px solid #59646f;
+        border-radius: 3px;
+        padding: 6px 12px;
+        font-size: 0.78rem;
+        transition: background 0.18s, color 0.18s, border-color 0.18s;
+      }
+      .mode-btn:hover {
+        border-color: #a7bbca;
+        color: #fff;
+      }
+      .mode-btn.is-active {
+        background: #f5f6f3;
+        color: #262c34;
+        border-color: #f5f6f3;
+        font-weight: 600;
+      }
+      .control-divider {
+        width: 1px;
+        height: 20px;
+        background: #525d68;
+        margin-inline: 2px;
+      }
+      .toggle-wrap {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 0.78rem;
+        color: #d7dde2;
+        cursor: pointer;
+        user-select: none;
+      }
+      .toggle-wrap input {
+        accent-color: #a7bbca;
+        width: 14px;
+        height: 14px;
+        cursor: pointer;
+      }
+
+      /* Stage wrappers */
+      .stage-block {
+        padding: 38px 0 14px;
+      }
+      .stage-block[hidden] { display: none; }
+      .stage-banner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 14px;
+      }
+      .stage-label {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+      }
+      .stage-pill {
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        padding: 4px 10px;
+        border-radius: 3px;
+      }
+      .stage-pill.before {
+        background: #e6e9ec;
+        color: #4b545e;
+        border: 1px solid #c9cfd5;
+      }
+      .stage-pill.after {
+        background: var(--lead);
+        color: #f5f6f3;
+      }
+      .stage-banner p {
+        font-size: 0.86rem;
+        color: var(--muted);
+      }
+      .stage-action-btn {
+        background: #fff;
+        color: var(--ink);
+        border: 1px solid var(--line);
+        border-radius: 3px;
+        padding: 5px 11px;
+        font-size: 0.76rem;
+        transition: background 0.15s, color 0.15s, border-color 0.15s;
+      }
+      .stage-action-btn:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+
+      /* Optional edit badges */
+      .change-badge {
+        display: inline-flex;
+        align-items: center;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 0.65rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        padding: 2px 7px;
+        border-radius: 2px;
+        vertical-align: middle;
+        line-height: 1.35;
+      }
+      .change-badge.replace {
+        background: var(--badge-replace-bg);
+        color: var(--badge-replace-ink);
+        border: 1px solid var(--badge-replace-border);
+      }
+      .change-badge.new {
+        background: var(--badge-new-bg);
+        color: var(--badge-new-ink);
+        border: 1px solid var(--badge-new-border);
+      }
+      .change-badge.keep {
+        background: var(--badge-keep-bg);
+        color: var(--badge-keep-ink);
+        border: 1px solid var(--badge-keep-border);
+      }
+      body.hide-badges .exp-frame .change-badge { display: none; }
+
+      /* Frame (overflow: clip keeps sticky Education card working inside) */
+      .exp-frame {
+        border: 1px solid var(--line-light);
+        border-radius: 4px;
+        overflow: clip;
+      }
+
+      /* ================= NATIVE EXPERIENCE TIMELINE STYLES ================= */
+      .experience-section-new {
+        --timeline-accent: #536d82;
+        padding-block: 74px;
+        background-color: var(--paper);
+        background-image:
+          linear-gradient(to right, #343a4209 1px, transparent 1px),
+          linear-gradient(to bottom, #343a4209 1px, transparent 1px);
+        background-size: 40px 40px;
+      }
+      .exp-inner {
+        width: min(1100px, calc(100% - 64px));
+        margin-inline: auto;
+      }
+      .eyebrow {
+        font-size: 0.74rem;
+        letter-spacing: 0.16em;
+        font-weight: 600;
+        line-height: 1.6;
+        color: var(--timeline-accent);
+        text-transform: uppercase;
+      }
+      .experience-header {
+        padding-bottom: 28px;
+        border-bottom: 1px solid var(--line);
+      }
+      .experience-header > .eyebrow {
+        margin-bottom: 12px;
+      }
+      .experience-heading-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: end;
+        gap: 24px;
+      }
+      /* Redesigned 2-column header for Option A & B — fills top-right cleanly aligned with Education box */
+      .experience-header-split {
+        display: grid;
+        grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.85fr);
+        gap: clamp(32px, 4vw, 56px);
+        align-items: end;
+        padding-bottom: 28px;
+        border-bottom: 1px solid var(--line);
+      }
+      .experience-header-left > .eyebrow {
+        margin-bottom: 12px;
+      }
+      .experience-header-left h2,
+      .experience-heading-row h2 {
+        font-size: clamp(2.1rem, 3.6vw, 3.35rem);
+        letter-spacing: -0.04em;
+        line-height: 1.08;
+      }
+      .experience-header-left h2 em,
+      .experience-heading-row h2 em {
+        color: var(--timeline-accent);
+      }
+      .experience-header-right {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+      }
+      .text-link {
+        flex-shrink: 0;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 0.9rem;
+        color: var(--ink);
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 4px;
+      }
+      .text-link:hover {
+        color: var(--timeline-accent);
+        border-bottom-color: var(--timeline-accent);
+      }
+
+      .experience-intro {
+        margin: 0;
+        width: 100%;
+        max-width: 48ch;
+        color: var(--muted);
+        font-size: 0.94rem;
+        line-height: 1.68;
+      }
+      .experience-intro::after {
+        content: '';
+        display: block;
+        clear: both;
+      }
+      .experience-intro .cv-inline-end {
+        float: right;
+        margin-left: 16px;
+        line-height: 1.45;
+        padding-bottom: 2px;
+        white-space: nowrap;
+      }
+
+      .experience-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.85fr);
+        gap: clamp(32px, 4vw, 56px);
+        align-items: start;
+        margin-top: 34px;
+      }
+      .experience-grid.before-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .experience-column-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 14px;
+        padding-bottom: 16px;
+        border-bottom: 1px solid var(--line);
+        margin-bottom: 24px;
+      }
+      .experience-column-heading h3 {
+        font: 600 1rem/1.4 Arial, Helvetica, sans-serif;
+      }
+      .experience-column-heading > span {
+        color: var(--muted);
+        font-size: 0.86rem;
+      }
+
+      .experience-history {
+        --year-width: clamp(104px, 10vw, 132px);
+        --timeline-gap: clamp(22px, 2.2vw, 32px);
+        position: relative;
+      }
+      .experience-history > ol {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        position: relative;
+      }
+      .experience-history > ol::before {
+        content: '';
+        position: absolute;
+        left: var(--year-width);
+        top: 12px;
+        bottom: 28px;
+        width: 1.5px;
+        background: var(--timeline-accent);
+        opacity: 0.8;
+      }
+      .experience-record {
+        display: grid;
+        grid-template-columns: var(--year-width) minmax(0, 1fr);
+        position: relative;
+      }
+      .experience-date {
+        position: relative;
+        font-size: 0.86rem;
+        font-weight: 600;
+        line-height: 26px;
+        color: var(--timeline-accent);
+        white-space: nowrap;
+        font-variant-numeric: tabular-nums;
+      }
+      .experience-dot {
+        position: absolute;
+        top: 7px;
+        left: calc(var(--year-width) - 5.5px);
+        width: 12px;
+        height: 12px;
+        background: var(--paper);
+        border: 1.5px solid var(--timeline-accent);
+        border-radius: 50%;
+        z-index: 1;
+      }
+      .experience-dot::after {
+        content: '';
+        position: absolute;
+        inset: 2px;
+        border-radius: 50%;
+        background: var(--timeline-accent);
+      }
+
+      .experience-body {
+        margin-left: var(--timeline-gap);
+        padding-bottom: 28px;
+        min-width: 0;
+      }
+      .experience-record + .experience-record .experience-body {
+        border-top: 1px solid var(--line);
+        padding-top: 28px;
+      }
+      .experience-record + .experience-record .experience-date {
+        margin-top: 29px;
+      }
+      .experience-body h4 {
+        font: 400 clamp(1.32rem, 2vw, 1.78rem)/1.18 var(--serif);
+        letter-spacing: -0.03em;
+        margin: 0 0 6px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+      }
+
+      /* Interactive role title + hover/click dark popover (matches live ExperienceTimeline.tsx) */
+      .role-anchor {
+        position: relative;
+        display: inline-block;
+      }
+      .experience-role-title {
+        font: inherit;
+        letter-spacing: inherit;
+        text-align: left;
+        color: inherit;
+        background: none;
+        border: 0;
+        padding: 0 0 2px;
+        text-decoration: underline dotted #a7b2b8;
+        text-underline-offset: 0.19em;
+        text-decoration-thickness: 1px;
+        transition: color 0.16s ease;
+      }
+      .experience-role-title:hover,
+      .experience-role-title:focus-visible,
+      .role-anchor.is-open .experience-role-title {
+        color: var(--timeline-accent);
+        outline: none;
+      }
+      .role-popover {
+        position: absolute;
+        left: 0;
+        bottom: calc(100% + 12px);
+        width: min(370px, 76vw);
+        padding: 16px 18px;
+        border: 1px solid #59636d;
+        border-radius: 8px;
+        background: #343d46;
+        color: #f5f5ef;
+        box-shadow: 0 12px 28px #17232f33;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 0.9rem;
+        line-height: 1.6;
+        letter-spacing: 0;
+        z-index: 20;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(5px);
+        transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease;
+        pointer-events: none;
+      }
+      .role-popover::after {
+        content: '';
+        position: absolute;
+        left: 24px;
+        top: 100%;
+        border: 6px solid transparent;
+        border-top-color: #343d46;
+      }
+      .role-popover.is-below {
+        bottom: auto;
+        top: calc(100% + 12px);
+        transform: translateY(-5px);
+      }
+      .role-popover.is-below::after {
+        top: auto;
+        bottom: 100%;
+        border-top-color: transparent;
+        border-bottom-color: #343d46;
+      }
+      .role-anchor:hover .role-popover,
+      .role-anchor:focus-within .role-popover,
+      .role-anchor.is-open .role-popover {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+        pointer-events: auto;
+      }
+      .role-popover-place {
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: #c8d1d8;
+        margin-bottom: 6px;
+      }
+
+      .experience-org {
+        color: var(--timeline-accent);
+        font-size: 0.92rem;
+      }
+      .experience-duties {
+        margin: 12px 0 0;
+        padding-left: 18px;
+        color: var(--muted);
+        font-size: 0.94rem;
+        line-height: 1.58;
+      }
+      .experience-duties li + li {
+        margin-top: 5px;
+      }
+      .experience-duties li::marker {
+        color: var(--timeline-accent);
+        font-size: 0.8em;
+      }
+
+      /* Quiet inline competencies line (zero pill boxes!) */
+      .experience-competencies {
+        margin-top: 14px;
+        padding-top: 10px;
+        border-top: 1px dashed var(--line-light);
+        font-size: 0.81rem;
+        line-height: 1.6;
+        color: #526778;
+      }
+      .experience-competencies strong {
+        font-size: 0.72rem;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+        color: var(--muted);
+        font-weight: 600;
+        margin-right: 6px;
+      }
+
+      /* Option B: Quiet inline "+ more responsibilities" button */
+      .more-duties-btn {
+        margin-top: 10px;
+        background: transparent;
+        padding: 2px 0;
+        font-size: 0.82rem;
+        font-weight: 600;
+        color: var(--timeline-accent);
+        border-bottom: 1px solid transparent;
+        transition: border-color 0.15s ease, color 0.15s ease;
+      }
+      .more-duties-btn:hover {
+        color: var(--ink);
+        border-bottom-color: var(--timeline-accent);
+      }
+      .extra-duty[hidden] {
+        display: none;
+      }
+
+      /* Education & Training dark card (sticky on desktop so right column never leaves a gap!) */
+      .experience-education {
+        padding: 28px;
+        background: #343d46;
+        color: #f7f8f6;
+        border-radius: 5px;
+      }
+      .experience-education.is-sticky {
+        position: sticky;
+        top: 96px;
+      }
+      .experience-education > h3 {
+        font: 400 1.68rem/1.15 var(--serif);
+        letter-spacing: -0.03em;
+        margin-bottom: 20px;
+      }
+      .experience-education ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      .experience-education li {
+        border-top: 1px solid #59636d;
+        padding-block: 14px;
+      }
+      .experience-education li:first-child {
+        border: 0;
+        padding-top: 0;
+      }
+      .experience-education li:last-child {
+        padding-bottom: 0;
+      }
+      .certificate-status {
+        display: block;
+        color: #bac9d4;
+        font-size: 0.8rem;
+      }
+      .experience-study {
+        display: inline-block;
+        padding: 1px 7px;
+        border: 1px solid #6f8797;
+        border-radius: 3px;
+        background: #4a5d6a;
+        color: #e2edf4;
+        font-size: 0.78rem;
+      }
+      .certificate-title {
+        display: block;
+        font-size: 0.98rem;
+        font-weight: 500;
+        line-height: 1.4;
+        margin: 5px 0 3px;
+      }
+      .certificate-issuer {
+        display: block;
+        color: #c8d1d8;
+        font-size: 0.86rem;
+      }
+      .certificate-action {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: 8px;
+        color: #dce7ee;
+        font-size: 0.8rem;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+
+      /* ================= REDUCTION & CHANGE NOTES ================= */
+      .guide-section {
+        padding: 36px 0 76px;
+      }
+      .guide-section[hidden] { display: none; }
+      .guide-card {
+        background: #fff;
+        border: 1px solid var(--line-light);
+        border-radius: 4px;
+        padding: 34px;
+      }
+      .guide-card h2 {
+        font-size: 1.65rem;
+        letter-spacing: -0.03em;
+        margin: 8px 0 10px;
+      }
+      .guide-intro {
+        color: var(--muted);
+        font-size: 0.93rem;
+        margin-bottom: 24px;
+        max-width: 80ch;
+      }
+      .summary-strip {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+        margin-bottom: 26px;
+        padding: 18px 20px;
+        background: #f4f6f7;
+        border-left: 2px solid var(--accent);
+      }
+      .summary-stat strong {
+        display: block;
+        font-family: var(--serif);
+        font-size: 1.2rem;
+        color: var(--ink);
+        margin-bottom: 2px;
+      }
+      .summary-stat span {
+        font-size: 0.82rem;
+        color: var(--muted);
+      }
+      .map-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.86rem;
+      }
+      .map-table th,
+      .map-table td {
+        text-align: left;
+        vertical-align: top;
+        padding: 14px 12px;
+        border-top: 1px solid var(--line-light);
+      }
+      .map-table th {
+        font-size: 0.69rem;
+        letter-spacing: 0.11em;
+        text-transform: uppercase;
+        color: var(--accent);
+        background: #f4f6f7;
+        border-top: 0;
+      }
+      .map-table code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 0.78rem;
+        background: #eef1f3;
+        padding: 2px 6px;
+        border-radius: 3px;
+        color: #364c5f;
+      }
+      .note-box {
+        margin-top: 22px;
+        padding: 16px 20px;
+        background: #f4f6f7;
+        border-left: 2px solid var(--accent);
+        font-size: 0.88rem;
+        color: #46535f;
+      }
+      .note-box strong { color: var(--ink); }
+
+      @media (max-width: 900px) {
+        .experience-header-split,
+        .experience-grid,
+        .experience-grid.before-grid {
+          grid-template-columns: 1fr;
+          gap: 20px;
+        }
+        .experience-intro {
+          max-width: 64ch;
+        }
+        .experience-education.is-sticky {
+          position: static;
+        }
+        .summary-strip {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (max-width: 640px) {
+        .container,
+        .exp-inner {
+          width: calc(100% - 32px);
+        }
+        .experience-section-new {
+          padding-block: 44px;
+        }
+        .experience-heading-row {
+          flex-wrap: wrap;
+          gap: 12px;
+        }
+        .experience-history {
+          --year-width: 6px;
+        }
+        .experience-history > ol::before {
+          left: 6px;
+        }
+        .experience-record {
+          display: block;
+          padding-left: 26px;
+        }
+        .experience-dot {
+          left: -25.5px;
+        }
+        .experience-body {
+          margin-left: 0;
+          padding-bottom: 22px;
+        }
+        .experience-record + .experience-record .experience-date {
+          margin-top: 0;
+        }
+        .guide-card { padding: 20px; }
+        .map-table,
+        .map-table thead,
+        .map-table tbody,
+        .map-table th,
+        .map-table td,
+        .map-table tr { display: block; }
+        .map-table thead { display: none; }
+        .map-table tr { border-top: 1px solid var(--line-light); padding: 12px 0; }
+        .map-table td { border: 0; padding: 5px 0; }
+      }
+    </style>
+  </head>
+  <body class="hide-badges">
+    <header class="compare-bar">
+      <div class="container compare-bar-inner">
+        <div class="compare-title">
+          <small>Portfolio Editorial Preview</small>
+          <strong>Teaching Experience — Before &amp; After</strong>
+        </div>
+        <div class="compare-controls">
+          <button type="button" class="mode-btn is-active" data-mode="all">All Views</button>
+          <button type="button" class="mode-btn" data-mode="before">Before</button>
+          <button type="button" class="mode-btn" data-mode="option-a">Option A · Clean Reduced</button>
+          <button type="button" class="mode-btn" data-mode="option-b">Option B · Full Text</button>
+          <button type="button" class="mode-btn" data-mode="notes">Change Notes</button>
+
+          <span class="control-divider" aria-hidden="true"></span>
+
+          <label class="toggle-wrap">
+            <input id="badge-toggle" type="checkbox" />
+            <span>Edit Badges</span>
+          </label>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- BEFORE: Exact replica of current ExperienceTimeline.tsx -->
+      <section class="stage-block" id="stage-before">
+        <div class="container">
+          <div class="stage-banner">
+            <div class="stage-label">
+              <span class="stage-pill before">Before · Current Site</span>
+              <p>2 roles · 3 bullets each · hover/click tooltip overview (<code>src/components/ExperienceTimeline.tsx</code>)</p>
+            </div>
+          </div>
+
+          <div class="exp-frame">
+            <section class="experience-section-new">
+              <div class="exp-inner">
+                <header class="experience-header">
+                  <p class="eyebrow">EXPERIENCE &amp; EDUCATION</p>
+                  <div class="experience-heading-row">
+                    <h2>Rooted in teaching.<br /><em>Always learning.</em></h2>
+                    <a class="text-link" href="#stage-before">View full CV <span aria-hidden="true">&#9636;</span></a>
+                  </div>
+                </header>
+
+                <div class="experience-grid before-grid">
+                  <div>
+                    <div class="experience-column-heading">
+                      <h3>Teaching experience</h3>
+                      <span>Yangon, Myanmar</span>
+                    </div>
+                    <div class="experience-history">
+                      <ol id="before-roles"></ol>
+                    </div>
+                  </div>
+                  <aside class="experience-education">
+                    <h3>Education &amp; training</h3>
+                    <ul class="edu-list-slot"></ul>
+                  </aside>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <!-- OPTION A: Clean Scannable Timeline (Recommended — Tightened Copy + Sticky Education Card) -->
+      <section class="stage-block" id="stage-option-a">
+        <div class="container">
+          <div class="stage-banner">
+            <div class="stage-label">
+              <span class="stage-pill after">Option A · Clean Reduced Timeline (Recommended)</span>
+              <p>All 3 new roles · 3 crisp bullets per role · quiet inline competencies (zero pill boxes) · sticky Education card</p>
+            </div>
+          </div>
+
+          <div class="exp-frame">
+            <section class="experience-section-new">
+              <div class="exp-inner">
+                <header class="experience-header-split">
+                  <div class="experience-header-left">
+                    <p class="eyebrow">EXPERIENCE &amp; EDUCATION</p>
+                    <h2>Rooted in teaching.<br /><em>Always learning.</em></h2>
+                  </div>
+                  <div class="experience-header-right">
+                    <p class="experience-intro">
+                      <span class="change-badge new">Tightened Intro</span>
+                      My journey spans community-based teaching, one-to-one English tutoring, and classroom support—adapting my approach to help every learner build confidence in a positive environment.
+                      <a class="text-link cv-inline-end" href="#stage-option-a">View full CV <span aria-hidden="true">&#9636;</span></a>
+                    </p>
+                  </div>
+                </header>
+
+                <div class="experience-grid">
+                  <div>
+                    <div class="experience-column-heading">
+                      <h3>Teaching experience</h3>
+                      <span>Yangon, Myanmar · Hover role title for summary</span>
+                    </div>
+                    <div class="experience-history">
+                      <ol id="option-a-roles"></ol>
+                    </div>
+                  </div>
+                  <aside class="experience-education is-sticky">
+                    <h3>Education &amp; training</h3>
+                    <ul class="edu-list-slot"></ul>
+                  </aside>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <!-- OPTION B: Full Text Timeline (Zero Text Reduced — Expandable Responsibilities + Sticky Education Card) -->
+      <section class="stage-block" id="stage-option-b">
+        <div class="container">
+          <div class="stage-banner">
+            <div class="stage-label">
+              <span class="stage-pill after">Option B · Full Text Timeline (No Text Reduced)</span>
+              <p>100% original intro, all 18 responsibilities (3 shown + clean expand toggle), full overviews in popovers, sticky Education card</p>
+            </div>
+            <button type="button" class="stage-action-btn" id="expand-all-b">Expand All Responsibilities</button>
+          </div>
+
+          <div class="exp-frame">
+            <section class="experience-section-new">
+              <div class="exp-inner">
+                <header class="experience-header-split">
+                  <div class="experience-header-left">
+                    <p class="eyebrow">EXPERIENCE &amp; EDUCATION</p>
+                    <h2>Rooted in teaching.<br /><em>Always learning.</em></h2>
+                  </div>
+                  <div class="experience-header-right">
+                    <p class="experience-intro">
+                      <span class="change-badge new">Full Intro</span>
+                      My professional journey in education has allowed me to develop experience in community-based teaching, individualised English language instruction and classroom support. Through these roles, I have strengthened my ability to support learners, adapt teaching approaches and contribute to positive learning environments.
+                      <a class="text-link cv-inline-end" href="#stage-option-b">View full CV <span aria-hidden="true">&#9636;</span></a>
+                    </p>
+                  </div>
+                </header>
+
+                <div class="experience-grid">
+                  <div>
+                    <div class="experience-column-heading">
+                      <h3>Teaching experience</h3>
+                      <span>Yangon, Myanmar · Hover role title for summary</span>
+                    </div>
+                    <div class="experience-history">
+                      <ol id="option-b-roles"></ol>
+                    </div>
+                  </div>
+                  <aside class="experience-education is-sticky">
+                    <h3>Education &amp; training</h3>
+                    <ul class="edu-list-slot"></ul>
+                  </aside>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHANGE & REDUCTION NOTES -->
+      <section class="guide-section" id="stage-notes">
+        <div class="container">
+          <div class="guide-card">
+            <p class="eyebrow">EXPERIENCE UPDATE &amp; REDUCTION LOG</p>
+            <h2>What Changed (Before &rarr; Option A vs Option B)</h2>
+            <p class="guide-intro">
+              Your new experience data expands the timeline from <strong>2 roles to 3 roles</strong> (adding your Volunteer English Teacher role at F.F.S.S., Yangon), updates dates, and introduces Key Competencies. Both options keep your native timeline aesthetic and make the right-hand <strong>Education &amp; training</strong> card sticky so scrolling feels balanced.
+            </p>
+
+            <div class="summary-strip">
+              <div class="summary-stat">
+                <strong>2 &rarr; 3 roles</strong>
+                <span>Most recent first: 2024–2025 &rarr; 2018–2023 &rarr; 2017–2018</span>
+              </div>
+              <div class="summary-stat">
+                <strong>Option A: 9 crisp bullets</strong>
+                <span>Merged 18 overlapping bullets into 3 sharp points per role (~50% cleaner)</span>
+              </div>
+              <div class="summary-stat">
+                <strong>Option B: 18 full bullets</strong>
+                <span>100% verbatim text; shows top 3 + quiet &ldquo;+ more&rdquo; toggle per role</span>
+              </div>
+            </div>
+
+            <table class="map-table">
+              <thead>
+                <tr>
+                  <th style="width: 17%;">Section / Role</th>
+                  <th style="width: 26%;">Before (Live Site)</th>
+                  <th style="width: 30%;">Option A (Clean Reduced)</th>
+                  <th style="width: 27%;">Option B (Full Text)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Section Intro</strong><br /><span class="change-badge new">New</span></td>
+                  <td>No intro paragraph below heading.</td>
+                  <td>1 concise sentence (24 words) aligned cleanly in the top-right above the Education card with <code>View full CV</code>.</td>
+                  <td>Full 2-sentence intro (44 words) aligned cleanly in the top-right above the Education card.</td>
+                </tr>
+                <tr>
+                  <td><strong>01 · Teaching Assistant</strong><br /><span class="change-badge replace">Updated</span></td>
+                  <td><code>2023 — 2024</code> · Assistant Teacher · Mercury Private High School · Full-time (3 bullets)</td>
+                  <td><code>2024 — 2025</code> · Teaching Assistant · Mercury Private High School · 3 merged bullets + inline competencies + overview in hover popover.</td>
+                  <td>All 6 original responsibilities (3 visible + <code>+ 3 more</code>) + full overview popover + competencies.</td>
+                </tr>
+                <tr>
+                  <td><strong>02 · Freelance Private English Tutor</strong><br /><span class="change-badge replace">Updated</span></td>
+                  <td><code>2017 — Present</code> · Freelance teaching &amp; learner support · Independent practice (3 bullets)</td>
+                  <td><code>2018 — 2023</code> · Freelance Private English Tutor · One-to-One English Language Instruction · 3 merged bullets + inline competencies.</td>
+                  <td>All 7 original responsibilities (3 visible + <code>+ 4 more</code>) + full overview popover + competencies.</td>
+                </tr>
+                <tr>
+                  <td><strong>03 · Volunteer English Teacher</strong><br /><span class="change-badge new">New Role</span></td>
+                  <td>Not previously listed.</td>
+                  <td><code>2017 — 2018</code> · Volunteer English Teacher · Free Funeral Service Society (F.F.S.S.), Yangon · 3 merged bullets + inline competencies.</td>
+                  <td>All 5 original responsibilities (3 visible + <code>+ 2 more</code>) + full overview popover + competencies.</td>
+                </tr>
+                <tr>
+                  <td><strong>Key Competencies</strong><br /><span class="change-badge new">New</span></td>
+                  <td>Not shown.</td>
+                  <td>Quiet inline <code>·</code> separated line under a subtle dashed hairline (zero bordered pill boxes).</td>
+                  <td>Same quiet inline competency line so all 14 competencies stay clean and box-free.</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="note-box">
+              <strong>Double-check before applying to live site:</strong> Notice your dates changed from <code>2023–2024</code> to <code>2024–2025</code> for Mercury Private High School and <code>2017–Present</code> to <code>2018–2023</code> for Freelance Tutoring. When we apply your chosen option to <code>src/components/ExperienceTimeline.tsx</code>, we should also sync the dates in <code>src/App.tsx</code> (About Me paragraph) and <code>src/components/chatbotReplies.ts</code> so everything matches consistently across the portfolio.
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const qualifications = [
+        { title: 'Diploma in English Language Teaching', issuer: 'Impact Institute', status: 'Ongoing' },
+        { title: 'B.A. in English', issuer: 'Dagon University', status: '2026' },
+        { title: '120-Hour TEFL', issuer: 'Teacher Record', status: 'Certificate' },
+        { title: 'Pre-CELTA for Teachers', issuer: 'Teaching Agency', status: 'Professional training' },
+      ];
+
+      document.querySelectorAll('.edu-list-slot').forEach(ul => {
+        ul.innerHTML = qualifications
+          .map(
+            q => `
+              <li>
+                <span class="${q.status === 'Ongoing' ? 'experience-study' : 'certificate-status'}">${q.status}</span>
+                <span class="certificate-title">${q.title}</span>
+                <span class="certificate-issuer">${q.issuer}</span>
+                <span class="certificate-action">View certificate <span aria-hidden="true">&#9636;</span></span>
+              </li>
+            `
+          )
+          .join('');
+      });
+
+      const beforeRoles = [
+        {
+          date: '2017 — Present',
+          title: 'Freelance teaching & learner support',
+          org: 'Independent practice',
+          overview:
+            'I began by supporting matriculation students as a freelance assistant teacher, helping learners work through difficult material and build confidence in their studies.',
+          duties: [
+            'Monitor learning progress and provide constructive feedback.',
+            'Guide students through academic challenges with encouragement.',
+            'Encourage responsibility and positive learning habits.',
+          ],
+          below: true,
+        },
+        {
+          date: '2023 — 2024',
+          title: 'Assistant Teacher',
+          org: 'Mercury Private High School · Full-time',
+          overview:
+            'I supported lead teachers with lesson preparation and daily classroom activities, helping maintain an organised and supportive learning environment.',
+          duties: [
+            'Prepare classroom activities and learning materials with lead teachers.',
+            'Support classroom routines and behaviour management.',
+            'Help students participate in a safe, welcoming classroom.',
+          ],
+          below: false,
+        },
+      ];
+
+      const optionARoles = [
+        {
+          date: '2024 — 2025',
+          badgeType: 'replace',
+          badgeText: 'Updated',
+          title: 'Teaching Assistant',
+          org: 'Mercury Private High School · Teaching Support Experience',
+          overview:
+            'Worked alongside another teacher, supporting classroom activities and contributing to students’ learning experiences.',
+          duties: [
+            'Assisted the lead teacher in facilitating daily classroom learning and collaborative tasks.',
+            'Provided targeted one-to-one guidance to learners needing extra help understanding lesson content.',
+            'Encouraged active participation while maintaining a positive, organised, and supportive classroom.',
+          ],
+          competencies: ['Classroom Support', 'Student Engagement', 'Teacher Collaboration', 'Learner Assistance'],
+          below: true,
+        },
+        {
+          date: '2018 — 2023',
+          badgeType: 'replace',
+          badgeText: 'Updated',
+          title: 'Freelance Private English Tutor',
+          org: 'One-to-One English Language Instruction',
+          overview:
+            'Provided personalised English language tutoring, supporting individual learners in developing their English language skills according to their learning needs and proficiency levels.',
+          duties: [
+            'Planned and delivered individualised grammar, vocabulary, and skills lessons with supplementary practice materials.',
+            'Adapted explanations and methods to address each learner’s proficiency level and learning difficulties.',
+            'Monitored progress with constructive feedback to build confidence and independent learning habits.',
+          ],
+          competencies: ['Individualised Instruction', 'Lesson Planning', 'Differentiated Learning', 'Progress Monitoring', 'Learner Motivation'],
+          below: false,
+        },
+        {
+          date: '2017 — 2018',
+          badgeType: 'new',
+          badgeText: 'New Role',
+          title: 'Volunteer English Teacher',
+          org: 'Free Funeral Service Society (F.F.S.S.), Yangon · Volunteer Teaching',
+          overview:
+            'Contributed to educational activities as a volunteer English teacher, demonstrating a commitment to community engagement and providing learning support.',
+          duties: [
+            'Explained foundational English concepts using clear, accessible approaches for community learners.',
+            'Supported classroom activities to strengthen students’ understanding and active participation.',
+            'Helped foster a welcoming, encouraging learning environment.',
+          ],
+          competencies: ['Community Engagement', 'Educational Support', 'Communication', 'Patience', 'Social Responsibility'],
+          below: false,
+        },
+      ];
+
+      const optionBRoles = [
+        {
+          date: '2024 — 2025',
+          badgeType: 'replace',
+          badgeText: 'Full Text',
+          title: 'Teaching Assistant',
+          org: 'Mercury Private High School · Teaching Support Experience',
+          overview:
+            'Worked alongside another teacher, supporting classroom activities and contributing to students’ learning experiences.',
+          duties: [
+            'Assisted the lead teacher in supporting classroom learning activities.',
+            'Provided additional guidance to learners who needed help understanding lesson content.',
+            'Encouraged student participation and engagement during learning activities.',
+            'Helped maintain a positive, organised and supportive learning environment.',
+            'Supported students in completing classroom tasks and activities.',
+            'Collaborated with the teacher to facilitate effective classroom learning.',
+          ],
+          competencies: ['Classroom Support', 'Student Engagement', 'Teacher Collaboration', 'Learner Assistance'],
+          below: true,
+        },
+        {
+          date: '2018 — 2023',
+          badgeType: 'replace',
+          badgeText: 'Full Text',
+          title: 'Freelance Private English Tutor',
+          org: 'One-to-One English Language Instruction',
+          overview:
+            'Provided personalised English language tutoring, supporting individual learners in developing their English language skills according to their learning needs and proficiency levels.',
+          duties: [
+            'Planned and delivered individualised English lessons.',
+            'Adapted teaching methods and explanations to suit learners’ abilities and learning needs.',
+            'Taught English grammar, vocabulary and language skills.',
+            'Prepared supplementary learning materials and practice activities.',
+            'Identified individual learning difficulties and provided appropriate guidance.',
+            'Monitored learners’ progress and provided constructive feedback.',
+            'Encouraged learner confidence, participation and independent learning.',
+          ],
+          competencies: ['Individualised Instruction', 'Lesson Planning', 'Differentiated Learning', 'Progress Monitoring', 'Learner Motivation'],
+          below: false,
+        },
+        {
+          date: '2017 — 2018',
+          badgeType: 'new',
+          badgeText: 'New Role',
+          title: 'Volunteer English Teacher',
+          org: 'Free Funeral Service Society (F.F.S.S.), Yangon · Volunteer Teaching Experience',
+          overview:
+            'Contributed to educational activities as a volunteer English teacher, demonstrating a commitment to community engagement and providing learning support.',
+          duties: [
+            'Supported English language learning activities for students.',
+            'Explained basic English concepts using accessible teaching approaches.',
+            'Encouraged student participation and engagement.',
+            'Assisted learners in developing their understanding of English.',
+            'Contributed to a supportive and encouraging learning environment.',
+          ],
+          competencies: ['Community Engagement', 'Educational Support', 'Communication', 'Patience', 'Social Responsibility'],
+          below: false,
+        },
+      ];
+
+      function renderRoles(rootId, data, collapsible = false) {
+        const root = document.getElementById(rootId);
+        root.innerHTML = data
+          .map((role, idx) => {
+            const visibleCount = collapsible ? 3 : role.duties.length;
+            const hiddenCount = Math.max(0, role.duties.length - visibleCount);
+            const badgeHtml = role.badgeText
+              ? `<span class="change-badge ${role.badgeType}">${role.badgeText}</span>`
+              : '';
+            const compHtml = role.competencies
+              ? `<p class="experience-competencies"><strong>Competencies</strong> ${role.competencies.join(' · ')}</p>`
+              : '';
+            return `
+              <li class="experience-record">
+                <p class="experience-date">${role.date}<span class="experience-dot" aria-hidden="true"></span></p>
+                <article class="experience-body">
+                  <h4>
+                    <span class="role-anchor">
+                      <button type="button" class="experience-role-title" data-role-toggle aria-expanded="false">${role.title}</button>
+                      <div class="role-popover ${role.below ? 'is-below' : ''}" role="tooltip">
+                        <p class="role-popover-place">${role.date} · Yangon, Myanmar</p>
+                        <p>${role.overview}</p>
+                      </div>
+                    </span>
+                    ${badgeHtml}
+                  </h4>
+                  <p class="experience-org">${role.org}</p>
+                  <ul class="experience-duties" data-role-idx="${idx}">
+                    ${role.duties
+                      .map((d, i) => `<li class="${i >= visibleCount ? 'extra-duty' : ''}" ${i >= visibleCount ? 'hidden' : ''}>${d}</li>`)
+                      .join('')}
+                  </ul>
+                  ${
+                    hiddenCount > 0
+                      ? `<button type="button" class="more-duties-btn" data-more-btn="${idx}" data-hidden-count="${hiddenCount}" aria-expanded="false">+ ${hiddenCount} more responsibilities</button>`
+                      : ''
+                  }
+                  ${compHtml}
+                </article>
+              </li>
+            `;
+          })
+          .join('');
+      }
+
+      renderRoles('before-roles', beforeRoles, false);
+      renderRoles('option-a-roles', optionARoles, false);
+      renderRoles('option-b-roles', optionBRoles, true);
+
+      // Click-to-pin role overview popover (hover also works via CSS)
+      document.addEventListener('click', e => {
+        const trigger = e.target.closest('[data-role-toggle]');
+        if (trigger) {
+          const anchor = trigger.closest('.role-anchor');
+          const willOpen = !anchor.classList.contains('is-open');
+          document.querySelectorAll('.role-anchor.is-open').forEach(a => {
+            a.classList.remove('is-open');
+            a.querySelector('[data-role-toggle]').setAttribute('aria-expanded', 'false');
+          });
+          if (willOpen) {
+            anchor.classList.add('is-open');
+            trigger.setAttribute('aria-expanded', 'true');
+          }
+          return;
+        }
+        if (!e.target.closest('.role-popover')) {
+          document.querySelectorAll('.role-anchor.is-open').forEach(a => {
+            a.classList.remove('is-open');
+            a.querySelector('[data-role-toggle]').setAttribute('aria-expanded', 'false');
+          });
+        }
+      });
+
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+          document.querySelectorAll('.role-anchor.is-open').forEach(a => {
+            a.classList.remove('is-open');
+            a.querySelector('[data-role-toggle]').setAttribute('aria-expanded', 'false');
+          });
+        }
+      });
+
+      // Option B per-role "+ N more responsibilities" toggle + "Expand All" button
+      const optionBRoot = document.getElementById('option-b-roles');
+      const expandAllBtn = document.getElementById('expand-all-b');
+      let allExpandedB = false;
+
+      function setRoleExpanded(btn, expanded) {
+        const list = btn.previousElementSibling;
+        const count = btn.dataset.hiddenCount;
+        list.querySelectorAll('.extra-duty').forEach(li => {
+          li.hidden = !expanded;
+        });
+        btn.setAttribute('aria-expanded', String(expanded));
+        btn.textContent = expanded ? 'Show fewer responsibilities' : `+ ${count} more responsibilities`;
+      }
+
+      optionBRoot.addEventListener('click', e => {
+        const btn = e.target.closest('[data-more-btn]');
+        if (!btn) return;
+        const expanded = btn.getAttribute('aria-expanded') !== 'true';
+        setRoleExpanded(btn, expanded);
+      });
+
+      expandAllBtn.addEventListener('click', () => {
+        allExpandedB = !allExpandedB;
+        optionBRoot.querySelectorAll('[data-more-btn]').forEach(btn => setRoleExpanded(btn, allExpandedB));
+        expandAllBtn.textContent = allExpandedB ? 'Collapse Extra Responsibilities' : 'Expand All Responsibilities';
+      });
+
+      // Top view mode switcher
+      const modeButtons = document.querySelectorAll('.mode-btn');
+      const stageBefore = document.getElementById('stage-before');
+      const stageA = document.getElementById('stage-option-a');
+      const stageB = document.getElementById('stage-option-b');
+      const stageNotes = document.getElementById('stage-notes');
+
+      modeButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const mode = btn.dataset.mode;
+          modeButtons.forEach(b => b.classList.toggle('is-active', b === btn));
+          stageBefore.hidden = !(mode === 'all' || mode === 'before');
+          stageA.hidden = !(mode === 'all' || mode === 'option-a');
+          stageB.hidden = !(mode === 'all' || mode === 'option-b');
+          stageNotes.hidden = !(mode === 'all' || mode === 'notes');
+        });
+      });
+
+      // Edit badges toggle
+      document.getElementById('badge-toggle').addEventListener('change', e => {
+        document.body.classList.toggle('hide-badges', !e.target.checked);
+      });
+    </script>
+  </body>
+</html>
