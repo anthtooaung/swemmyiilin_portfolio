@@ -431,7 +431,7 @@
 .contact-layout { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: center; gap: 64px; }
 .contact-portrait { align-self: end; position: relative; isolation: isolate; display: flex; align-items: flex-end; }
 .contact-portrait::before { content: ''; position: absolute; inset: 15% 0 0; background: radial-gradient(ellipse, #71808b30, transparent 70%); z-index: -1; }
-.contact-portrait img { width: 115%; max-width: none; margin-left: -7.5%; height: auto; object-fit: contain; -webkit-mask-image: linear-gradient(#000 80%, transparent 100%); mask-image: linear-gradient(#000 80%, transparent 100%); }
+.contact-portrait img { width: 92%; max-width: none; margin-left: 4%; height: auto; object-fit: contain; -webkit-mask-image: linear-gradient(#000 80%, transparent 100%); mask-image: linear-gradient(#000 80%, transparent 100%); }
 .contact-copy { min-width: 0; padding-block: 24px 48px; }
 .contact-copy > .eyebrow { color: #bdcbd5; }
 .contact-copy h2 { font-size: clamp(2.4rem, 3.8vw, 3.5rem); margin-block: 22px; }

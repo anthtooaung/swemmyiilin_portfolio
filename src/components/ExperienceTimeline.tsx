@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useImperativeHandle, useLayoutEffect, useRef, useState, type Ref } from 'react'
 import { createPortal } from 'react-dom'
 import './ExperienceTimeline.css'
 
@@ -83,11 +83,23 @@ function RoleOverview({ role, index }: { role: typeof roles[number]; index: numb
   </div>
 }
 
-export function ExperienceTimeline({ cv }: { cv: string }) {
+export type ExperienceTimelineHandle = {
+  openCertificate: (index: number, trigger: HTMLButtonElement) => void
+}
+
+export function ExperienceTimeline({ cv, ref }: { cv: string; ref?: Ref<ExperienceTimelineHandle> }) {
   const history = useRef<HTMLDivElement>(null)
   const certificateDialog = useRef<HTMLDialogElement>(null)
   const certificateTrigger = useRef<HTMLButtonElement | null>(null)
   const [certificate, setCertificate] = useState<Qualification | null>(null)
+  useImperativeHandle(ref, () => ({
+    openCertificate(index, trigger) {
+      const item = qualifications[index]
+      if (!item) return
+      certificateTrigger.current = trigger
+      setCertificate(item)
+    },
+  }), [])
   useEffect(() => {
     if (!certificate) return
     const dialog = certificateDialog.current

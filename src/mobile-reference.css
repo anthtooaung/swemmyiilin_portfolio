@@ -23,10 +23,10 @@
   .hero-section .hero-actions { display: flex; flex-flow: row wrap; justify-content: space-between; gap: 6px 12px; }
   .hero-section .hero-actions .primary { width: auto; padding: 10px 12px; font-size: .875rem; }
   .hero-actions .text-link { font-size: .875rem; gap: 6px; }
-  .hero-backdrop .credentials { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding: 18px 0 22px; }
+  .hero-backdrop .credentials { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; gap: 12px; padding: 18px 0 22px; }
   .hero-backdrop .credentials > div, .hero-backdrop .credentials > div + div { display: flex; flex-direction: column-reverse; justify-content: flex-end; align-items: flex-start; border: 0; border-top: 2px solid #99a9b4; padding: 10px 0 0; gap: 6px; }
-  .hero-backdrop .credentials dt { font-size: .8125rem; line-height: 1.4; }
-  .hero-backdrop .credentials dd { font: italic 600 clamp(1rem, 4.2vw, 1.3rem)/1.2 var(--serif); }
+  .hero-backdrop .credentials dt { font-size: .8125rem; line-height: 1.4; margin: 0; }
+  .hero-backdrop .credentials dd { min-height: 2.4em; margin: 0; font: italic 600 clamp(1rem, 4.2vw, 1.3rem)/1.2 var(--serif); }
   .hero-backdrop .credentials small, .credential-full { display: none; }
   .credential-mobile { display: inline; }
   .about-section::before, .about-section::after { display: none; }
@@ -85,7 +85,7 @@
   #contact .contact-copy > .eyebrow { grid-row: 1; margin: 0 0 10px; }
   #contact .contact-copy h2 { grid-row: 2; margin: 0 0 22px; font-size: clamp(1.7rem, 7vw, 2.4rem); line-height: 1.12; }
   #contact .contact-portrait { display: block; grid-column: 1; grid-row: 3; width: 100%; margin: 0; align-self: center; opacity: 1; transform: none; }
-  #contact .contact-portrait img { width: 100%; height: auto; max-height: 260px; margin: 0; object-fit: contain; }
+  #contact .contact-portrait img { width: 85%; height: auto; max-height: 220px; margin: 0 auto; object-fit: contain; }
   #contact .contact-copy > h2 + p { grid-column: 2; grid-row: 3; align-self: center; margin: 0; max-width: none; font-size: 1rem; line-height: 1.55; text-align: right; }
   #contact .contact-copy .contact-location { margin-top: 18px; font-size: .875rem; }
   #contact .contact-email { justify-self: start; margin-top: 14px; font-size: clamp(1rem, 4.6vw, 1.4rem); }
@@ -126,3 +126,9 @@
   @keyframes mobile-menu-enter { from { transform: translateX(100%); } to { transform: translateX(0); } }
   @keyframes mobile-menu-dim { from { opacity: 0; } to { opacity: 1; } }
 }
+
+/* Hero credentials open the same underlying content as their full sections. */
+.hero-backdrop .credentials > div { position: relative; }
+.credential-hit-area { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; border: 0; border-radius: 3px; background: transparent; cursor: pointer; }
+.credential-hit-area:hover { background: #536d820a; }
+.credential-hit-area:focus-visible { outline: 2px solid var(--focus); outline-offset: 5px; }
