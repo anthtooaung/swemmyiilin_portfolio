@@ -1,0 +1,10 @@
+/* One-time reveals; existing hero, About, contact, timeline and accordion motion is preserved. */
+@media (prefers-reduced-motion: no-preference) {
+  .content-reveal { transition: opacity 600ms ease-out, translate 600ms cubic-bezier(.22, 1, .36, 1); }
+  .content-reveal.reveal-pending { opacity: 0; translate: 0 20px; }
+  .content-reveal:focus-within { opacity: 1; translate: none; transition: none; }
+}
+.image-loading { background: linear-gradient(100deg, #d9dcdf 25%, #edf0f2 45%, #d9dcdf 65%); background-size: 220% 100%; border-radius: 6px; animation: image-skeleton 1.6s ease-in-out infinite; }
+@keyframes image-skeleton { to { background-position: -220% 0; } }
+@media (prefers-reduced-motion: reduce) { .image-loading { animation: none; } }
+@media print { .content-reveal.reveal-pending { opacity: 1; translate: none; } }

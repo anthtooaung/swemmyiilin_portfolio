@@ -3,6 +3,8 @@ import { PortfolioChatbot } from './components/PortfolioChatbot'
 import './App.css'
 import { ExperienceTimeline } from './components/ExperienceTimeline'
 import './mobile-reference.css'
+import './content-motion.css'
+import { useContentMotion } from './hooks/useContentMotion'
 
 const cv = 'https://canva.link/n5wu7x9bei7p7af'
 const linkedin = 'https://www.linkedin.com/in/swemm-yee-linn-0a3864371'
@@ -27,6 +29,7 @@ const navItems: { id: NavSection; label: string; isContact?: boolean }[] = [
 ]
 function BookIcon() { return <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 8c-4-3-8-3-12-2v19c4-1 8-1 12 2 4-3 8-3 12-2V6c-4-1-8-1-12 2Zm0 0v19" stroke="currentColor" strokeWidth="1.5"/><path d="M8 11h4m-4 5h4m8-5h4m-4 5h4" stroke="currentColor"/></svg> }
 function App() {
+  useContentMotion()
   const [menuOpen, setMenuOpen] = useState(false)
   const [activeNav, setActiveNav] = useState<NavSection>('home')
   const [hoveredNav, setHoveredNav] = useState<NavSection | null>(null)

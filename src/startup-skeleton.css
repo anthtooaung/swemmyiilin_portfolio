@@ -1,0 +1,34 @@
+/* Shared hero classes reserve the exact text, portrait, CTA and credential geometry. */
+.startup-skeleton { background: var(--paper); }
+.startup-skeleton *, .startup-skeleton *::before, .startup-skeleton *::after { animation: none !important; transition: none !important; }
+.startup-skeleton .hero-copy > *,
+.startup-skeleton .hero-side-label,
+.startup-skeleton .hero-actions > *,
+.startup-skeleton .credentials dt,
+.startup-skeleton .credentials dd,
+.startup-skeleton .brand > span,
+.startup-skeleton .navigation > a,
+.startup-skeleton .menu-toggle,
+.startup-skeleton .hero-cutout {
+  color: transparent !important;
+  background: linear-gradient(100deg, #e3e5e6 25%, #f0f1f1 45%, #e3e5e6 65%) !important;
+  background-size: 220% 100% !important;
+  border-color: transparent !important;
+  border-radius: 3px;
+}
+.startup-skeleton .hero-copy > * *,
+.startup-skeleton .hero-actions > * *,
+.startup-skeleton .credentials dd *,
+.startup-skeleton .credentials dt *,
+.startup-skeleton .brand > span * { visibility: hidden; }
+.startup-skeleton .nav-indicator { visibility: hidden; }
+.startup-skeleton .hero-cutout { object-fit: contain; }
+@media (prefers-reduced-motion: no-preference) {
+  .startup-skeleton .hero-copy > *, .startup-skeleton .hero-cutout,
+  .startup-skeleton .credentials dt, .startup-skeleton .credentials dd {
+    animation: startup-shimmer 1.6s ease-in-out infinite !important;
+  }
+}
+@keyframes startup-shimmer { to { background-position: -220% 0; } }
+/* Reserve the same scrollbar width as the full page so mobile text wraps identically. */
+html:has(.startup-skeleton) { overflow-y: scroll; }

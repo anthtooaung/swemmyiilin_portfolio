@@ -11,3 +11,11 @@ em{color:#536d82}
 html,body{overflow-x:clip}
 :root{--focus:#58758d}
 button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline-color:#58758d}
+
+/* Slim, neutral scrollbars for the page and scrollable panels. */
+* { scrollbar-width: thin; scrollbar-color: #9aa2a9 transparent; }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #9aa2a9; border: 2px solid transparent; background-clip: padding-box; border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background-color: #707c86; }
+@media (forced-colors: active) { * { scrollbar-color: auto; } }
