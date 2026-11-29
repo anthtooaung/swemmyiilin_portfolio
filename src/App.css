@@ -1302,7 +1302,7 @@ footer {
     linear-gradient(to bottom, rgba(52, 58, 66, 0.055) 1px, transparent 1px);
 }
 .hero-copy .hero-wordmark { color: #30373f; }
-.hero-copy .hero-wordmark em { color: #4b6275; }
+.hero-copy .hero-wordmark em { color: inherit; }
 .hero-copy > .eyebrow { color: #465563; }
 .hero-copy .short-line { background: #647582; }
 .hero-intro, .hero-location, .hero-location .location-symbol, .hero-side-label { color: #49545e; }

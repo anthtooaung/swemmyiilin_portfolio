@@ -42,12 +42,14 @@ const roles = [
 ]
 
 // Add PDFs to public/certificates, then set pdfUrl to '/certificates/filename.pdf'.
-type Qualification = { title: string; issuer: string; status: string; pdfUrl: string | null }
+type Qualification = { title: string; issuer: string; status: string; pdfUrl: string | null; imageUrls?: string[] }
 const qualifications: Qualification[] = [
   { title: 'Diploma in English Language Teaching', issuer: 'Impact Institute', status: 'Ongoing', pdfUrl: null },
   { title: 'B.A. in English', issuer: 'Dagon University', status: '2026', pdfUrl: null },
-  { title: '120-Hour TEFL', issuer: 'Teacher Record', status: 'Certificate', pdfUrl: null },
-  { title: 'Pre-CELTA for Teachers', issuer: 'Teaching Agency', status: 'Professional training', pdfUrl: null },
+  { title: 'DELTA Module One from A to Z Preparation Course', issuer: 'Udemy · Waleed Waley', status: '13 Dec 2025 · 4.5 hours', pdfUrl: '/certificates/delta-module-one-preparation.pdf', imageUrls: ['/certificates/delta-module-one-preparation.png'] },
+  { title: 'Preparing your ESL Students for Cambridge Exam Success', issuer: 'Twinkl PD', status: '19 Mar 2025 · 2 hours', pdfUrl: '/certificates/cambridge-exam-success.pdf', imageUrls: ['/certificates/cambridge-exam-success.png'] },
+  { title: '120-Hour TEFL', issuer: 'Teacher Record', status: '20 Sep 2024', pdfUrl: '/certificates/swemm-yee-linn-tefl.pdf', imageUrls: ['/certificates/swemm-yee-linn-tefl-page-1.png', '/certificates/swemm-yee-linn-tefl-page-2.png'] },
+  { title: 'Pre-CELTA', issuer: 'Teaching Agency', status: '3 Jun 2024', pdfUrl: '/certificates/pre-celta.pdf', imageUrls: ['/certificates/pre-celta.png'] },
 ]
 
 function RoleOverview({ role, index }: { role: typeof roles[number]; index: number }) {
@@ -177,12 +179,12 @@ export function ExperienceTimeline({ cv, ref }: { cv: string; ref?: Ref<Experien
     <header className="experience-header">
       <div className="experience-header-left">
         <p className="eyebrow">EXPERIENCE & EDUCATION</p>
-        <h2 id="career-heading">Rooted in teaching.<br/><em>Always learning.</em></h2>
+        <h2 id="career-heading">Rooted in teaching<br/><em>Always learning</em></h2>
       </div>
       <div className="experience-header-right">
         <p className="experience-intro">
           My journey spans community-based teaching, one-to-one English tutoring, and classroom support—adapting my approach to help every learner build confidence in a positive environment.
-          <a className="text-link cv-inline-end" href={cv} target="_blank" rel="noreferrer">View full CV <span className="tiny-document" aria-hidden="true">▤</span></a>
+          {' '}<a className="cv-inline-end" href={cv} target="_blank" rel="noreferrer">View full CV</a>
         </p>
       </div>
     </header>
@@ -216,9 +218,9 @@ export function ExperienceTimeline({ cv, ref }: { cv: string; ref?: Ref<Experien
         <p className="eyebrow">EDUCATION & TRAINING</p><h3 id="certificate-heading">{certificate.title}</h3>
         <p className="certificate-details">{certificate.issuer} · {certificate.status}</p>
         {certificate.pdfUrl ? <>
-          <object className="certificate-pdf" data={certificate.pdfUrl} type="application/pdf" aria-label={`${certificate.title} certificate PDF`}>
+          {certificate.imageUrls?.length ? certificate.imageUrls.map((imageUrl, index) => <img key={imageUrl} className="certificate-image" src={imageUrl} alt={`${certificate.title} ${index === 0 ? 'certificate' : 'course transcript'} — page ${index + 1} of ${certificate.imageUrls!.length}`} width="1414" height="2000"/>) : <object className="certificate-pdf" data={certificate.pdfUrl} type="application/pdf" aria-label={`${certificate.title} certificate PDF`}>
             <p>Preview unavailable in this browser. Open the PDF using the link below.</p>
-          </object>
+          </object>}
           <a className="button primary" href={certificate.pdfUrl} target="_blank" rel="noreferrer">Open certificate PDF</a>
         </> : <div className="certificate-placeholder"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M8 12h8M8 16h5"/></svg></span><h4>Certificate PDF coming soon</h4><p>{certificate.status === 'Ongoing' ? 'This course is ongoing. The certificate will be available here once it has been added.' : 'The certificate has not been uploaded yet. Please check back later.'}</p></div>}
       </div>}

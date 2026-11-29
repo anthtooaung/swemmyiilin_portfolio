@@ -19,8 +19,8 @@ export const LINKS = {
   cv: 'https://canva.link/n5wu7x9bei7p7af',
   linkedin: 'https://www.linkedin.com/in/swemm-yee-linn-0a3864371',
   email: 'mailto:swemmyeelinnedu@gmail.com',
-  gemini: 'https://lnkd.in/g4crRngr',
-  errors: 'https://canva.link/ojfudfw3u3udq7v',
+  gemini: 'https://gemini.google.com/customize/skills/d/1TbhJafr_-e1KNxw68BCQST0L6ccJlV19?usp=sharing',
+  errors: '/resources/the-role-of-errors.pdf',
 }
 
 export const QUICK_REPLIES = [
@@ -52,8 +52,11 @@ Verified portfolio profile of Swemm Yee Linn:
 - Education & Qualifications:
   - Diploma in English Language Teaching, Impact Institute (Ongoing)
   - B.A. in English, Dagon University (2026)
-  - 120-Hour TEFL Certificate, Teacher Record
-  - Pre-CELTA for Teachers, Teaching Agency
+  - DELTA Module One from A to Z Preparation Course, Udemy, instructor Waleed Waley (13 Dec 2025, 4.5 hours). This is a preparation course completion certificate, not the DELTA qualification.
+  - Preparing your ESL Students for Cambridge Exam Success, Twinkl PD (19 Mar 2025, 2 hours)
+  - 120-Hour TEFL Certificate, Teacher Record (20 Sep 2024)
+  - Pre-CELTA, Teaching Agency (3 Jun 2024)
+  - Certificate previews and PDFs are available in Education & Training for these four completed courses. The diploma and B.A. certificate PDFs are not yet uploaded.
 - Teaching Philosophy ("How I support my learners"):
   - Core belief: Every learner deserves to feel valued, supported, and confident; as a Teaching Assistant, Swemm supports students academically, socially, and emotionally alongside the class teacher.
   1. Individualised support: breaking challenging tasks into manageable steps with clear explanations, offering extra guidance when needed while encouraging independent thinking.
@@ -216,8 +219,9 @@ const FALLBACK_VARIANTS: Record<string, FallbackReply[]> = {
   qualifications: [
     {
       paragraphs: [
+        'His recent professional development includes the Udemy DELTA Module One from A to Z Preparation Course (13 December 2025, 4.5 hours) and Twinkl PD’s Preparing your ESL Students for Cambridge Exam Success (19 March 2025, 2 hours). The Udemy certificate records preparation course completion, not a DELTA qualification.',
         'Swemm’s academic credentials and professional training include an ongoing Diploma in English Language Teaching at Impact Institute and a B.A. in English from Dagon University (2026).',
-        'He also holds a 120-Hour TEFL Certificate from Teacher Record and has completed Pre-CELTA for Teachers with Teaching Agency.',
+        'He also holds a 120-Hour TEFL Certificate from Teacher Record (20 September 2024) and has completed Pre-CELTA with Teaching Agency (3 June 2024).',
       ],
       links: [
         { label: 'View CV', href: LINKS.cv },
@@ -226,7 +230,8 @@ const FALLBACK_VARIANTS: Record<string, FallbackReply[]> = {
     },
     {
       paragraphs: [
-        'His formal qualifications combine university study in English with practical teacher training: a B.A. in English (Dagon University, 2026), an ongoing Diploma in English Language Teaching (Impact Institute), a 120-Hour TEFL Certificate (Teacher Record), and Pre-CELTA for Teachers (Teaching Agency).',
+        'His recent professional development includes the Udemy DELTA Module One from A to Z Preparation Course (13 December 2025, 4.5 hours) and Twinkl PD’s Preparing your ESL Students for Cambridge Exam Success (19 March 2025, 2 hours). The Udemy certificate records preparation course completion, not a DELTA qualification.',
+        'His formal qualifications combine university study in English with practical teacher training: a B.A. in English (Dagon University, 2026), an ongoing Diploma in English Language Teaching (Impact Institute), a 120-Hour TEFL Certificate (Teacher Record, 20 September 2024), and Pre-CELTA (Teaching Agency, 3 June 2024).',
       ],
       links: [
         { label: 'View CV', href: LINKS.cv },
@@ -235,8 +240,9 @@ const FALLBACK_VARIANTS: Record<string, FallbackReply[]> = {
     },
     {
       paragraphs: [
-        'Swemm is currently pursuing a Diploma in English Language Teaching at Impact Institute alongside completing his B.A. in English at Dagon University (2026).',
-        'These studies are reinforced by dedicated English teaching certifications, namely the 120-Hour TEFL Certificate (Teacher Record) and Pre-CELTA for Teachers (Teaching Agency).',
+        'His recent professional development includes the Udemy DELTA Module One from A to Z Preparation Course (13 December 2025, 4.5 hours) and Twinkl PD’s Preparing your ESL Students for Cambridge Exam Success (19 March 2025, 2 hours). The Udemy certificate records preparation course completion, not a DELTA qualification.',
+        'Swemm is currently pursuing a Diploma in English Language Teaching at Impact Institute and his portfolio lists a B.A. in English from Dagon University (2026).',
+        'These studies are reinforced by dedicated English teaching certifications, namely the 120-Hour TEFL Certificate (Teacher Record, 20 September 2024) and Pre-CELTA (Teaching Agency, 3 June 2024).',
       ],
       links: [{ label: 'View CV', href: LINKS.cv }],
     },
@@ -398,7 +404,7 @@ export function getRelevantLinks(raw: string): ChatLink[] {
       { label: 'Read TKT Research', href: LINKS.errors },
     ]
   }
-  if (q.includes('qualif') || q.includes('education') || q.includes('tefl') || q.includes('diploma') || q.includes('experience')) {
+  if (q.includes('delta') || q.includes('udemy') || q.includes('twinkl') || q.includes('cambridge') || q.includes('qualif') || q.includes('education') || q.includes('tefl') || q.includes('diploma') || q.includes('experience')) {
     return [{ label: 'View full CV', href: LINKS.cv }]
   }
   return []
@@ -412,7 +418,7 @@ function classifyFallbackIntent(raw: string): keyof typeof FALLBACK_VARIANTS {
   if (/\b(thank|thanks|bye|goodbye|farewell)\b/.test(q)) return 'gratitudeOrFarewell'
   if (/\b(available|availability|rate|rates|fee|fees|schedule|online|book|hire)\b/.test(q)) return 'hiringOrLogistics'
   if (q.includes('experience') || q.includes('work') || q.includes('school') || q.includes('mercury') || q.includes('teach')) return 'experience'
-  if (q.includes('qualif') || q.includes('education') || q.includes('degree') || q.includes('tefl') || q.includes('diploma') || q.includes('celta') || q.includes('study') || q.includes('certif')) return 'qualifications'
+  if (q.includes('delta') || q.includes('udemy') || q.includes('twinkl') || q.includes('cambridge') || q.includes('qualif') || q.includes('education') || q.includes('degree') || q.includes('tefl') || q.includes('diploma') || q.includes('celta') || q.includes('study') || q.includes('certif')) return 'qualifications'
   if (q.includes('philosoph') || q.includes('approach') || q.includes('method') || q.includes('style')) return 'philosophy'
   if (q.includes('project') || q.includes('resource') || q.includes('linguist') || q.includes('error') || q.includes('ai') || q.includes('gemini')) return 'projects'
   if (q.includes('contact') || q.includes('email') || q.includes('cv') || q.includes('linkedin') || q.includes('where') || q.includes('yangon')) return 'contact'
