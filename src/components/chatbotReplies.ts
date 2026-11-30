@@ -21,6 +21,7 @@ export const LINKS = {
   email: 'mailto:swemmyeelinnedu@gmail.com',
   gemini: 'https://gemini.google.com/customize/skills/d/1TbhJafr_-e1KNxw68BCQST0L6ccJlV19?usp=sharing',
   errors: '/resources/the-role-of-errors.pdf',
+  linguistics: '/resources/linguistics-in-language-teaching.pdf',
 }
 
 export const QUICK_REPLIES = [
@@ -64,9 +65,9 @@ Verified portfolio profile of Swemm Yee Linn:
   3. Inclusive environment: creating a welcoming classroom where differences are respected, every student feels safe to participate, and learners grow together.
   4. Monitoring progress: observing participation and understanding during lessons, stepping in early when difficulties arise, and sharing observations with the class teacher.
   5. Social and emotional support: building trusting relationships through active listening, patience, and empathy to help students express themselves, cooperate, and grow in confidence.
-  - Commitment: being a dependable, proactive part of the teaching team who empowers students to become confident, motivated, independent learners.
+  - Commitment (in his own words): "I believe the greatest impact of an educator is not measured by what a child learns today, but by the confidence, curiosity and courage they carry into tomorrow."
 - Selected Work:
-  1. Linguistics in Language Teaching (psycholinguistics, cognitive linguistics, and American versus British pronunciation).
+  1. Linguistics in Language Teaching (psycholinguistics, cognitive linguistics, and American versus British pronunciation). Available directly as a PDF at ${LINKS.linguistics}; use this PDF rather than LinkedIn for this resource.
   2. The Role of Errors (collaborative TKT research project on learner errors and constructive feedback).
   3. My AI Chat Model (personalised Gemini chat model exploring ELT, linguistics, literature, business English, and child psychology).
 - Public Contact: swemmyeelinnedu@gmail.com | CV and LinkedIn available via links.`
@@ -247,6 +248,9 @@ const FALLBACK_VARIANTS: Record<string, FallbackReply[]> = {
       links: [{ label: 'View CV', href: LINKS.cv }],
     },
   ],
+  commitment: [
+    { paragraphs: ['Swemm describes his commitment in these words:', '“I believe the greatest impact of an educator is not measured by what a child learns today, but by the confidence, curiosity and courage they carry into tomorrow.”'] },
+  ],
   philosophy: [
     {
       paragraphs: [
@@ -262,7 +266,7 @@ const FALLBACK_VARIANTS: Record<string, FallbackReply[]> = {
     },
     {
       paragraphs: [
-        'Swemm is committed to being a dependable, proactive part of the teaching team who goes beyond helping students complete tasks.',
+        'Swemm believes an educator’s greatest impact is measured by the confidence, curiosity and courage a child carries into tomorrow, beyond what they learn today.',
         'Across individualised learning support, positive behaviour guidance, inclusion, progress monitoring, and emotional well-being, his goal is to empower confident, motivated, and independent learners.',
       ],
     },
@@ -273,6 +277,7 @@ const FALLBACK_VARIANTS: Record<string, FallbackReply[]> = {
         'Swemm’s selected work features three main initiatives: "Linguistics in Language Teaching" (examining psycholinguistics, cognitive linguistics, and American versus British pronunciation), "The Role of Errors" (a collaborative TKT research project), and "My AI Chat Model" (a personalised Gemini assistant for ELT and linguistics).',
       ],
       links: [
+        { label: 'View Linguistics PDF', href: LINKS.linguistics },
         { label: 'Explore on Gemini', href: LINKS.gemini },
         { label: 'Read TKT Research', href: LINKS.errors },
       ],
@@ -282,18 +287,19 @@ const FALLBACK_VARIANTS: Record<string, FallbackReply[]> = {
         'Among his notable resources are a collaborative Teaching Knowledge Test research presentation on learner errors and constructive feedback, an applied linguistics study covering language processing and pronunciation, and an educational Gemini chat model spanning ELT, literature, business English, and child psychology.',
       ],
       links: [
+        { label: 'View Linguistics PDF', href: LINKS.linguistics },
         { label: 'Read TKT Research', href: LINKS.errors },
         { label: 'Explore on Gemini', href: LINKS.gemini },
       ],
     },
     {
       paragraphs: [
-        'His portfolio highlights both collaborative research and digital teaching tools. Visitors may review his TKT research on "The Role of Errors", explore his personalised Gemini chat model, or read more about his applied linguistics work via his professional profile.',
+        'His portfolio highlights both collaborative research and digital teaching tools. Visitors may review his TKT research on "The Role of Errors", explore his personalised Gemini chat model, or read his Linguistics in Language Teaching resource directly as a PDF.',
       ],
       links: [
+        { label: 'View Linguistics PDF', href: LINKS.linguistics },
         { label: 'Explore on Gemini', href: LINKS.gemini },
         { label: 'Read TKT Research', href: LINKS.errors },
-        { label: 'LinkedIn', href: LINKS.linkedin },
       ],
     },
   ],
@@ -391,6 +397,7 @@ export function createGreeting(id: number, recentBotReplies: string[] = []): Cha
 
 export function getRelevantLinks(raw: string): ChatLink[] {
   const q = raw.toLowerCase()
+  if (q.includes('linguist')) return [{ label: 'View Linguistics PDF', href: LINKS.linguistics }]
   if (q.includes('contact') || q.includes('email') || q.includes('cv') || q.includes('hire') || q.includes('linkedin')) {
     return [
       { label: 'Email Swemm', href: LINKS.email },
@@ -400,6 +407,7 @@ export function getRelevantLinks(raw: string): ChatLink[] {
   }
   if (q.includes('project') || q.includes('resource') || q.includes('error') || q.includes('ai') || q.includes('gemini')) {
     return [
+      { label: 'View Linguistics PDF', href: LINKS.linguistics },
       { label: 'Explore on Gemini', href: LINKS.gemini },
       { label: 'Read TKT Research', href: LINKS.errors },
     ]
@@ -417,6 +425,9 @@ function classifyFallbackIntent(raw: string): keyof typeof FALLBACK_VARIANTS {
   if (/\b(who\s+are\s+you|are\s+you\s+swemm|what\s+can\s+you\s+do|help)\b/.test(q)) return 'assistantIdentity'
   if (/\b(thank|thanks|bye|goodbye|farewell)\b/.test(q)) return 'gratitudeOrFarewell'
   if (/\b(available|availability|rate|rates|fee|fees|schedule|online|book|hire)\b/.test(q)) return 'hiringOrLogistics'
+  if (q.includes('commitment')) return 'commitment'
+  if (q.includes('philosoph') || q.includes('approach') || q.includes('method') || q.includes('style')) return 'philosophy'
+  if (q.includes('linguist') || q.includes('project') || q.includes('resource')) return 'projects'
   if (q.includes('experience') || q.includes('work') || q.includes('school') || q.includes('mercury') || q.includes('teach')) return 'experience'
   if (q.includes('delta') || q.includes('udemy') || q.includes('twinkl') || q.includes('cambridge') || q.includes('qualif') || q.includes('education') || q.includes('degree') || q.includes('tefl') || q.includes('diploma') || q.includes('celta') || q.includes('study') || q.includes('certif')) return 'qualifications'
   if (q.includes('philosoph') || q.includes('approach') || q.includes('method') || q.includes('style')) return 'philosophy'

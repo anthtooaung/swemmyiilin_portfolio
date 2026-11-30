@@ -19,8 +19,8 @@ const approaches = [
   { num: '05', name: 'Social & emotional support', text: 'Through active listening, patience, and empathy, I build trusting relationships that help students express themselves, cooperate, and grow in confidence.' },
 ]
 const resources = [
-  { title: 'Linguistics in Language Teaching', category: 'APPLIED LINGUISTICS', kind: 'linguistics', cover: 'Language,\nthought &\nlearning.', description: 'Exploring psycholinguistics and cognitive linguistics, with a look at pronunciation differences between American and British English.', detail: 'This resource brings together perspectives on how learners process language and how linguistic awareness can inform English teaching.', note: 'Focus: language processing and pronunciation', url: linkedin, link: 'Visit professional profile' },
-  { title: 'The Role of Errors', category: 'COLLABORATIVE RESEARCH', kind: 'errors', cover: 'Mistakes\nmake room\nfor growth.', description: 'A collaborative TKT research project on the errors learners make and what those errors can teach us.', detail: 'Created with fellow Teaching Knowledge Test participants, this project explores types of learner errors and their role in language learning and feedback.', note: 'Contribution: collaborative research and resource creation', url: '/resources/the-role-of-errors.pdf', link: 'Read the resource' },
+  { title: 'Linguistics in Language Teaching', category: 'APPLIED LINGUISTICS', kind: 'linguistics', cover: 'Language,\nthought &\nlearning.', description: 'Exploring psycholinguistics and cognitive linguistics, with a look at pronunciation differences between American and British English.', detail: 'This resource brings together perspectives on how learners process language and how linguistic awareness can inform English teaching.', note: 'Focus: language processing and pronunciation', url: '/resources/linguistics-in-language-teaching.pdf', link: 'View PDF' },
+  { title: 'The Role of Errors', category: 'COLLABORATIVE RESEARCH', kind: 'errors', cover: 'Mistakes\nmake room\nfor growth.', description: 'A collaborative TKT research project on the errors learners make and what those errors can teach us.', detail: 'Created with other TKT participants, this project explores types of learner errors and their role in language learning and feedback.', note: 'Contribution: collaborative research and resource creation', url: '/resources/the-role-of-errors.pdf', link: 'Read the resource' },
   { title: 'My AI Chat Model', category: 'EDUCATIONAL TECHNOLOGY', kind: 'ai', cover: 'A space\nfor better\nquestions.', description: 'A personalised Gemini chat model exploring English teaching, linguistics, literature, and related topics.', detail: 'An exploration of AI-assisted educational support across ELT, linguistics, literature, business English, and child psychology. Responses should be reviewed against reliable teaching sources.', note: 'Platform: Gemini · Personal educational exploration', url: 'https://gemini.google.com/customize/skills/d/1TbhJafr_-e1KNxw68BCQST0L6ccJlV19?usp=sharing', link: 'Explore on Gemini' },
 ]
 type NavSection = 'home' | 'about' | 'work' | 'experience' | 'contact'
@@ -440,13 +440,9 @@ function App() {
               <div className="approach-commitment-body">
                 <div className="approach-commitment-head">
                   <p className="eyebrow">MY COMMITMENT</p>
-                  <h3>Empowering confident, <em>independent learners.</em></h3>
+                  <h3><em>Empowering confident,</em> independent learners.</h3>
                 </div>
-                <p className="approach-commitment-copy">As a <strong>dependable, proactive part of the teaching team</strong>, I go beyond helping students finish tasks—empowering them to become confident, motivated, independent learners.</p>
-                <dl className="commitment-meta">
-                  <div><dt>In the classroom</dt><dd>Supporting learning, together.</dd></div>
-                  <div><dt>Role</dt><dd>Teaching Assistant · Yangon</dd></div>
-                </dl>
+                <p className="approach-commitment-copy">I believe the greatest impact of an educator is not measured by what a child learns today, but by the confidence, curiosity and courage they carry into tomorrow.</p>
               </div>
             </aside>
           </div>
@@ -477,7 +473,7 @@ function App() {
     </footer>
     <a className={showBackToTop && !chatOpen ? 'back-to-top is-visible' : 'back-to-top'} aria-hidden={!showBackToTop || chatOpen} tabIndex={showBackToTop && !chatOpen ? 0 : -1} href="#home" aria-label="Back to top" title="Back to top"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 14 6-6 6 6" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"/></svg></a>
     <PortfolioChatbot open={chatOpen} onOpenChange={setChatOpen} />
-    <dialog ref={dialog} className="resource-dialog" onClick={e => { if (e.target === e.currentTarget) dialog.current?.close() }} aria-labelledby="resource-dialog-title">{resource && <div className="dialog-content"><button className="dialog-close" aria-label="Close resource details" onClick={() => dialog.current?.close()}>×</button><p className="eyebrow">{resource.category}</p><h2 id="resource-dialog-title">{resource.title}</h2><p>{resource.detail}</p><p className="resource-note">{resource.note}</p>{selected === 0 && <p>The resource is featured through Swemm’s professional profile.</p>}<a className="button primary" href={resource.url} target="_blank" rel="noreferrer">{resource.link}</a></div>}</dialog>
+    <dialog ref={dialog} className="resource-dialog" onClick={e => { if (e.target === e.currentTarget) dialog.current?.close() }} aria-labelledby="resource-dialog-title">{resource && <div className="dialog-content"><button className="dialog-close" aria-label="Close resource details" onClick={() => dialog.current?.close()}>×</button><p className="eyebrow">{resource.category}</p><h2 id="resource-dialog-title">{resource.title}</h2><p>{resource.detail}</p><p className="resource-note">{resource.note}</p>{selected === 0 && <p>Read the full Linguistics in Language Teaching resource as a PDF.</p>}<a className="button primary" href={resource.url} target="_blank" rel="noreferrer">{resource.link}</a></div>}</dialog>
   </>
 }
 export default App
