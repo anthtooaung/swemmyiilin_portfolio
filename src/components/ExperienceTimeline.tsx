@@ -16,6 +16,20 @@ const roles = [
     competencies: ['Classroom Support', 'Student Engagement', 'Teacher Collaboration', 'Learner Assistance'],
   },
   {
+    date: '2024 — 2025',
+    title: 'Part-Time Academic Coordinator',
+    organisation: 'WE Educate English Language Center',
+    overview: 'Contributed to academic operations and educational programme coordination, supporting effective teaching delivery and a positive learning environment.',
+    duties: [
+      'Supported the planning, organisation and coordination of academic programmes and daily educational activities.',
+      'Facilitated communication and coordination among teaching staff to support effective lesson delivery.',
+      'Supported student learning experiences and helped maintain a learner-centred academic environment.',
+      'Assisted with academic scheduling, documentation and day-to-day administrative operations.',
+      'Contributed to maintaining organised academic processes and supporting the smooth operation of educational programmes.',
+    ],
+    competencies: ['Academic Coordination', 'Teacher Support', 'Student Engagement', 'Administrative Management', 'Organisation'],
+  },
+  {
     date: '2018 — 2023',
     title: 'Freelance Private English Tutor',
     organisation: 'One-to-One English Language Instruction',
@@ -40,6 +54,11 @@ const roles = [
     competencies: ['Community Engagement', 'Educational Support', 'Communication', 'Patience', 'Social Responsibility'],
   },
 ]
+
+const timelinePeriods = [...new Set(roles.map(role => role.date))].map(date => ({
+  date,
+  roles: roles.map((role, index) => ({ role, index })).filter(({ role }) => role.date === date),
+}))
 
 // Add PDFs to public/certificates, then set pdfUrl to '/certificates/filename.pdf'.
 type Qualification = { title: string; issuer: string; status: string; pdfUrl: string | null; imageUrls?: string[] }
@@ -183,7 +202,7 @@ export function ExperienceTimeline({ cv, ref }: { cv: string; ref?: Ref<Experien
       </div>
       <div className="experience-header-right">
         <p className="experience-intro">
-          My journey spans community-based teaching, one-to-one English tutoring, and classroom support—adapting my approach to help every learner build confidence in a positive environment.
+          My journey spans community-based teaching, one-to-one English tutoring, classroom support, and academic coordination—adapting my approach to help every learner build confidence in a positive environment.
           {' '}<a className="cv-inline-end" href={cv} target="_blank" rel="noreferrer">View full CV</a>
         </p>
       </div>
@@ -191,13 +210,15 @@ export function ExperienceTimeline({ cv, ref }: { cv: string; ref?: Ref<Experien
     <div className="experience-grid"><div>
       <div className="experience-column-heading"><h3>Teaching experience</h3><span>Yangon, Myanmar</span></div>
       <div ref={history} className="experience-history"><div className="experience-track" aria-hidden="true"><i/></div><ol>
-        {roles.map((role, index) => <li key={role.title} className="experience-record">
-          <p className="experience-date">{role.date}<span className="experience-dot" aria-hidden="true"/></p>
-          <article className="experience-body">
-            <RoleOverview role={role} index={index}/>
-            <ul className="experience-duties" aria-label="Responsibilities">{role.duties.map(duty => <li key={duty}>{duty}</li>)}</ul>
-            <p className="experience-competencies"><strong>Competencies</strong> {role.competencies.join(' · ')}</p>
-          </article>
+        {timelinePeriods.map(period => <li key={period.date} className="experience-record">
+          <p className="experience-date">{period.date}<span className="experience-dot" aria-hidden="true"/></p>
+          <div className="experience-body">
+            {period.roles.map(({ role, index }) => <article key={role.title} className="experience-role">
+              <RoleOverview role={role} index={index}/>
+              <ul className="experience-duties" aria-label={`${role.title} responsibilities`}>{role.duties.map(duty => <li key={duty}>{duty}</li>)}</ul>
+              <p className="experience-competencies"><strong>Competencies</strong> {role.competencies.join(' · ')}</p>
+            </article>)}
+          </div>
         </li>)}
       </ol></div>
     </div><aside id="education" className="experience-education" aria-labelledby="education-heading"><h3 id="education-heading">Education & training</h3><ul>

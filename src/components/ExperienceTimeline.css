@@ -21,6 +21,7 @@
 .is-reached .experience-dot::after { transform: scale(1); }
 .is-reached .experience-date { color: var(--timeline-accent); }
 .experience-body { margin-left: var(--timeline-gap); padding-bottom: 28px; min-width: 0; }
+.experience-role + .experience-role { margin-top: 28px; padding-top: 28px; border-top: 1px solid var(--line); }
 .experience-record + .experience-record .experience-body { border-top: 1px solid var(--line); padding-top: 28px; }
 .experience-record + .experience-record .experience-date { margin-top: 29px; }
 .experience-body h4 { font: 400 clamp(1.4rem, 2.2vw, 1.95rem)/1.15 var(--serif); letter-spacing: -.035em; margin: 0 0 8px; }
