@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teaching experience &amp; education · Swemm Yee Linn</title>
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
+<!-- Shares the live site's tokens (--ink, --muted, --paper, --line, --serif, .container, .eyebrow, .text-link). -->
+<link rel="stylesheet" href="../src/index.css">
+<style>
+main { --steel:#536d82; --navy:#343d46; }
+.wrap { width:min(1180px,calc(100% - 8vw)); margin-inline:auto; }
+header { border-bottom:1px solid var(--line); }
+nav { display:flex; align-items:center; flex-wrap:wrap; gap:12px 24px; padding-block:18px; font-size:.85rem; }
+nav b { margin-right:auto; font:1.3rem var(--serif); }
+nav a:hover { text-decoration:underline; text-underline-offset:4px; }
+.opening { display:grid; grid-template-columns:1fr 1.12fr; align-items:center; gap:6%; padding-block:clamp(44px,7vw,94px); }
+.eyebrow { color:var(--steel); }
+h1 { font:400 clamp(2.8rem,4.7vw,4.4rem)/1.03 var(--serif); letter-spacing:-.055em; margin:14px 0 20px; }
+.intro { max-width:45ch; color:var(--muted); margin-bottom:16px; }
+figure { margin:0; background:var(--navy); color:#fff; border-radius:5px; padding:clamp(20px,3vw,36px); --label:clamp(77px,9vw,114px); }
+figcaption { font:1.85rem var(--serif); letter-spacing:-.035em; }
+.range { color:#d0dbe3; font-size:.86rem; margin:3px 0 14px; }
+.years,.plot-row { display:grid; grid-template-columns:var(--label) minmax(0,1fr); }
+.years div { grid-column:2; display:grid; grid-template-columns:repeat(9,1fr); color:#dae2e8; font-size:.69rem; }
+.years span:nth-child(even) { visibility:hidden; }
+.plot-row { align-items:stretch; border-top:1px solid #53606c; font-size:.83rem; min-height:46px; }
+.plot-row span { align-self:center; padding-right:8px; }
+.plot-row i { position:relative; background:repeating-linear-gradient(90deg,#ffffff18 0 1px,transparent 1px calc(100% / 9)); }
+.plot-row i::after { content:""; position:absolute; left:var(--start); width:var(--length); top:calc(50% - 5px); height:10px; border-radius:2px; background:#abbfce; }
+.plot-row:first-of-type i::after,.plot-row:hover i::after,.plot-row:focus-visible i::after { background:#fff; }
+.plot-row:focus-visible { outline-color:white; }
+.history { background:linear-gradient(90deg,#343a4208 1px,transparent 1px),linear-gradient(#343a4208 1px,transparent 1px); background-size:40px 40px; border-block:1px solid var(--line); padding-block:clamp(36px,5vw,68px); }
+.history-head { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:8px; }
+.history-head p { color:var(--muted); font-size:.88rem; }
+.roles { --gap:clamp(24px,3.5vw,52px); list-style:none; position:relative; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px calc(2 * var(--gap)); padding:0; margin:32px 0 0; }
+.roles::before { content:""; position:absolute; left:50%; inset-block:0; border-left:1px solid #a8b5c0; }
+.roles li { position:relative; align-self:start; padding:clamp(20px,2.5vw,32px); background:white; border:1px solid var(--line); border-radius:4px; }
+.roles li:nth-child(even) { margin-top:64px; }
+.roles li::before { content:""; position:absolute; left:100%; width:var(--gap); top:32px; height:1px; background:#a8b5c0; }
+.roles li::after { content:""; position:absolute; left:calc(100% + var(--gap) - 4px); top:28px; width:9px; height:9px; border-radius:50%; background:var(--steel); box-shadow:0 0 0 4px var(--paper); }
+.roles li:nth-child(even)::before { left:auto; right:100%; }
+.roles li:nth-child(even)::after { left:auto; right:calc(100% + var(--gap) - 4px); }
+.roles li:target { border-color:var(--steel); box-shadow:inset 0 3px var(--steel); }
+.date { font-size:.8rem; font-weight:600; color:var(--steel); }
+.roles h3 { font-size:clamp(1.65rem,2.6vw,2.3rem); line-height:1.13; letter-spacing:-.04em; margin:12px 0 4px; }
+.org { font-size:.92rem; color:var(--steel); }
+.description { margin-top:14px; color:var(--muted); }
+.document { margin-top:20px; border-top:1px solid var(--line); padding-top:12px; display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:.9rem; }
+.document:hover,.edu a:hover strong { text-decoration:underline; }
+.skills { display:grid; grid-template-columns:1fr 2fr; gap:6%; padding-block:clamp(40px,6vw,76px); }
+.skills dl { margin:0; }
+.skills dl div { border-top:1px solid var(--line); display:grid; grid-template-columns:1fr 1.7fr; gap:16px; padding-block:16px; }
+.skills dt { font:1.35rem var(--serif); }
+.skills dd { margin:0; color:var(--muted); }
+.edu { padding:clamp(24px,4vw,48px); margin-bottom:48px; background:#343d46; color:white; border-radius:5px; }
+.edu h3 { font-size:2rem; line-height:1.2; }
+.edu ul { display:grid; grid-template-columns:repeat(3,1fr); gap:0 28px; list-style:none; padding:0; margin:24px 0 0; }
+.edu li { border-top:1px solid #65707c; padding:16px 0; }
+.edu strong,.edu small,.edu a { display:block; }
+.edu strong { font-weight:500; }
+.edu small,.status { color:#d2dce3; font-size:.83rem; }
+.edu a strong::after { content:" ↗"; }
+@media(max-width:760px) {
+ .opening,.skills { grid-template-columns:1fr; gap:28px; }
+ .roles { display:flex; flex-direction:column; padding-left:26px; --gap:20px; gap:14px; }
+ .roles::before { left:5px; }
+ .roles li { width:100%; }
+ .roles li:nth-child(even) { margin-top:0; }
+ .roles li::before { left:auto; right:100%; }
+ .roles li::after { left:auto; right:calc(100% + var(--gap) - 4px); }
+ .edu ul { grid-template-columns:repeat(2,1fr); }
+}
+@media(max-width:480px) {
+ nav { gap:8px 16px; }
+ nav b { flex-basis:100%; }
+ .edu ul,.skills dl div { grid-template-columns:1fr; gap:5px; }
+ .years span:nth-child(n) { visibility:hidden; }
+ .years span:nth-child(4n+1) { visibility:visible; }
+}
+</style></head><body>
+<header><nav class="wrap" aria-label="Portfolio sections"><b>Swemm Yee Linn</b><a href="#history">Experience</a><a href="#skills">Skills</a><a href="#education">Education</a></nav></header>
+<main>
+<section class="wrap opening" aria-labelledby="title">
+<div><p class="eyebrow">EXPERIENCE &amp; EDUCATION</p><h1 id="title">Rooted in teaching<br><em>Always learning</em></h1>
+<p class="intro">I began by tutoring students for Myanmar’s university entrance exam. Since then I’ve taught Grade 10 English, supported a Yangon classroom and coordinated programmes at WE Educate.</p>
+<a class="text-link" href="../public/resources/swemm-yee-linn-cv.pdf">View full CV (PDF) ↗</a></div>
+<figure><figcaption>Career span</figcaption><p class="range">2017–2025 · Select a role to explore</p><div class="years" aria-hidden="true"><div><span>2017</span><span>2018</span><span>2019</span><span>2020</span><span>2021</span><span>2022</span><span>2023</span><span>2024</span><span>2025</span></div></div>
+<a class="plot-row" href="#coord" aria-label="Part-time Academic Coordinator, 2024–2025. View role"><span>WE Educate</span><i style="--start:77.778%;--length:22.222%"></i></a>
+<a class="plot-row" href="#mercury" aria-label="Class and Guardian Teacher, Jan–Dec 2024. View role"><span>Mercury</span><i style="--start:77.778%;--length:11.111%"></i></a>
+<a class="plot-row" href="#volunteer" aria-label="Volunteer English Teacher, Jun 2018–Feb 2020. View role"><span>Thukha</span><i style="--start:15.741%;--length:19.444%"></i></a>
+<a class="plot-row" href="#tutor" aria-label="Freelance Home Tutor, Jun 2017–Feb 2021. View role"><span>Private tutoring</span><i style="--start:4.630%;--length:41.667%"></i></a>
+</figure></section>
+<section class="history" id="history" aria-labelledby="history-title"><div class="wrap"><div class="history-head"><h2 id="history-title">Teaching experience</h2><p>Yangon, Myanmar</p></div>
+<ol class="roles"><li id="coord" tabindex="-1"><p class="date">2024–2025</p><h3>Part-time Academic Coordinator</h3><p class="org">WE Educate English Language Center</p>
+  <p class="description">Coordinated teaching schedules, examinations and enrolment records. Worked with teachers on curriculum planning and helped students and parents resolve academic concerns.</p>
+  <a class="document" href="recommendations/we-educate.pdf" aria-label="Read WE Educate’s recommendation letter (PDF)">Recommendation letter <small>PDF ↗</small></a></li>
+<li id="mercury" tabindex="-1"><p class="date">Jan–Dec 2024</p><h3>Class and Guardian Teacher</h3><p class="org">Mercury Private School, Yangon</p>
+  <p class="description">Reviewed lessons with students before their main teacher’s sessions and provided individual support in a class of about 35 children.</p></li>
+<li id="volunteer" tabindex="-1"><p class="date">Jun 2018–Feb 2020</p><h3>Volunteer English Teacher</h3><p class="org">Thukha Charity School, Yangon</p>
+  <p class="description">Taught English to Grade 10 students at the charity school supported by the Free Funeral Service Society (Yangon).</p>
+  <a class="document" href="recommendations/thukha-charity-school.jpg" aria-label="Read Thukha Charity School’s recommendation letter (image)">Recommendation letter <small>JPG ↗</small></a></li>
+<li id="tutor" tabindex="-1"><p class="date">Jun 2017–Feb 2021</p><h3>Freelance Home Tutor</h3><p class="org">Myanmar university entrance exam preparation</p>
+  <p class="description">Prepared individual lessons and practice materials for matriculation students. Regular assessments helped me decide what each learner needed to practise next.</p></li></ol></div></section>
+<section id="skills" class="skills wrap" aria-labelledby="skills-title">
+<h2 id="skills-title">Teaching <em>skills</em></h2>
+<dl>
+<div><dt>Lesson design</dt><dd>Curriculum development, creative lesson planning, differentiated instruction and AI-integrated teaching.</dd></div>
+<div><dt>Classroom practice</dt><dd>Classroom and behaviour management, positive reinforcement and child development.</dd></div>
+<div><dt>Learner support</dt><dd>Student counselling, parent–teacher communication and team collaboration.</dd></div>
+</dl></section>
+
+<div class="wrap">  <aside id="education" class="edu" aria-labelledby="education-heading">
+    <div class="edu-head"><h3 id="education-heading">Education &amp; training</h3></div>
+    <ul>
+      <li><span class="status ongoing">Ongoing</span><strong>Diploma in English Language Teaching</strong><small>Impact Institute</small></li>
+      <li><span class="status">Expected December 2026</span><strong>B.A. in English</strong><small>Dagon University</small></li>
+      <li><a href="../public/certificates/delta-module-one-preparation.pdf"><span class="status">13 Dec 2025 · 4.5 hours</span><strong>DELTA Module One from A to Z Preparation Course</strong><small>Udemy · Waleed Waley</small></a></li>
+      <li><a href="../public/certificates/cambridge-exam-success.pdf"><span class="status">19 Mar 2025 · 2 hours</span><strong>Preparing your ESL Students for Cambridge Exam Success</strong><small>Twinkl PD</small></a></li>
+      <li><a href="../public/certificates/swemm-yee-linn-tefl.pdf"><span class="status">20 Sep 2024</span><strong>120-Hour TEFL</strong><small>Teacher Record</small></a></li>
+      <li><a href="../public/certificates/pre-celta.pdf"><span class="status">3 Jun 2024</span><strong>Pre-CELTA</strong><small>Teaching Agency</small></a></li>
+    </ul>
+  </aside></div></main></body></html>

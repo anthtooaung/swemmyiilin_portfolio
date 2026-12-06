@@ -6,7 +6,7 @@ import './mobile-reference.css'
 import './content-motion.css'
 import { useContentMotion } from './hooks/useContentMotion'
 
-const cv = 'https://canva.link/n5wu7x9bei7p7af'
+const cv = '/resources/swemm-yee-linn-cv.pdf'
 const linkedin = 'https://www.linkedin.com/in/swemm-yee-linn-0a3864371'
 const email = 'swemmyeelinnedu@gmail.com'
 const telegram = 'https://t.me/Swemm_Yee_Linn'
@@ -72,35 +72,45 @@ function App() {
 
   useEffect(() => {
     let rafId = 0
-    const sectionIds: NavSection[] = ['home', 'about', 'work', 'experience', 'contact']
+    let routeTimer = 0
+    const sections = ['home', 'about', 'approach', 'work', 'experience', 'contact'] as const
+    const visibleSection = () => {
+      if (Math.ceil(window.scrollY + window.innerHeight) >= document.documentElement.scrollHeight) return 'contact'
+      for (let i = sections.length - 1; i >= 0; i--) {
+        const section = document.getElementById(sections[i])
+        if (section && section.getBoundingClientRect().top <= 160) return sections[i]
+      }
+      return 'home'
+    }
+    const syncRoute = () => {
+      const id = visibleSection()
+      const target = document.getElementById(location.hash.slice(1))
+      if (target && document.getElementById(id)?.contains(target)) return
+      history.replaceState(history.state, '', '#' + id)
+    }
     const measure = () => {
       rafId = 0
       if (Date.now() < manualNavUntilRef.current) return
-      const maxScroll = document.documentElement.scrollHeight - window.innerHeight
-      const ratio = maxScroll > 0 ? window.scrollY / maxScroll : 0
-      let current: NavSection = 'home'
-      if (ratio >= 0.96) {
-        current = 'contact'
-      } else {
-        for (const id of sectionIds) {
-          const el = document.getElementById(id)
-          if (el && el.getBoundingClientRect().top <= 160) current = id
-        }
-      }
+      const section = visibleSection()
+      const current = section === 'approach' ? 'about' : section
       if (activeNavRef.current !== current) {
         activeNavRef.current = current
         setActiveNav(current)
       }
     }
     const onScroll = () => {
+      window.clearTimeout(routeTimer)
+      routeTimer = window.setTimeout(syncRoute, 120)
       if (!rafId) rafId = window.requestAnimationFrame(measure)
     }
     measure()
+    if (!location.hash) syncRoute()
     window.addEventListener('scroll', onScroll, { passive: true })
     window.addEventListener('resize', onScroll, { passive: true })
     return () => {
       window.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', onScroll)
+      window.clearTimeout(routeTimer)
       if (rafId) window.cancelAnimationFrame(rafId)
     }
   }, [])
@@ -385,7 +395,7 @@ function App() {
       <div className="credentials-strip"><dl className="container credentials"><div><dt>Teaching experience</dt><dd><span className="credential-full">Since 2017</span><span className="credential-mobile">Since 2017</span><a className="credential-hit-area" href="#experience" aria-label="View teaching experience"/></dd></div><div><dt><span className="credential-full">Teaching qualification</span><span className="credential-mobile">English degree</span></dt><dd><span className="credential-full">B.A. in English</span><span className="credential-mobile">B.A. in English</span><button className="credential-hit-area" aria-label="View B.A. in English certificate" aria-haspopup="dialog" onClick={event => experienceTimeline.current?.openCertificate(1, event.currentTarget)}/></dd></div><div><dt><span className="credential-full">Current study</span><span className="credential-mobile">English language teaching</span></dt><dd><span className="credential-full">Diploma in English Language Teaching</span><span className="credential-mobile">Diploma · ongoing</span><button className="credential-hit-area" aria-label="View Diploma in English Language Teaching certificate" aria-haspopup="dialog" onClick={event => experienceTimeline.current?.openCertificate(0, event.currentTarget)}/></dd></div></dl></div>
       </div>
       <section ref={about} id="about" className="about-section"><div className="section container about-layout"><div className="about-heading"><p className="eyebrow">ABOUT ME</p><h2>My background in<br/><em>English teaching</em></h2></div><div className="about-copy"><p className="large-copy">I believe confidence grows when learning feels clear, supportive, and meaningful.</p><p>My teaching journey began in 2017 as a Volunteer English Teacher at the Free Funeral Service Society (F.F.S.S.) in Yangon, followed by five years as a Freelance Private English Tutor (2018–2023) and serving as a Teaching Assistant at Mercury Private High School (2024–2025).</p><p>Today, my interests bring together English language teaching, applied linguistics, and thoughtful uses of educational technology. I continue to learn through training, collaborative research, and developing teaching resources.</p><a className="button experience-button" href="#experience">Explore my experience <span aria-hidden="true">→</span></a></div></div></section>
-      <section ref={approachSection} className="approach-section">
+      <section id="approach" ref={approachSection} className="approach-section">
         <div className="container">
           <div className="approach-layout">
             <div className="approach-heading-rail">

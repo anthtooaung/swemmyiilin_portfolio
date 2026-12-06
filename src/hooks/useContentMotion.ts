@@ -6,8 +6,8 @@ export function useContentMotion() {
     const motion = matchMedia('(prefers-reduced-motion: reduce)')
     const targets = [...document.querySelectorAll<HTMLElement>([
       '.approach-heading > *', '.approach-interactive', '.approach-commitment', '.work-intro > *',
-      '.work-entry', '.experience-header', '.experience-column-heading',
-      '.experience-education > h3', '.experience-education li',
+      '.work-entry', '.experience-header', '.xp-span', '.xp-role',
+      '.xp-edu-head', '.xp-edu li',
       '.footer-introduction', '.footer-links > div',
     ].join(','))]
     const observer = new IntersectionObserver(entries => {

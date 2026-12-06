@@ -16,7 +16,7 @@ export type FallbackReply = {
 }
 
 export const LINKS = {
-  cv: 'https://canva.link/n5wu7x9bei7p7af',
+  cv: '/resources/swemm-yee-linn-cv.pdf',
   linkedin: 'https://www.linkedin.com/in/swemm-yee-linn-0a3864371',
   email: 'mailto:swemmyeelinnedu@gmail.com',
   gemini: 'https://gemini.google.com/customize/skills/d/1TbhJafr_-e1KNxw68BCQST0L6ccJlV19?usp=sharing',

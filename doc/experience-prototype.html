@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teaching experience · Swemm Yee Linn</title>
+<link rel="stylesheet" href="../src/index.css">
+<style>
+:root { --steel: #536d82; }
+.wrap { width: min(1080px, calc(100% - 80px)); margin-inline: auto; }
+header { border-bottom: 1px solid var(--line); }
+nav { display: flex; gap: 24px; align-items: center; padding-block: 18px; font-size: .88rem; }
+nav b { margin-right: auto; font: 1.3rem var(--serif); }
+nav a:hover, .document:hover { text-decoration: underline; text-underline-offset: .24em; }
+.opening { display: grid; grid-template-columns: 1.2fr 1fr; align-items: center; gap: 8%; padding-block: clamp(40px,6vw,80px); }
+h1 { font: 400 clamp(3rem,6.5vw,5.6rem)/.97 var(--serif); letter-spacing: -.06em; margin: 0 0 22px; }
+.opening p { color: var(--muted); max-width: 43ch; margin-bottom: 20px; }
+.opening img { width: 100%; aspect-ratio: 1.62; object-fit: cover; border-radius: 38% 3px 3px 3px; }
+.history { border-block: 1px solid var(--line); background: linear-gradient(90deg,#343a4208 1px,transparent 1px),linear-gradient(#343a4208 1px,transparent 1px); background-size: 40px 40px; padding-block: clamp(34px,5vw,68px); }
+.history h2 { font-size: clamp(2rem,3.4vw,3.2rem); }
+.timeline { --arm: clamp(24px,4vw,56px); position: relative; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 30px calc(2 * var(--arm)); list-style: none; padding: 0; margin: 32px 0 0; }
+.timeline::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; border-left: 1px solid #a5b2bd; }
+.entry { position: relative; align-self: start; background: white; border: 1px solid var(--line); border-radius: 3px; padding: clamp(18px,2.5vw,32px); }
+.entry:nth-child(even) { margin-top: 80px; }
+.entry::before, .entry::after { content: ""; position: absolute; }
+.entry::before { left: 100%; top: 36px; width: calc(var(--arm) + 1px); border-top: 1px solid #a5b2bd; }
+.entry::after { left: calc(100% + var(--arm) - 4px); top: 32px; width: 9px; height: 9px; border-radius: 50%; background: var(--steel); box-shadow: 0 0 0 4px var(--paper); }
+.entry:nth-child(even)::before { left: auto; right: 100%; }
+.entry:nth-child(even)::after { left: auto; right: calc(100% + var(--arm) - 4px); }
+.entry:first-child { background: #343d46; color: #fff; }
+.date { font-size: .8rem; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: .055em; }
+.entry h3 { font: 400 clamp(1.65rem,2.5vw,2.3rem)/1.08 var(--serif); letter-spacing: -.04em; margin: 12px 0 5px; }
+.org { color: var(--steel); font-size: .94rem; }
+.entry:first-child .org { color: #c8d6e0; }
+.description { margin-top: 15px; line-height: 1.6; color: var(--muted); }
+.entry:first-child .description { color: #e1e5e8; }
+.document { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; border-top: 1px solid var(--line); padding-top: 12px; margin-top: 20px; font-size: .86rem; }
+.entry:first-child .document { border-color: #62707b; }
+.skills { display: grid; grid-template-columns: 1fr 2fr; gap: 8%; padding-block: clamp(44px,7vw,88px); }
+.skills dl { margin: 0; }
+.skills dl div { display: grid; grid-template-columns: 1fr 1.6fr; gap: 20px; padding: 18px 0; border-top: 1px solid var(--line); }
+.skills dt { font: 1.35rem var(--serif); }
+.skills dd { margin: 0; color: var(--muted); }
+@media(max-width:700px) {
+  .wrap { width: calc(100% - 40px); }
+  nav { gap: 14px; }
+  nav b { font-size: 1.05rem; }
+  .opening, .skills { grid-template-columns: 1fr; gap: 24px; }
+  .opening img { max-height: 190px; }
+  .timeline { --arm: 19px; display: flex; flex-direction: column; gap: 16px; padding-left: 24px; }
+  .timeline::before { left: 4px; }
+  .entry { width: 100%; }
+  .entry:nth-child(even) { margin: 0; }
+  .entry::before { left: auto; right: 100%; }
+  .entry::after { left: auto; right: calc(100% + var(--arm) - 4px); }
+  .skills dl div { grid-template-columns: 1fr; gap: 6px; }
+}
+</style>
+</head>
+<body>
+<header><nav class="wrap" aria-label="Section navigation"><b>Swemm Yee Linn</b><a href="#history">Experience</a><a href="#skills">Skills</a></nav></header>
+<main>
+<section class="wrap opening" aria-labelledby="title">
+  <div><h1 id="title">Teaching<br><em>experience</em></h1>
+  <p>I began by tutoring students for Myanmar’s university entrance exam. My work has since taken me into charity school classrooms and academic coordination.</p>
+  <a class="text-link" href="../public/resources/swemm-yee-linn-cv.pdf">View my CV (PDF) <span aria-hidden="true">↗</span></a></div>
+  <img src="../public/images/teaching-classroom.jpg" width="1280" height="960" style="height:auto" alt="Classroom teaching session">
+</section>
+<section id="history" class="history" aria-labelledby="history-title"><div class="wrap">
+<h2 id="history-title">Teaching history</h2>
+<ol class="timeline">
+  <li class="entry"><p class="date">2024–2025</p><h3>Part-time Academic Coordinator</h3><p class="org">WE Educate English Language Center</p>
+  <p class="description">Coordinated teaching schedules, examinations and enrolment records. Worked with teachers on curriculum planning and helped students and parents resolve academic concerns.</p>
+  <a class="document" href="recommendations/we-educate.pdf" aria-label="Read WE Educate’s recommendation letter (PDF)">Recommendation letter <span>PDF ↗</span></a></li>
+  <li class="entry"><p class="date">Jan–Dec 2024</p><h3>Class and Guardian Teacher</h3><p class="org">Mercury Private School, Yangon</p>
+  <p class="description">Reviewed lessons with students before their main teacher’s sessions and provided individual support in a class of about 35 children.</p></li>
+  <li class="entry"><p class="date">Jun 2018–Feb 2020</p><h3>Volunteer English Teacher</h3><p class="org">Thukha Charity School, Yangon</p>
+  <p class="description">Taught English to Grade 10 students at the charity school supported by the Free Funeral Service Society (Yangon).</p>
+  <a class="document" href="recommendations/thukha-charity-school.jpg" aria-label="Read Thukha Charity School’s recommendation letter (image)">Recommendation letter <span>JPG ↗</span></a></li>
+  <li class="entry"><p class="date">Jun 2017–Feb 2021</p><h3>Freelance Home Tutor</h3><p class="org">Myanmar university entrance exam preparation</p>
+  <p class="description">Prepared individual lessons and practice materials for matriculation students. Regular assessments helped me decide what each learner needed to practise next.</p></li>
+</ol></div></section>
+<section id="skills" class="skills wrap" aria-labelledby="skills-title">
+<h2 id="skills-title">Teaching <em>skills</em></h2>
+<dl>
+<div><dt>Lesson design</dt><dd>Curriculum development, creative lesson planning, differentiated instruction and AI-integrated teaching.</dd></div>
+<div><dt>Classroom practice</dt><dd>Classroom and behaviour management, positive reinforcement and child development.</dd></div>
+<div><dt>Learner support</dt><dd>Student counselling, parent–teacher communication and team collaboration.</dd></div>
+</dl></section>
+</main></body></html>

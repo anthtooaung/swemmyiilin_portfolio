@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Experience redesign prototype · Swemm Yee Linn</title>
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
+<!-- Shares the live site's tokens (--ink, --muted, --paper, --line, --serif, .container, .eyebrow, .text-link). -->
+<link rel="stylesheet" href="../src/index.css">
+<style>
+/* Prototype note bar — not part of the design. */
+.proto-note { background: #343d46; color: #e1e5e8; font-size: .8rem; padding: 8px 0; }
+.proto-note .container { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+/* ---------- Section shell (mirrors .experience-section-new) ---------- */
+.xp { --accent: #536d82; --accent-soft: #e6ecf1; --dark: #343d46; --years: 9;
+  padding-block: clamp(48px, 7vw, 88px); border-block: 1px solid var(--line);
+  background-color: var(--paper);
+  background-image: linear-gradient(to right, #343a4209 1px, transparent 1px), linear-gradient(to bottom, #343a4209 1px, transparent 1px);
+  background-size: 40px 40px; overflow: clip; }
+
+.xp-header { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, .85fr); gap: clamp(24px, 4vw, 56px); align-items: end; padding-bottom: 28px; border-bottom: 1px solid var(--line); }
+.xp-header .eyebrow { color: var(--accent); margin-bottom: 14px; }
+.xp-header h2 { font-size: clamp(2.2rem, 4vw, 3.6rem); }
+.xp-intro { color: var(--muted); font-size: .95rem; line-height: 1.68; max-width: 48ch; margin-bottom: 14px; }
+.xp-meta { display: grid; gap: 18px; justify-items: start; }
+/* At-a-glance strip: ruled cells that echo the Gantt table below. */
+.xp-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; max-width: 440px; list-style: none; margin: 0; padding: 0; border-block: 1px solid var(--line); }
+.xp-stats li { padding: 12px 16px; border-left: 1px solid var(--line); }
+.xp-stats li:first-child { border-left: 0; padding-left: 0; }
+.xp-stats b { display: block; font: 400 2rem/1 var(--serif); color: var(--ink); letter-spacing: -.04em; font-variant-numeric: lining-nums; }
+.xp-stats b sup { font-size: .5em; color: var(--accent); vertical-align: .9em; margin-left: 1px; }
+.xp-stats span { display: block; margin-top: 6px; font-size: .68rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+
+.label { font-size: .72rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.subhead { display: flex; justify-content: space-between; align-items: baseline; gap: 6px 14px; flex-wrap: wrap; margin-bottom: 14px; }
+.subhead h3 { font: 600 1rem/1.4 Arial, sans-serif; }
+.subhead span { color: var(--muted); font-size: .85rem; }
+
+/* ---------- Career span: ruled Gantt table ---------- */
+.span { margin: 36px 0 0; }
+.gantt-scroll { overflow-x: auto; border: 1px solid #c9d1d7; border-radius: 4px; background: #fff; }
+.gantt { width: 100%; min-width: 640px; border-collapse: collapse; table-layout: fixed; font-variant-numeric: tabular-nums; }
+.gantt col.role-col { width: 26%; }
+.gantt th, .gantt td { border: 1px solid #d5dce1; padding: 0; }
+.gantt tr > :first-child { border-left: 0; }
+.gantt tr > :last-child { border-right: 0; }
+.gantt thead tr:first-child > * { border-top: 0; }
+.gantt tbody tr:last-child > * { border-bottom: 0; }
+.gantt thead th { background: #e3e9ee; color: #3b5368; font-size: .7rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; height: 40px; text-align: center; }
+.gantt thead tr:nth-child(2) th { background: #edf1f4; font-size: .74rem; letter-spacing: .04em; height: 36px; }
+.gantt thead th.corner { font: 400 1.25rem/1.2 var(--serif); letter-spacing: .06em; color: var(--ink); text-align: left; padding-left: 20px; }
+.gantt tbody th { text-align: left; font-weight: 400; padding: 12px 20px; font-size: .9rem; line-height: 1.3; background: #fcfcfb; transition: background .2s, color .2s; }
+.gantt tbody th small { display: block; color: var(--muted); font-size: .74rem; margin-top: 2px; }
+.gantt tbody td { position: relative; height: 58px; }
+.gantt tbody tr:hover th, .gantt tbody tr.is-hot th { background: #eef2f5; color: var(--accent); }
+.bar { position: absolute; z-index: 1; top: 50%; left: 0; translate: 0 -50%; width: calc(var(--n) * 100% + (var(--n) - 1) * 1px); height: 24px; display: flex; align-items: center; padding-inline: 10px; border-radius: 2px; background: #c9d6e0; color: #2f4657; font-size: .72rem; font-weight: 600; white-space: nowrap; transition: background .2s, color .2s, box-shadow .2s; }
+.bar.is-current { background: var(--accent); color: #fff; }
+.bar:hover, .bar.is-hot { background: var(--dark); color: #fff; box-shadow: 0 6px 16px #17232f22; }
+.span-legend { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 12px; font-size: .78rem; color: var(--muted); }
+.span-legend i { display: inline-block; width: 18px; height: 10px; border-radius: 2px; margin-right: 6px; background: #c9d6e0; }
+.span-legend .cur i { background: var(--accent); }
+.span-legend .hint { margin-left: auto; }
+
+/* ---------- Role ledger: structured, scannable rows ---------- */
+.ledger { margin-top: 44px; }
+.roles { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); counter-reset: role; }
+.role { counter-increment: role; position: relative; display: grid; grid-template-columns: minmax(130px, 180px) minmax(0, 1fr) minmax(170px, 230px); gap: clamp(18px, 3vw, 40px); padding: clamp(22px, 3vw, 32px) clamp(0px, 1.4vw, 18px); border-bottom: 1px solid var(--line); transition: background .25s; scroll-margin-top: 100px; }
+.role::before { content: ""; position: absolute; left: 0; top: -1px; bottom: -1px; width: 3px; background: var(--accent); transform: scaleY(0); transform-origin: top; transition: transform .3s ease; }
+.role:hover, .role.is-hot, .role:target { background: #ffffffb3; }
+.role:hover::before, .role.is-hot::before, .role:target::before { transform: none; }
+
+.when { display: flex; flex-direction: column; gap: 4px; }
+.when .num::before { content: counter(role, decimal-leading-zero); font: 400 .95rem var(--serif); color: var(--accent); }
+.when time { font-size: .95rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.when .dur { font-size: .8rem; color: var(--muted); }
+.chip { align-self: flex-start; margin-top: 6px; padding: 2px 9px; border-radius: 999px; font-size: .72rem; font-weight: 600; letter-spacing: .04em; background: var(--accent-soft); color: #3b5368; border: 1px solid #bccad6; }
+.chip.cur { background: var(--dark); color: #fff; border-color: var(--dark); }
+
+.what h4 { font: 400 clamp(1.5rem, 2.3vw, 2rem)/1.12 var(--serif); letter-spacing: -.035em; }
+.org { margin-top: 6px; color: var(--accent); font-size: .92rem; }
+.overview { margin-top: 12px; max-width: 62ch; color: var(--muted); line-height: 1.65; font-size: .96rem; }
+details { margin-top: 14px; max-width: 62ch; }
+summary { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; list-style: none; font-size: .86rem; font-weight: 500; border-bottom: 1px solid #929b9e; padding-block: 0; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; color: var(--accent); font-size: 1.1rem; transition: transform .2s; }
+details[open] summary::after { transform: rotate(45deg); }
+summary:hover { color: var(--accent); border-color: currentColor; }
+.duties { margin: 12px 0 0; padding-left: 18px; color: var(--muted); font-size: .93rem; line-height: 1.6; }
+.duties li + li { margin-top: 5px; }
+.duties li::marker { color: var(--accent); }
+
+.skills { padding-left: clamp(0px, 2vw, 22px); border-left: 1px solid var(--line); }
+.skills ul { list-style: none; margin: 10px 0 0; padding: 0; font-size: .86rem; line-height: 1.5; color: var(--ink); }
+.skills li { padding-block: 5px; border-bottom: 1px dashed #dfe2e4; }
+.skills li:last-child { border: 0; }
+
+/* ---------- Education strip ---------- */
+.edu { margin-top: 48px; padding: clamp(22px, 3vw, 32px); background: var(--dark); color: #f7f8f6; border-radius: 6px; }
+.edu-head { display: flex; justify-content: space-between; align-items: baseline; gap: 4px 14px; flex-wrap: wrap; margin-bottom: 18px; }
+.edu-head h3 { font: 400 1.75rem/1.15 var(--serif); letter-spacing: -.035em; }
+.edu-head span { color: #bac9d4; font-size: .85rem; }
+.edu ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 28px; list-style: none; margin: 0; padding: 0; }
+.edu li { border-top: 1px solid #59636d; padding-block: 14px; }
+.edu a { display: block; border-radius: 4px; padding: 6px; margin: -6px; }
+.edu a:hover { background: #ffffff0c; }
+.edu .status { font-size: .8rem; color: #bac9d4; }
+.edu .status.ongoing { padding: 1px 7px; border: 1px solid #6f8797; border-radius: 3px; background: #4a5d6a; color: #e2edf4; }
+.edu strong { display: block; font-weight: 500; line-height: 1.4; margin: 5px 0 3px; }
+.edu small { display: block; color: #c8d1d8; font-size: .85rem; }
+
+/* ---------- Motion ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .js .bar { transform-origin: left; animation: grow .7s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i) * 90ms + 150ms); }
+  @keyframes grow { from { transform: scaleX(0); opacity: 0; } }
+  .js .role { opacity: 0; translate: 0 10px; transition: opacity .45s ease-out, translate .5s ease-out, background .25s; }
+  .js .role.is-in { opacity: 1; translate: none; }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 960px) {
+  .xp-header { grid-template-columns: 1fr; gap: 18px; }
+  .role { grid-template-columns: minmax(110px, 150px) minmax(0, 1fr); }
+  .skills { grid-column: 2; padding: 12px 0 0; border-left: 0; border-top: 1px solid var(--line); }
+  .skills ul { display: flex; flex-wrap: wrap; gap: 6px; }
+  .skills li { padding: 2px 9px; border: 1px solid #d5dce1; border-radius: 999px; background: #f3f5f6; font-size: .78rem; color: #526778; }
+  .skills li:last-child { border: 1px solid #d5dce1; }
+  .edu ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+  .gantt { min-width: 600px; }
+  .gantt col.role-col { width: 150px; }
+  .gantt thead th.corner { font-size: 1rem; padding-left: 12px; }
+  .gantt tbody th { position: sticky; left: 0; z-index: 2; padding: 10px 12px; font-size: .82rem; box-shadow: 1px 0 0 #d5dce1; }
+  .gantt thead th.corner { position: sticky; left: 0; z-index: 2; box-shadow: 1px 0 0 #d5dce1; }
+  .span-legend .hint { margin-left: 0; }
+  .xp-stats li { padding-inline: 12px; }
+  .xp-stats span { font-size: .62rem; letter-spacing: .06em; }
+  .role { grid-template-columns: 1fr; gap: 12px; padding-inline: 0 0; }
+  .role::before { left: -12px; }
+  .when { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+  .chip { margin-top: 0; }
+  .skills { grid-column: 1; }
+}
+@media (max-width: 480px) { .edu ul { grid-template-columns: 1fr; } }
+@media print { .role, .bar { opacity: 1 !important; translate: none !important; animation: none !important; } .role { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<div class="proto-note"><div class="container"><span>Prototype v2 · Experience section — modern timeline</span><span>Theme: src/index.css tokens</span></div></div>
+
+<main>
+<section id="experience" class="xp" aria-labelledby="career-heading"><div class="container">
+
+  <header class="xp-header">
+    <div>
+      <p class="eyebrow">EXPERIENCE &amp; EDUCATION</p>
+      <h2 id="career-heading">Rooted in teaching<br><em>Always learning</em></h2>
+    </div>
+    <div>
+      <p class="xp-intro">My journey spans community-based teaching, one-to-one English tutoring, classroom support and academic coordination — adapting my approach to help every learner build confidence in a positive environment.</p>
+      <div class="xp-meta">
+        <ul class="xp-stats" aria-label="At a glance">
+          <li><b>8<sup>+</sup></b><span>Years teaching</span></li>
+          <li><b>4</b><span>Roles</span></li>
+          <li><b>6</b><span>Qualifications</span></li>
+        </ul>
+        <a class="text-link" href="../public/resources/swemm-yee-linn-cv.pdf" target="_blank" rel="noreferrer">View full CV <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Career span: one column per year; a bar starts in its first year cell and spans --n cells. -->
+  <figure class="span" aria-labelledby="span-title">
+    <div class="subhead"><h3 id="span-title">Career span</h3><span>2017 — 2025 · Yangon, Myanmar</span></div>
+    <div class="gantt-scroll" tabindex="0" role="region" aria-label="Career span chart, scrolls horizontally">
+      <table class="gantt">
+        <colgroup><col class="role-col"><col><col><col><col><col><col><col><col><col></colgroup>
+        <thead>
+          <tr><th class="corner" rowspan="2" scope="col">ROLE</th><th colspan="3" scope="colgroup">2017 – 2019</th><th colspan="3" scope="colgroup">2020 – 2022</th><th colspan="3" scope="colgroup">2023 – 2025</th></tr>
+          <tr><th scope="col">2017</th><th scope="col">2018</th><th scope="col">2019</th><th scope="col">2020</th><th scope="col">2021</th><th scope="col">2022</th><th scope="col">2023</th><th scope="col">2024</th><th scope="col">2025</th></tr>
+        </thead>
+        <tbody>
+        <tr data-role="role-ta"><th scope="row">Teaching Assistant<small>Mercury Private High School</small></th><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td><a class="bar is-current" href="#role-ta" data-role="role-ta" style="--n:2;--i:0" aria-label="Teaching Assistant, 2024 — 25">2024 — 25</a></td><td></td></tr>
+        <tr data-role="role-coord"><th scope="row">Academic Coordinator<small>WE Educate</small></th><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td><a class="bar is-current" href="#role-coord" data-role="role-coord" style="--n:2;--i:1" aria-label="Academic Coordinator, 2024 — 25">2024 — 25</a></td><td></td></tr>
+        <tr data-role="role-tutor"><th scope="row">Private English Tutor<small>Freelance · one-to-one</small></th><td></td><td><a class="bar" href="#role-tutor" data-role="role-tutor" style="--n:6;--i:2" aria-label="Private English Tutor, 2018 — 2023">2018 — 2023</a></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr data-role="role-volunteer"><th scope="row">Volunteer English Teacher<small>F.F.S.S., Yangon</small></th><td><a class="bar" href="#role-volunteer" data-role="role-volunteer" style="--n:2;--i:3" aria-label="Volunteer English Teacher, 2017 — 18">2017 — 18</a></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <figcaption class="span-legend"><span class="cur"><i></i>Most recent</span><span><i></i>Earlier roles</span><span class="hint">Select a bar to jump to the role</span></figcaption>
+  </figure>
+
+  <div class="ledger">
+    <div class="subhead"><h3>Teaching experience</h3><span>Most recent first</span></div>
+    <ol class="roles">
+      <li class="role" id="role-ta">
+        <div class="when"><span class="num" aria-hidden="true"></span><time>2024 — 2025</time><span class="dur">2 years</span><span class="chip cur">Classroom</span></div>
+        <div class="what">
+          <h4>Teaching Assistant</h4>
+          <p class="org">Mercury Private High School</p>
+          <p class="overview">Worked alongside another teacher, supporting classroom activities and contributing to students’ learning experiences.</p>
+          <details name="responsibilities"><summary>Responsibilities</summary>
+            <ul class="duties">
+              <li>Assisted the lead teacher in facilitating daily classroom learning and collaborative tasks.</li>
+              <li>Provided one-to-one guidance to learners needing extra help and understanding lesson content.</li>
+              <li>Encouraged active participation while maintaining a positive, organised and supportive classroom.</li>
+            </ul>
+          </details>
+        </div>
+        <div class="skills"><p class="label">Competencies</p><ul><li>Classroom Support</li><li>Student Engagement</li><li>Teacher Collaboration</li><li>Learner Assistance</li></ul></div>
+      </li>
+
+      <li class="role" id="role-coord">
+        <div class="when"><span class="num" aria-hidden="true"></span><time>2024 — 2025</time><span class="dur">2 years · part-time</span><span class="chip cur">Coordination</span></div>
+        <div class="what">
+          <h4>Part-Time Academic Coordinator</h4>
+          <p class="org">WE Educate English Language Center</p>
+          <p class="overview">Contributed to academic operations and programme coordination, supporting effective teaching delivery and a positive learning environment.</p>
+          <details name="responsibilities"><summary>Responsibilities</summary>
+            <ul class="duties">
+              <li>Supported the planning, organisation and coordination of academic programmes and daily educational activities.</li>
+              <li>Facilitated communication among teaching staff to support effective lesson delivery.</li>
+              <li>Supported student learning experiences and a learner-centred academic environment.</li>
+              <li>Assisted with academic scheduling, documentation and day-to-day administration.</li>
+              <li>Helped maintain organised academic processes and the smooth running of programmes.</li>
+            </ul>
+          </details>
+        </div>
+        <div class="skills"><p class="label">Competencies</p><ul><li>Academic Coordination</li><li>Teacher Support</li><li>Student Engagement</li><li>Administrative Management</li><li>Organisation</li></ul></div>
+      </li>
+
+      <li class="role" id="role-tutor">
+        <div class="when"><span class="num" aria-hidden="true"></span><time>2018 — 2023</time><span class="dur">6 years</span><span class="chip">One-to-one</span></div>
+        <div class="what">
+          <h4>Freelance Private English Tutor</h4>
+          <p class="org">One-to-One English Language Instruction</p>
+          <p class="overview">Provided personalised English tutoring, helping individual learners develop their skills according to their needs and proficiency levels.</p>
+          <details name="responsibilities"><summary>Responsibilities</summary>
+            <ul class="duties">
+              <li>Planned and delivered individualised grammar, vocabulary and skills lessons with supplementary practice materials.</li>
+              <li>Adapted explanations and methods to each learner’s proficiency level and learning difficulties.</li>
+              <li>Monitored progress with constructive feedback to build confidence and independent learning habits.</li>
+            </ul>
+          </details>
+        </div>
+        <div class="skills"><p class="label">Competencies</p><ul><li>Individualised Instruction</li><li>Lesson Planning</li><li>Differentiated Learning</li><li>Progress Monitoring</li><li>Learner Motivation</li></ul></div>
+      </li>
+
+      <li class="role" id="role-volunteer">
+        <div class="when"><span class="num" aria-hidden="true"></span><time>2017 — 2018</time><span class="dur">2 years · volunteer</span><span class="chip">Community</span></div>
+        <div class="what">
+          <h4>Volunteer English Teacher</h4>
+          <p class="org">Free Funeral Service Society (F.F.S.S.), Yangon</p>
+          <p class="overview">Contributed to educational activities as a volunteer English teacher, demonstrating a commitment to community engagement and learning support.</p>
+          <details name="responsibilities"><summary>Responsibilities</summary>
+            <ul class="duties">
+              <li>Explained foundational English concepts using clear, accessible approaches for community learners.</li>
+              <li>Supported classroom activities to strengthen understanding and active participation.</li>
+              <li>Helped foster a welcoming, encouraging learning environment.</li>
+            </ul>
+          </details>
+        </div>
+        <div class="skills"><p class="label">Competencies</p><ul><li>Community Engagement</li><li>Educational Support</li><li>Communication</li><li>Patience</li><li>Social Responsibility</li></ul></div>
+      </li>
+    </ol>
+  </div>
+
+  <aside id="education" class="edu" aria-labelledby="education-heading">
+    <div class="edu-head"><h3 id="education-heading">Education &amp; training</h3><span>Select to view certificate</span></div>
+    <ul>
+      <li><a href="#"><span class="status ongoing">Ongoing</span><strong>Diploma in English Language Teaching</strong><small>Impact Institute</small></a></li>
+      <li><a href="#"><span class="status">2026</span><strong>B.A. in English</strong><small>Dagon University</small></a></li>
+      <li><a href="../public/certificates/delta-module-one-preparation.pdf"><span class="status">13 Dec 2025 · 4.5 hours</span><strong>DELTA Module One from A to Z Preparation Course</strong><small>Udemy · Waleed Waley</small></a></li>
+      <li><a href="../public/certificates/cambridge-exam-success.pdf"><span class="status">19 Mar 2025 · 2 hours</span><strong>Preparing your ESL Students for Cambridge Exam Success</strong><small>Twinkl PD</small></a></li>
+      <li><a href="../public/certificates/swemm-yee-linn-tefl.pdf"><span class="status">20 Sep 2024</span><strong>120-Hour TEFL</strong><small>Teacher Record</small></a></li>
+      <li><a href="../public/certificates/pre-celta.pdf"><span class="status">3 Jun 2024</span><strong>Pre-CELTA</strong><small>Teaching Agency</small></a></li>
+    </ul>
+  </aside>
+
+</div></section>
+</main>
+
+<script>
+(() => {
+  const bars = [...document.querySelectorAll('.bar')]
+  const roles = [...document.querySelectorAll('.role')]
+  // Only one "Responsibilities" panel open at a time. Native via <details name>, with a fallback for older browsers.
+  const panels = [...document.querySelectorAll('details[name="responsibilities"]')]
+  panels.forEach(d => d.addEventListener('toggle', () => {
+    if (d.open) panels.forEach(o => { if (o !== d && o.open) o.open = false })
+  }))
+  // Link each bar with its ledger row: hovering either highlights both.
+  const hot = (id, on) => {
+    document.getElementById(id)?.classList.toggle('is-hot', on)
+    bars.find(b => b.dataset.role === id)?.classList.toggle('is-hot', on)
+    document.querySelector(`tr[data-role="${id}"]`)?.classList.toggle('is-hot', on)
+  }
+  bars.forEach(b => {
+    b.addEventListener('pointerenter', () => hot(b.dataset.role, true))
+    b.addEventListener('pointerleave', () => hot(b.dataset.role, false))
+    b.addEventListener('focus', () => hot(b.dataset.role, true))
+    b.addEventListener('blur', () => hot(b.dataset.role, false))
+  })
+  roles.forEach(r => {
+    r.addEventListener('pointerenter', () => hot(r.id, true))
+    r.addEventListener('pointerleave', () => hot(r.id, false))
+  })
+
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  document.documentElement.classList.add('js')
+  const io = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target) }
+  }), { rootMargin: '0px 0px -12% 0px' })
+  roles.forEach(r => io.observe(r))
+  addEventListener('hashchange', () => document.querySelector(location.hash)?.classList.add('is-in'))
+  document.addEventListener('focusin', e => e.target.closest('.role')?.classList.add('is-in'))
+})()
+</script>
+</body>
+</html>
