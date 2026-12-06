@@ -145,7 +145,7 @@ export function PortfolioChatbot({ open, onOpenChange }: PortfolioChatbotProps) 
         <header className="chat-header">
           <div className="chat-header-info">
             <span className="chat-avatar">
-              <img src="/images/swemm-glasses-hero.png" alt="" width="1136" height="1385" loading="lazy" />
+              <img src="/images/swemm-glasses-hero.webp" alt="" width="1136" height="1385" loading="lazy" />
             </span>
             <div>
               <div className="chat-header-title">Swemm’s Assistant</div>
@@ -237,7 +237,7 @@ export function PortfolioChatbot({ open, onOpenChange }: PortfolioChatbotProps) 
       >
         <span className="chat-launcher-avatar-wrap">
           <span className="chat-avatar">
-            <img src="/images/swemm-glasses-hero.png" alt="" width="1136" height="1385" loading="lazy" />
+            <img src="/images/swemm-glasses-hero.webp" alt="" width="1136" height="1385" loading="lazy" />
           </span>
           <span className="chat-launcher-dot" aria-hidden="true" />
         </span>

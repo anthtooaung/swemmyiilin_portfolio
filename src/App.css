@@ -498,7 +498,7 @@
   position: absolute;
   inset: 0 0 -24px 0;
   z-index: -1;
-  background: url('/images/swemm-about-cutout.png') calc(max(0px, (100vw - 1200px) / 2) + 115px) bottom / auto 84% no-repeat;
+  background: url('/images/swemm-about-cutout.webp') calc(max(0px, (100vw - 1200px) / 2) + 115px) bottom / auto 84% no-repeat;
   filter: drop-shadow(10px 8px 18px rgba(34, 42, 51, 0.14));
   pointer-events: none;
 }

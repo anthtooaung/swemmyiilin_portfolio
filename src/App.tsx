@@ -340,7 +340,7 @@ function App() {
   return <>
     <a className="skip-link" href="#main">Skip to content</a>
     <header className="site-header"><div className="container nav-wrap">
-      <a className="brand" href="#home" aria-label="Swemm Yee Linn home"><span className="brand-avatar"><img src="/images/swemm-glasses-hero.png" alt="" width="1136" height="1385"/></span><span>SWEMM YEE LINN<small>ENGLISH LANGUAGE EDUCATOR</small></span></a>
+      <a className="brand" href="#home" aria-label="Swemm Yee Linn home"><span className="brand-avatar"><img src="/images/swemm-glasses-hero.webp" alt="" width="1136" height="1385"/></span><span>SWEMM YEE LINN<small>ENGLISH LANGUAGE EDUCATOR</small></span></a>
       <button ref={menuTrigger} className="menu-toggle" aria-haspopup="dialog" aria-expanded={menuOpen} aria-controls="mobile-navigation" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? 'Close' : 'Menu'}</button>
       <nav id="navigation" className={menuOpen ? 'navigation open' : 'navigation'} aria-label="Main navigation" onMouseLeave={() => setHoveredNav(null)}>
         {navItems.map(item => {
@@ -408,7 +408,7 @@ function App() {
             <div ref={travelRail} className="approach-travel-rail" aria-hidden="true">
               <div ref={travelSticky} className="approach-travel-sticky">
                 <div className="approach-living-photo">
-                  <img src="/images/teaching-classroom.jpg" alt="" width="1280" height="960" loading="lazy" />
+                  <img src="/images/teaching-classroom.webp" alt="" width="1280" height="960" loading="lazy" />
                 </div>
               </div>
             </div>
@@ -445,7 +445,7 @@ function App() {
             </div>
             <aside className="approach-commitment" aria-label="My Commitment">
               <div className="commitment-photo-blend" aria-hidden="true">
-                <img src="/images/teaching-classroom.jpg" alt="" width="1280" height="960" loading="lazy" />
+                <img src="/images/teaching-classroom.webp" alt="" width="1280" height="960" loading="lazy" />
               </div>
               <div className="approach-commitment-body">
                 <div className="approach-commitment-head">
@@ -461,13 +461,13 @@ function App() {
       <section id="work" className="section container selected-work">
         <div className="work-intro"><div><p className="eyebrow">SELECTED WORK</p><h2>Language teaching<br/><em>in practice</em></h2></div><p>A selection of resources I’ve developed, research I’ve worked on with colleagues, and tools I’m exploring for English education.</p></div>
         <div className="work-list">{resources.map((item, i) => <article className="work-entry work-entry-featured" key={item.title}>
-          <div className="work-photo-blend" aria-hidden="true"><img src={i === 0 ? "/images/language-learning-desk.jpg" : i === 1 ? "/images/learner-errors-desk.png" : "/images/ai-education-gemini.png"} alt="" width={i === 0 ? 640 : i === 1 ? 1672 : 2752} height={i === 0 ? 640 : i === 1 ? 941 : 1536} loading="lazy" style={i === 2 ? { objectPosition: "60% center" } : undefined} /></div>
+          <div className="work-photo-blend" aria-hidden="true"><img src={i === 0 ? "/images/language-learning-desk.webp" : i === 1 ? "/images/learner-errors-desk.webp" : "/images/ai-education-gemini.webp"} alt="" width={i === 0 ? 640 : i === 1 ? 1672 : 2752} height={i === 0 ? 640 : i === 1 ? 941 : 1536} loading="lazy" style={i === 2 ? { objectPosition: "60% center" } : undefined} /></div>
           <div className="work-description"><div className="work-heading"><p className="eyebrow">{item.category}</p><h3>{item.title}</h3></div><p>{item.description}</p><dl className="work-facts"><div><dt>Focus</dt><dd>{i === 0 ? 'Language processing and pronunciation' : i === 1 ? 'Learner errors and constructive feedback' : 'English teaching and related subjects'}</dd></div><div><dt>Format</dt><dd>{i === 0 ? 'Teaching resource' : i === 1 ? 'Collaborative research presentation' : 'Personal AI exploration'}</dd></div></dl><button className="button primary project-details-button" aria-label={`View project details for ${item.title}`} onClick={() => openResource(i)} aria-haspopup="dialog">View project details <span aria-hidden="true">+</span></button></div>
         </article>)}</div>
       </section>
       <ExperienceTimeline ref={experienceTimeline} cv={cv}/>
       <section ref={contact} id="contact" className="contact-section" aria-labelledby="contact-heading"><div className="container contact-layout">
-        <div className="contact-portrait"><img src="/images/swemm-glasses-hero.png" alt="Swemm Yee Linn wearing glasses and a navy suit, adjusting his tie" width="1136" height="1385" loading="lazy"/></div>
+        <div className="contact-portrait"><img src="/images/swemm-glasses-hero.webp" alt="Swemm Yee Linn wearing glasses and a navy suit, adjusting his tie" width="1136" height="1385" loading="lazy"/></div>
         <div className="contact-copy"><p className="eyebrow">LET’S CONNECT</p><h2 id="contact-heading">Teaching enquiries<br/>& <em>collaborations</em></h2><p>For teaching opportunities, classroom collaborations, or a conversation about English language learning.</p><p className="contact-location">Based in Yangon, Myanmar.</p><a className="contact-email" href={`mailto:${email}`}>{email}</a><nav className="contact-social-links" aria-label="Social contact links">
           <a href={telegram} target="_blank" rel="noopener noreferrer">Telegram<span className="sr-only"> (opens in a new tab)</span></a>
           <a href={linkedin} target="_blank" rel="noopener noreferrer">LinkedIn<span className="sr-only"> (opens in a new tab)</span></a>
@@ -477,7 +477,7 @@ function App() {
     </main>
     <footer className="portrait-footer">
       <div className="container footer-main">
-        <div className="footer-introduction"><p className="eyebrow">ENGLISH LANGUAGE EDUCATOR</p><a href="#home" className="footer-name"><span className="brand-avatar footer-avatar"><img src="/images/swemm-glasses-hero.png" alt="" width="1136" height="1385" loading="lazy"/></span><span>Swemm <em>Yee Linn</em></span></a><p>Based in Yangon, Myanmar.</p><p className="footer-copyright">© {new Date().getFullYear()} Swemm Yee Linn</p></div>
+        <div className="footer-introduction"><p className="eyebrow">ENGLISH LANGUAGE EDUCATOR</p><a href="#home" className="footer-name"><span className="brand-avatar footer-avatar"><img src="/images/swemm-glasses-hero.webp" alt="" width="1136" height="1385" loading="lazy"/></span><span>Swemm <em>Yee Linn</em></span></a><p>Based in Yangon, Myanmar.</p><p className="footer-copyright">© {new Date().getFullYear()} Swemm Yee Linn</p></div>
         <nav className="footer-links" aria-label="Footer navigation"><div><h3>Explore</h3><a href="#about">About me</a><a href="#work">Teaching work</a><a href="#experience">Experience</a><a href={cv} target="_blank" rel="noopener noreferrer">View my CV</a></div><div><h3>Connect</h3><a href={`mailto:${email}`}>Gmail</a><a href={telegram} target="_blank" rel="noopener noreferrer">Telegram</a><a href={linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a><a href={facebook} target="_blank" rel="noopener noreferrer">Facebook</a></div></nav>
       </div>
     </footer>

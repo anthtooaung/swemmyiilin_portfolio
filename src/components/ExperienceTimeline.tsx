@@ -16,7 +16,7 @@ const roles = [
     competencies: ['Classroom Support', 'Student Engagement', 'Teacher Collaboration', 'Learner Assistance'],
   },
   {
-    letter: ['/recommendations/we-educate-page-1.jpg', '/recommendations/we-educate-page-2.jpg'],
+    letter: ['/recommendations/we-educate-page-1.webp', '/recommendations/we-educate-page-2.webp'],
     id: 'role-we-educate', start: 2024, end: 2025, category: 'Coordination',
     chartTitle: 'Academic Coordinator', chartOrganisation: 'WE Educate',
     title: 'Part-Time Academic Coordinator',
@@ -45,7 +45,7 @@ const roles = [
     competencies: ['Individualised Instruction', 'Lesson Planning', 'Differentiated Learning', 'Progress Monitoring', 'Learner Motivation'],
   },
   {
-    letter: ['/recommendations/thukha-charity-school.jpg'],
+    letter: ['/recommendations/thukha-charity-school.webp'],
     id: 'role-volunteer', start: 2017, end: 2018, category: 'Community',
     chartTitle: 'Volunteer English Teacher', chartOrganisation: 'F.F.S.S., Yangon',
     title: 'Volunteer English Teacher',
@@ -69,10 +69,10 @@ type Qualification = { title: string; issuer: string; status: string; pdfUrl: st
 const qualifications: Qualification[] = [
   { title: 'Diploma in English Language Teaching', issuer: 'Impact Institute', status: 'Ongoing', pdfUrl: null },
   { title: 'B.A. in English', issuer: 'Dagon University', status: '2026', pdfUrl: null },
-  { title: 'DELTA Module One from A to Z Preparation Course', issuer: 'Udemy · Waleed Waley', status: '13 Dec 2025 · 4.5 hours', pdfUrl: '/certificates/delta-module-one-preparation.pdf', imageUrls: ['/certificates/delta-module-one-preparation.png'] },
-  { title: 'Preparing your ESL Students for Cambridge Exam Success', issuer: 'Twinkl PD', status: '19 Mar 2025 · 2 hours', pdfUrl: '/certificates/cambridge-exam-success.pdf', imageUrls: ['/certificates/cambridge-exam-success.png'] },
-  { title: '120-Hour TEFL', issuer: 'Teacher Record', status: '20 Sep 2024', pdfUrl: '/certificates/swemm-yee-linn-tefl.pdf', imageUrls: ['/certificates/swemm-yee-linn-tefl-page-1.png', '/certificates/swemm-yee-linn-tefl-page-2.png'] },
-  { title: 'Pre-CELTA', issuer: 'Teaching Agency', status: '3 Jun 2024', pdfUrl: '/certificates/pre-celta.pdf', imageUrls: ['/certificates/pre-celta.png'] },
+  { title: 'DELTA Module One from A to Z Preparation Course', issuer: 'Udemy · Waleed Waley', status: '13 Dec 2025 · 4.5 hours', pdfUrl: '/certificates/delta-module-one-preparation.pdf', imageUrls: ['/certificates/delta-module-one-preparation.webp'] },
+  { title: 'Preparing your ESL Students for Cambridge Exam Success', issuer: 'Twinkl PD', status: '19 Mar 2025 · 2 hours', pdfUrl: '/certificates/cambridge-exam-success.pdf', imageUrls: ['/certificates/cambridge-exam-success.webp'] },
+  { title: '120-Hour TEFL', issuer: 'Teacher Record', status: '20 Sep 2024', pdfUrl: '/certificates/swemm-yee-linn-tefl.pdf', imageUrls: ['/certificates/swemm-yee-linn-tefl-page-1.webp', '/certificates/swemm-yee-linn-tefl-page-2.webp'] },
+  { title: 'Pre-CELTA', issuer: 'Teaching Agency', status: '3 Jun 2024', pdfUrl: '/certificates/pre-celta.pdf', imageUrls: ['/certificates/pre-celta.webp'] },
 ]
 
 export type ExperienceTimelineHandle = {
@@ -194,7 +194,7 @@ export function ExperienceTimeline({ cv, ref }: { cv: string; ref?: Ref<Experien
         {letterRole.letter?.map((src, index) => <img key={src} src={src} alt={`${letterRole.chartOrganisation} recommendation letter, page ${index + 1}`}/>)}
       </div>}
     </dialog>
-    <dialog ref={certificateDialog} className="certificate-dialog" aria-labelledby="certificate-heading"
+    <dialog ref={certificateDialog} className={`certificate-dialog ${certificate?.status === 'Ongoing' ? 'diploma-notice' : ''}`} aria-labelledby="certificate-heading"
       onClick={event => {
         if (event.target !== event.currentTarget) return
         const bounds = event.currentTarget.getBoundingClientRect()
@@ -204,7 +204,7 @@ export function ExperienceTimeline({ cv, ref }: { cv: string; ref?: Ref<Experien
         <button className="certificate-close" aria-label="Close certificate" autoFocus onClick={() => setCertificate(null)}>×</button>
         <p className="eyebrow">EDUCATION & TRAINING</p><h3 id="certificate-heading">{certificate.title}</h3>
         <p className="certificate-details">{certificate.issuer} · {certificate.status}</p>
-        {certificate.imageUrls?.length ? certificate.imageUrls.map((imageUrl, index) => <img key={imageUrl} className="certificate-image" src={imageUrl} alt={`${certificate.title} ${index === 0 ? 'certificate' : 'course transcript'} — page ${index + 1} of ${certificate.imageUrls!.length}`} width="1414" height="2000"/>) : <div className="certificate-placeholder"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M8 12h8M8 16h5"/></svg></span><h4>Certificate PDF coming soon</h4><p>{certificate.status === 'Ongoing' ? 'This course is ongoing. The certificate will be available here once it has been added.' : 'The certificate has not been uploaded yet. Please check back later.'}</p></div>}
+        {certificate.imageUrls?.length ? certificate.imageUrls.map((imageUrl, index) => <img key={imageUrl} className="certificate-image" src={imageUrl} alt={`${certificate.title} ${index === 0 ? 'certificate' : 'course transcript'} — page ${index + 1} of ${certificate.imageUrls!.length}`} width="1414" height="2000"/>) : <div className="certificate-placeholder"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M8 12h8M8 16h5"/></svg></span><h4>Certificate coming soon</h4><p>{certificate.status === 'Ongoing' ? 'I’m currently studying for this diploma. Its certificate will appear here after I complete the course.' : 'The certificate has not been uploaded yet. Please check back later.'}</p></div>}
       </div>}
     </dialog>
   </div></section>

@@ -166,3 +166,7 @@
 .letter-pages .certificate-close { top: 8px; margin: 0 0 -44px auto; }
 .letter-pages img { display: block; width: 100%; height: auto; }
 .letter-pages img + img { margin-top: 8px; }
+
+.certificate-dialog.diploma-notice { width: min(440px, calc(100% - 32px)); }
+.diploma-notice .certificate-placeholder { align-items: flex-start; text-align: left; padding: 16px; }
+.diploma-notice .certificate-placeholder > span { display: none; }
