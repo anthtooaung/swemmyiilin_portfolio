@@ -1,3 +1,5 @@
+import { orderedRoles } from './teachingRoles'
+
 export type ChatLink = {
   label: string
   href: string
@@ -24,6 +26,37 @@ export const LINKS = {
   linguistics: '/resources/linguistics-in-language-teaching.pdf',
 }
 
+const documents = [
+  { label: 'View CV', href: LINKS.cv },
+  { label: 'WE Educate recommendation letter', href: '/recommendations/we-educate.pdf' },
+]
+const documentFacts = 'The seven-page CV and both pages of the WE Educate recommendation letter carry the same repeated diagonal “Swemm Yee Linn” watermark as the portfolio certificates. The letter previews show the same watermark.'
+const roleSummary = (role: typeof orderedRoles[number]) =>
+  `${role.title} (${role.start}–${role.end}), ${role.organisation.trim()}`
+
+function profileReply(raw: string): FallbackReply | undefined {
+  const q = raw.toLowerCase().replace(/we[- ]?educate/g, 'we educate')
+  if (/recommendation|reference letter/.test(q) && /volunteer|funeral|thukha|f\.?f\.?s\.?s/.test(q)) {
+    return { paragraphs: ['The volunteer teaching recommendation is available in the experience section.'], links: [{ label: 'Volunteer teaching recommendation', href: '/recommendations/thukha-charity-school.webp' }] }
+  }
+  if (/watermark|recommendation|reference letter|résumé|resume|curriculum vitae/.test(q) || (/\bcv\b/.test(q) && !/contact|email/.test(q))) {
+    return { paragraphs: [documentFacts], links: documents }
+  }
+  const role = orderedRoles.find(r => q.includes(r.chartTitle.toLowerCase()) ||
+    q.includes(r.chartOrganisation.toLowerCase()) ||
+    (r.id === 'role-mercury' && q.includes('mercury')) ||
+    (r.id === 'role-volunteer' && /volunteer|funeral|f\.?f\.?s\.?s/.test(q)) ||
+    (r.id === 'role-private-tutoring' && q.includes('private tutor')))
+  if (role) return {
+    paragraphs: [roleSummary(role) + '.', role.overview],
+    links: role.contactUrl ? [{ label: role.chartOrganisation + ' on Facebook', href: role.contactUrl }] : [],
+  }
+  if (/facebook|workplace contacts/.test(q)) return {
+    paragraphs: ['The portfolio lists Facebook contact pages for three organizations.'],
+    links: orderedRoles.flatMap(r => r.contactUrl ? [{ label: r.chartOrganisation, href: r.contactUrl }] : []),
+  }
+}
+
 export const QUICK_REPLIES = [
   { label: 'Teaching experience', query: "Could you share Swemm's teaching experience?" },
   { label: 'Qualifications', query: "What are Swemm's academic qualifications and certifications?" },
@@ -47,9 +80,8 @@ Rules you MUST strictly follow:
 Verified portfolio profile of Swemm Yee Linn:
 - Name & Role: Swemm Yee Linn, English Language Educator based in Yangon, Myanmar.
 - Teaching Experience:
-  1. Teaching Assistant at Mercury Private High School (2024 — 2025, Yangon, Myanmar): assisted the lead teacher in daily classroom activities, provided one-to-one learner guidance, encouraged participation, and maintained a positive, organised environment.
-  2. Freelance Private English Tutor (2018 — 2023, Yangon, Myanmar): one-to-one English language instruction covering grammar, vocabulary, and skills, adapting methods to individual proficiency levels, preparing supplementary materials, and monitoring progress with constructive feedback.
-  3. Volunteer English Teacher at Free Funeral Service Society (F.F.S.S.), Yangon (2017 — 2018): community-based volunteer teaching explaining foundational English concepts using accessible approaches and fostering a welcoming learning environment.
+  ${orderedRoles.map(role => roleSummary(role) + '. ' + role.overview + (role.contactUrl ? ' Facebook: ' + role.contactUrl : '')).join('\n  ')}
+- Documents: ${documentFacts} CV: ${LINKS.cv}. WE Educate letter: ${documents[1].href}. The volunteer teaching role also has a recommendation preview.
 - Education & Qualifications:
   - Diploma in English Language Teaching, Impact Institute (Ongoing)
   - B.A. in English, Dagon University (2026)
@@ -191,32 +223,10 @@ const FALLBACK_VARIANTS: Record<string, FallbackReply[]> = {
       ],
     },
   ],
-  experience: [
-    {
-      paragraphs: [
-        'Swemm Yee Linn has been involved in English education in Yangon since 2017, spanning community-based volunteer teaching, one-to-one private tutoring, and classroom support.',
-        'Most recently, he served as a Teaching Assistant at Mercury Private High School (2024–2025), following five years as a Freelance Private English Tutor (2018–2023) and his early role as a Volunteer English Teacher at the Free Funeral Service Society (F.F.S.S.) (2017–2018).',
-      ],
-      links: [{ label: 'View full CV', href: LINKS.cv }],
-    },
-    {
-      paragraphs: [
-        'His teaching journey began as a Volunteer English Teacher at F.F.S.S., Yangon (2017–2018), where he explained foundational English concepts using accessible, supportive approaches.',
-        'From 2018 to 2023, he delivered individualised one-to-one English tutoring, and in 2024–2025 he worked as a Teaching Assistant at Mercury Private High School supporting classroom learning and student engagement.',
-      ],
-      links: [{ label: 'View full CV', href: LINKS.cv }],
-    },
-    {
-      paragraphs: [
-        'With experience across community, private, and school settings since 2017, Swemm combines individualised instruction with collaborative classroom support.',
-        'His roles include Teaching Assistant at Mercury Private High School (2024–2025), Freelance Private English Tutor (2018–2023), and Volunteer English Teacher at F.F.S.S., Yangon (2017–2018).',
-      ],
-      links: [
-        { label: 'View full CV', href: LINKS.cv },
-        { label: 'LinkedIn', href: LINKS.linkedin },
-      ],
-    },
-  ],
+  experience: [{
+    paragraphs: ['Swemm’s teaching experience in Yangon includes four roles.', ...orderedRoles.map(roleSummary)],
+    links: [{ label: 'View full CV', href: LINKS.cv }],
+  }],
   qualifications: [
     {
       paragraphs: [
@@ -396,6 +406,8 @@ export function createGreeting(id: number, recentBotReplies: string[] = []): Cha
 }
 
 export function getRelevantLinks(raw: string): ChatLink[] {
+  const profile = profileReply(raw)
+  if (profile) return profile.links ?? []
   const q = raw.toLowerCase()
   if (q.includes('linguist')) return [{ label: 'View Linguistics PDF', href: LINKS.linguistics }]
   if (q.includes('contact') || q.includes('email') || q.includes('cv') || q.includes('hire') || q.includes('linkedin')) {
@@ -437,6 +449,8 @@ function classifyFallbackIntent(raw: string): keyof typeof FALLBACK_VARIANTS {
 }
 
 export function getFallbackReply(raw: string, recentBotReplies: string[] = []): FallbackReply {
+  const profile = profileReply(raw)
+  if (profile) return profile
   const intent = classifyFallbackIntent(raw)
   return pickNonRepeating(FALLBACK_VARIANTS[intent], v => replyKey(v.paragraphs), recentBotReplies)
 }

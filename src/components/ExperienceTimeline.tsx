@@ -1,64 +1,7 @@
 import { useEffect, useImperativeHandle, useRef, useState, type CSSProperties, type Ref } from 'react'
 import './ExperienceTimeline.css'
 
-const roles = [
-  {
-    id: 'role-mercury', start: 2024, end: 2025, category: 'Classroom',
-    chartTitle: 'Teaching Assistant', chartOrganisation: 'Mercury Private High School',
-    title: 'Teaching Assistant',
-    organisation: 'Mercury Private High School · Teaching Support Experience',
-    overview: 'Worked alongside another teacher, supporting classroom activities and contributing to students’ learning experiences.',
-    duties: [
-      'Assisted the lead teacher in facilitating daily classroom learning and collaborative tasks.',
-      'Provided one-to-one guidance to learners needing extra help and understanding lesson content.',
-      'Encouraged active participation while maintaining a positive, organised, and supportive classroom.',
-    ],
-    competencies: ['Classroom Support', 'Student Engagement', 'Teacher Collaboration', 'Learner Assistance'],
-  },
-  {
-    letter: ['/recommendations/we-educate-page-1.webp', '/recommendations/we-educate-page-2.webp'],
-    id: 'role-we-educate', start: 2024, end: 2025, category: 'Coordination',
-    chartTitle: 'Academic Coordinator', chartOrganisation: 'WE Educate',
-    title: 'Part-Time Academic Coordinator',
-    organisation: 'WE Educate English Language Center',
-    overview: 'Contributed to academic operations and educational programme coordination, supporting effective teaching delivery and a positive learning environment.',
-    duties: [
-      'Supported the planning, organisation and coordination of academic programmes and daily educational activities.',
-      'Facilitated communication and coordination among teaching staff to support effective lesson delivery.',
-      'Supported student learning experiences and helped maintain a learner-centred academic environment.',
-      'Assisted with academic scheduling, documentation and day-to-day administrative operations.',
-      'Contributed to maintaining organised academic processes and supporting the smooth operation of educational programmes.',
-    ],
-    competencies: ['Academic Coordination', 'Teacher Support', 'Student Engagement', 'Administrative Management', 'Organisation'],
-  },
-  {
-    id: 'role-private-tutoring', start: 2018, end: 2023, category: 'One-to-one',
-    chartTitle: 'Private English Tutor', chartOrganisation: 'Freelance · one-to-one',
-    title: 'Freelance Private English Tutor',
-    organisation: 'One-to-One English Language Instruction',
-    overview: 'Provided personalised English language tutoring, supporting individual learners in developing their English language skills according to their learning needs and proficiency levels.',
-    duties: [
-      'Planned and delivered individualised grammar, vocabulary, and skills lessons with supplementary practice materials.',
-      'Adapted explanations and methods to address each learner’s proficiency level and learning difficulties.',
-      'Monitored progress with constructive feedback to build confidence and independent learning habits.',
-    ],
-    competencies: ['Individualised Instruction', 'Lesson Planning', 'Differentiated Learning', 'Progress Monitoring', 'Learner Motivation'],
-  },
-  {
-    letter: ['/recommendations/thukha-charity-school.webp'],
-    id: 'role-volunteer', start: 2017, end: 2018, category: 'Community',
-    chartTitle: 'Volunteer English Teacher', chartOrganisation: 'F.F.S.S., Yangon',
-    title: 'Volunteer English Teacher',
-    organisation: 'Free Funeral Service Society (F.F.S.S.), Yangon · Volunteer Teaching',
-    overview: 'Contributed to educational activities as a volunteer English teacher, demonstrating a commitment to community engagement and providing learning support.',
-    duties: [
-      'Explained foundational English concepts using clear, accessible approaches for community learners.',
-      'Supported classroom activities to strengthen students’ understanding and active participation.',
-      'Helped foster a welcoming, encouraging learning environment.',
-    ],
-    competencies: ['Community Engagement', 'Educational Support', 'Communication', 'Patience', 'Social Responsibility'],
-  },
-]
+import { roles, orderedRoles } from './teachingRoles'
 
 const firstYear = Math.min(...roles.map(role => role.start))
 const lastYear = Math.max(...roles.map(role => role.end))
@@ -141,8 +84,10 @@ export function ExperienceTimeline({ cv, ref }: { cv: string; ref?: Ref<Experien
           <colgroup><col className="xp-role-col"/>{years.map(year => <col key={year}/>)}</colgroup>
           <thead><tr><th className="xp-corner" rowSpan={2} scope="col">Teaching role</th><th colSpan={years.length}>Years of service</th></tr>
             <tr>{years.map(year => <th key={year} scope="col">{year}</th>)}</tr></thead>
-          <tbody>{roles.map((role, index) => <tr key={role.id} className={activeRole === role.id ? 'is-hot' : ''}>
-            <th scope="row">{role.chartTitle}<small>{role.chartOrganisation}</small></th>
+          <tbody>{orderedRoles.map((role, index) => <tr key={role.id} className={activeRole === role.id ? 'is-hot' : ''}>
+            <th scope="row"><a className="xp-role-link" href={`#${role.id}`}>
+              <span>{role.chartTitle}</span><small>{role.chartOrganisation}</small>
+            </a></th>
             {years.map(year => <td key={year}>{year === role.start && <a href={`#${role.id}`} aria-label={`${role.title}, ${role.start} to ${role.end}. View role`}
             className={`xp-bar ${role.end === lastYear ? 'is-current' : ''} ${activeRole === role.id ? 'is-hot' : ''}`}
             onPointerEnter={() => setHovered(role.id)} onPointerLeave={() => setHovered(null)}
@@ -153,16 +98,19 @@ export function ExperienceTimeline({ cv, ref }: { cv: string; ref?: Ref<Experien
           </tr>)}</tbody>
         </table>
       </div>
-      <figcaption className="xp-span-legend"><span className="xp-cur"><i/>Most recent</span><span><i/>Earlier roles</span><span>Select a bar to jump to the role</span></figcaption>
+      <figcaption className="xp-span-legend"><span className="xp-cur"><i/>Most recent</span><span><i/>Earlier roles</span><span>Select a role or date bar to view its details</span></figcaption>
     </figure>
-    <div className="xp-ledger"><div className="xp-subhead"><h3>Teaching experience</h3><span>Most recent first</span></div>
-      <ol className="xp-roles">{roles.map(role => <li id={role.id} key={role.id} tabIndex={-1}
+    <div className="xp-ledger"><div className="xp-subhead"><h3>Teaching experience</h3><span>Earliest start first</span></div>
+      <ol className="xp-roles">{orderedRoles.map(role => <li id={role.id} key={role.id} tabIndex={-1}
         className={`xp-role ${activeRole === role.id ? 'is-hot' : ''}`}
         onPointerEnter={() => setHovered(role.id)} onPointerLeave={() => setHovered(null)}
         onFocus={() => setFocused(role.id)} onBlur={() => setFocused(null)}>
         <div className="xp-when"><span className="xp-num" aria-hidden="true"/><b>{role.start} — {role.end}</b>
           <span className="xp-chip">{role.category}</span></div>
-        <div className="xp-what"><h4>{role.title}</h4><p className="xp-org">{role.organisation}</p>
+        <div className="xp-what"><h4>{role.title}</h4><p className="xp-org">
+            {role.contactUrl ? <a href={role.contactUrl} target="_blank" rel="noopener noreferrer"
+              aria-label={`${role.organisation} on Facebook (opens in a new tab)`}>{role.organisation}<span aria-hidden="true">&nbsp;↗</span></a> : role.organisation}
+          </p>
           <p className="xp-overview">{role.overview}</p>
           <div className="xp-actions">
             <button className="text-link" aria-expanded={!!expanded[role.id]} aria-controls={role.id + '-duties'}

@@ -1692,3 +1692,38 @@ footer {
     padding: 0 22px 26px;
   }
 }
+
+.about-intro {
+  margin-top: 18px;
+  max-width: 38ch;
+  color: var(--muted);
+  line-height: 1.78;
+}
+.about-portrait { display: none; }
+
+@media (min-width: 701px) {
+  .about-section::before { content: none; }
+  .about-layout.container {
+    display: grid;
+    grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr);
+    gap: clamp(40px, 6vw, 84px);
+    align-items: start;
+    min-height: 95vh;
+    padding-block: 60px;
+  }
+  .about-heading, .about-copy { width: 100%; }
+  .about-portrait {
+    display: block;
+    position: sticky;
+    top: 96px;
+    width: 100%;
+    height: min(640px, calc(100dvh - 120px));
+    object-fit: contain;
+    object-position: center top;
+  }
+}
+.about-text {
+  width: 100%;
+  min-width: 0;
+}
+.about-text .about-copy { margin-top: 26px; }
