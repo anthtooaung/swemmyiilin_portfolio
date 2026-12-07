@@ -4,7 +4,7 @@ export const roles = [
     id: 'role-mercury', start: 2024, end: 2025, category: 'Classroom',
     chartTitle: 'Teaching Assistant', chartOrganisation: 'Mercury Private School',
     title: 'Teaching Assistant',
-    organisation: 'Mercury Private School · Teaching Support Experience',
+    organisation: 'Mercury Private School  ',
     overview: 'Worked alongside another teacher, supporting classroom activities and contributing to students’ learning experiences.',
     duties: [
       'Assisted the lead teacher in facilitating daily classroom learning and collaborative tasks.',

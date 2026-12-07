@@ -33,7 +33,7 @@ async function fetchGeminiReply(history: ChatMessage[], userText: string): Promi
     generationConfig: {
       temperature: 0.65,
       topP: 0.9,
-      maxOutputTokens: 320,
+      maxOutputTokens: 1024,
     },
   }
 
@@ -115,7 +115,7 @@ export function PortfolioChatbot({ open, onOpenChange }: PortfolioChatbotProps) 
       const links = getRelevantLinks(trimmed)
       setMessages(prev => [...prev, { id: botId, sender: 'bot', paragraphs, links: links.length ? links : undefined }])
     } else {
-      const fallback = getFallbackReply(trimmed, getRecentBotReplies(currentHistory))
+      const fallback = getFallbackReply(trimmed, getRecentBotReplies(currentHistory), currentHistory.filter(m => m.sender === 'user').at(-1)?.paragraphs.join(' '))
       setMessages(prev => [...prev, { id: botId, sender: 'bot', paragraphs: fallback.paragraphs, links: fallback.links }])
     }
   }
@@ -124,7 +124,7 @@ export function PortfolioChatbot({ open, onOpenChange }: PortfolioChatbotProps) 
     requestIdRef.current++
     setIsTyping(false)
     setInputValue('')
-    setMessages(prev => [createGreeting(nextIdRef.current++, getRecentBotReplies(prev))])
+    setMessages([createGreeting(nextIdRef.current++)])
   }
 
   function handleSubmit(e: FormEvent) {
@@ -174,6 +174,11 @@ export function PortfolioChatbot({ open, onOpenChange }: PortfolioChatbotProps) 
               {msg.paragraphs.map((text, idx) => (
                 <p key={idx}>{text}</p>
               ))}
+              {msg === messages[0] && <div className="chat-chips" role="group" aria-label="Suggested questions">
+                {QUICK_REPLIES.map(question => <button key={question} type="button" className="chat-chip" disabled={isTyping} onClick={() => void sendQuery(question)}>
+                  {question}<span aria-hidden="true">→</span>
+                </button>)}
+              </div>}
               {msg.links && msg.links.length > 0 && (
                 <div className="chat-msg-links">
                   {msg.links.map(link => (
@@ -200,14 +205,6 @@ export function PortfolioChatbot({ open, onOpenChange }: PortfolioChatbotProps) 
           )}
         </div>
 
-        <div className="chat-chips" aria-label="Suggested questions">
-          {QUICK_REPLIES.map(item => (
-            <button key={item.label} type="button" className="chat-chip" disabled={isTyping} onClick={() => void sendQuery(item.query)}>
-              {item.label}
-            </button>
-          ))}
-        </div>
-
         <form className="chat-form" autoComplete="off" onSubmit={handleSubmit}>
           <input
             ref={inputRef}
@@ -215,7 +212,7 @@ export function PortfolioChatbot({ open, onOpenChange }: PortfolioChatbotProps) 
             type="text"
             value={inputValue}
             onChange={e => setInputValue(e.target.value)}
-            placeholder="Enquire about experience, qualifications, or CV..."
+            placeholder="Ask about Swemm’s work…"
             aria-label="Type your message"
             tabIndex={open ? 0 : -1}
           />
