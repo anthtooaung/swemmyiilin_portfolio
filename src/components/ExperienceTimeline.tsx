@@ -127,7 +127,7 @@ export function ExperienceTimeline({ cv, ref }: { cv: string; ref?: Ref<Experien
       </li>)}</ol>
     </div>
     <aside id="education" className="xp-edu" aria-labelledby="education-heading">
-      <div className="xp-edu-head"><h3 id="education-heading">Education &amp; training</h3><span>Select to view certificate</span></div><ul>
+      <div className="xp-edu-head"><h3 id="education-heading">Academic Qualifications &amp; Professional Development</h3><span>Select to view certificate</span></div><ul>
       {qualifications.map(item => <li key={item.title}><button aria-haspopup="dialog" onClick={event => { certificateTrigger.current = event.currentTarget; setCertificate(item) }}>
         <span className={`xp-status ${item.status === 'Ongoing' ? 'xp-ongoing' : ''}`}>{item.status}</span>
         <strong>{item.title}</strong><small>{item.issuer}</small>
