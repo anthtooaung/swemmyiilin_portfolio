@@ -85,7 +85,7 @@ Verified portfolio profile of Swemm Yee Linn:
   - Preparing your ESL Students for Cambridge Exam Success, Twinkl PD (19 Mar 2025, 2 hours)
   - 120-Hour TEFL Certificate, Teacher Record (20 Sep 2024)
   - Pre-CELTA, Teaching Agency (3 Jun 2024)
-  - Certificate previews and PDFs are available in Education & Training for these four completed courses. The diploma and B.A. certificate PDFs are not yet uploaded.
+  - Certificate previews and PDFs are available in Academic Qualifications & Professional Development for these four completed courses. The diploma and B.A. certificate PDFs are not yet uploaded.
 - Teaching Philosophy ("How I support my learners"):
   - Core belief: Every learner deserves to feel valued, supported, and confident; as a Teaching Assistant, Swemm supports students academically, socially, and emotionally alongside the class teacher.
   1. Individualised support: breaking challenging tasks into manageable steps with clear explanations, offering extra guidance when needed while encouraging independent thinking.

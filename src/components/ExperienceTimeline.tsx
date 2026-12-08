@@ -150,7 +150,7 @@ export function ExperienceTimeline({ cv, ref }: { cv: string; ref?: Ref<Experien
       }} onCancel={() => setCertificate(null)} onClose={() => setCertificate(null)}>
       {certificate && <div className="certificate-dialog-content">
         <button className="certificate-close" aria-label="Close certificate" autoFocus onClick={() => setCertificate(null)}>×</button>
-        <p className="eyebrow">EDUCATION & TRAINING</p><h3 id="certificate-heading">{certificate.title}</h3>
+        <p className="eyebrow">Academic Qualifications & Professional Development</p><h3 id="certificate-heading">{certificate.title}</h3>
         <p className="certificate-details">{certificate.issuer} · {certificate.status}</p>
         {certificate.imageUrls?.length ? certificate.imageUrls.map((imageUrl, index) => <img key={imageUrl} className="certificate-image" src={imageUrl} alt={`${certificate.title} ${index === 0 ? 'certificate' : 'course transcript'} — page ${index + 1} of ${certificate.imageUrls!.length}`} width="1414" height="2000"/>) : <div className="certificate-placeholder"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M8 12h8M8 16h5"/></svg></span><h4>Certificate coming soon</h4><p>{certificate.status === 'Ongoing' ? 'I’m currently studying for this diploma. Its certificate will appear here after I complete the course.' : 'The certificate has not been uploaded yet. Please check back later.'}</p></div>}
       </div>}
