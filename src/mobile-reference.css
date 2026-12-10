@@ -87,10 +87,11 @@
   #contact .contact-layout { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); gap: 0 16px; padding-bottom: 36px; }
   #contact .contact-copy { display: contents; }
   #contact .contact-copy > * { grid-column: 1 / -1; }
+  #contact .contact-copy > .eyebrow, #contact .contact-copy h2 { justify-self: start; text-align: left; }
   #contact .contact-copy > .eyebrow { grid-row: 1; margin: 0 0 10px; }
-  #contact .contact-copy h2 { grid-row: 2; margin: 0 0 22px; font-size: clamp(1.7rem, 7vw, 2.4rem); line-height: 1.12; }
+  #contact .contact-copy h2 { grid-row: 2; margin: 0 0 22px; font-size: min(6vw, 2.4rem); white-space: nowrap; line-height: 1.12; }
   #contact .contact-portrait { display: block; grid-column: 1; grid-row: 3; width: 100%; margin: 0; align-self: center; opacity: 1; transform: none; }
-  #contact .contact-portrait img { width: 85%; height: auto; max-height: 220px; margin: 0 auto; object-fit: contain; }
+  #contact .contact-portrait img { width: 94%; height: auto; max-height: 240px; margin: 0 auto; object-fit: contain; scale: 1.22; }
   #contact .contact-copy > h2 + p { grid-column: 2; grid-row: 3; align-self: center; margin: 0; max-width: none; font-size: 1rem; line-height: 1.55; text-align: right; }
   #contact .contact-copy .contact-location { margin-top: 18px; font-size: .875rem; }
   #contact .contact-email { justify-self: start; margin-top: 14px; font-size: clamp(1rem, 4.6vw, 1.4rem); }
