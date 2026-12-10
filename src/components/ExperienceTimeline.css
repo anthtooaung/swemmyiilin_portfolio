@@ -2,8 +2,7 @@
 .xp { --accent: #536d82; --accent-soft: #e6ecf1; --dark: #343d46; --years: 9;
   padding-block: clamp(40px, 6vw, 80px); border-block: 1px solid var(--line);
   background-color: var(--paper);
-  background-image: linear-gradient(to right, #343a4209 1px, transparent 1px), linear-gradient(to bottom, #343a4209 1px, transparent 1px);
-  background-size: 40px 40px; overflow: clip; }
+  overflow: clip; }
 
 .experience-header { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, .85fr); gap: clamp(28px, 4vw, 56px); align-items: end; padding-bottom: 30px; border-bottom: 1px solid var(--line); }
 .experience-header-left > .eyebrow { color: var(--accent); margin-bottom: 14px; }

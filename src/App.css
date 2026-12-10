@@ -834,42 +834,6 @@ h2 em,
   .hero-copy .hero-wordmark { font-size: clamp(1.65rem, 7.6vw, 2.55rem); }
 }
 
-/* Subtle 40px square grid applied consistently across all light and dark sections. */
-.hero-backdrop::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background-image:
-    linear-gradient(to right, rgba(52, 58, 66, 0.055) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(52, 58, 66, 0.055) 1px, transparent 1px);
-  background-size: 40px 40px;
-  -webkit-mask-image: radial-gradient(ellipse 90% 85% at 50% 45%, #000 60%, transparent 100%);
-  mask-image: radial-gradient(ellipse 90% 85% at 50% 45%, #000 60%, transparent 100%);
-}
-main,
-.approach-section,
-.career-section {
-  background-image:
-    linear-gradient(to right, rgba(52, 58, 66, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(52, 58, 66, 0.05) 1px, transparent 1px);
-  background-size: 40px 40px;
-}
-.about-section::after {
-  background-image:
-    linear-gradient(to right, rgba(52, 58, 66, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(52, 58, 66, 0.05) 1px, transparent 1px);
-  background-size: 40px 40px;
-}
-.contact-section,
-.portrait-footer {
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
-  background-size: 40px 40px;
-}
-
 /*
  * From Uiverse.io by alexroumi - https://uiverse.io/alexroumi/shy-sloth-91
  * MIT License, Copyright (c) alexroumi (Alexander Roumeliotis)
@@ -1299,11 +1263,6 @@ footer {
 
 /* Main page background shared by the hero and credentials strip. */
 .hero-backdrop { background: var(--paper) !important; color: #30373f; }
-.hero-backdrop::before {
-  background-image:
-    linear-gradient(to right, rgba(52, 58, 66, 0.055) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(52, 58, 66, 0.055) 1px, transparent 1px);
-}
 .hero-copy .hero-wordmark { color: #30373f; }
 .hero-copy .hero-wordmark em { color: inherit; }
 .hero-copy > .eyebrow { color: #465563; }
