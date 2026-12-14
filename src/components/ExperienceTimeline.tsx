@@ -1,22 +1,17 @@
 import { useEffect, useImperativeHandle, useRef, useState, type CSSProperties, type Ref } from 'react'
 import './ExperienceTimeline.css'
+import portfolio from '../data/data.json'
 
-import { roles, orderedRoles } from './teachingRoles'
+const roles = portfolio.experience.roles
+const orderedRoles = [...roles].sort((a, b) => a.start - b.start || a.end - b.end)
 
 const firstYear = Math.min(...roles.map(role => role.start))
 const lastYear = Math.max(...roles.map(role => role.end))
 const years = Array.from({ length: lastYear - firstYear + 1 }, (_, index) => firstYear + index)
 
 // Add PDFs to public/certificates, then set pdfUrl to '/certificates/filename.pdf'.
-type Qualification = { title: string; issuer: string; status: string; pdfUrl: string | null; imageUrls?: string[] }
-const qualifications: Qualification[] = [
-  { title: 'Diploma in English Language Teaching', issuer: 'Impact Institute', status: 'Ongoing', pdfUrl: null },
-  { title: 'B.A. in English', issuer: 'Dagon University', status: '2026', pdfUrl: null },
-  { title: 'DELTA Module One from A to Z Preparation Course', issuer: 'Udemy · Waleed Waley', status: '13 Dec 2025 · 4.5 hours', pdfUrl: '/certificates/delta-module-one-preparation.pdf', imageUrls: ['/certificates/delta-module-one-preparation.webp'] },
-  { title: 'Preparing your ESL Students for Cambridge Exam Success', issuer: 'Twinkl PD', status: '19 Mar 2025 · 2 hours', pdfUrl: '/certificates/cambridge-exam-success.pdf', imageUrls: ['/certificates/cambridge-exam-success.webp'] },
-  { title: '120-Hour TEFL', issuer: 'Teacher Record', status: '20 Sep 2024', pdfUrl: '/certificates/swemm-yee-linn-tefl.pdf', imageUrls: ['/certificates/swemm-yee-linn-tefl-page-1.webp', '/certificates/swemm-yee-linn-tefl-page-2.webp'] },
-  { title: 'Pre-CELTA', issuer: 'Teaching Agency', status: '3 Jun 2024', pdfUrl: '/certificates/pre-celta.pdf', imageUrls: ['/certificates/pre-celta.webp'] },
-]
+const qualifications = portfolio.experience.qualifications
+type Qualification = typeof qualifications[number]
 
 export type ExperienceTimelineHandle = {
   openCertificate: (index: number, trigger: HTMLButtonElement) => void
@@ -67,18 +62,18 @@ export function ExperienceTimeline({ cv, ref }: { cv: string; ref?: Ref<Experien
   return <section id="experience" className="xp" aria-labelledby="career-heading"><div className="container">
     <header className="experience-header">
       <div className="experience-header-left">
-        <p className="eyebrow">EXPERIENCE & EDUCATION</p>
-        <h2 id="career-heading">Rooted in teaching<br/><em>Always learning</em></h2>
+        <p className="eyebrow">{portfolio.experience.eyebrow}</p>
+        <h2 id="career-heading">{portfolio.experience.heading}<br/><em>{portfolio.experience.headingEmphasis}</em></h2>
       </div>
       <div className="experience-header-right">
         <p className="experience-intro">
-          My journey spans community-based teaching, one-to-one English tutoring, classroom support, and academic coordination—adapting my approach to help every learner build confidence in a positive environment.
+          {portfolio.experience.intro}
           {' '}<a className="cv-inline-end" href={cv} target="_blank" rel="noreferrer">View full CV</a>
         </p>
       </div>
     </header>
     <figure className="xp-span" aria-labelledby="career-span-title">
-      <div className="xp-subhead"><h3 id="career-span-title">Career span</h3><span>{firstYear} — {lastYear} · Yangon, Myanmar</span></div>
+      <div className="xp-subhead"><h3 id="career-span-title">{portfolio.experience.careerSpanLabel}</h3><span>{firstYear} — {lastYear} · {portfolio.profile.location}</span></div>
       <div className="xp-gantt-scroll" tabIndex={0} role="region" aria-labelledby="career-span-title">
         <table className="xp-gantt" aria-labelledby="career-span-title">
           <colgroup><col className="xp-role-col"/>{years.map(year => <col key={year}/>)}</colgroup>
@@ -105,7 +100,7 @@ export function ExperienceTimeline({ cv, ref }: { cv: string; ref?: Ref<Experien
         className={`xp-role ${activeRole === role.id ? 'is-hot' : ''}`}
         onPointerEnter={() => setHovered(role.id)} onPointerLeave={() => setHovered(null)}
         onFocus={() => setFocused(role.id)} onBlur={() => setFocused(null)}>
-        <div className="xp-when"><span className="xp-num" aria-hidden="true"/><b>{role.start} — {role.end}</b>
+        <div className="xp-when"><span className="xp-num" aria-hidden="true"/><b>{'period' in role ? role.period : `${role.start} — ${role.end}`}</b>
           <span className="xp-chip">{role.category}</span></div>
         <div className="xp-what"><h4>{role.title}</h4><p className="xp-org">
             {role.contactUrl ? <a href={role.contactUrl} target="_blank" rel="noopener noreferrer"

@@ -1,0 +1,164 @@
+{
+  "profile": {
+    "name": "Swemm Yee Linn",
+    "firstName": "Swemm",
+    "lastName": "Yee Linn",
+    "role": "English language educator",
+    "location": "Yangon, Myanmar",
+    "email": "swemmyeelinnedu@gmail.com",
+    "cv": "/resources/swemm-yee-linn-cv.pdf",
+    "links": {
+      "linkedin": "https://www.linkedin.com/in/swemm-yee-linn-0a3864371",
+      "telegram": "https://t.me/Swemm_Yee_Linn",
+      "facebook": "https://www.facebook.com/share/14w5G25TBpv/"
+    },
+    "images": {
+      "hero": "/images/swemm-hero.webp",
+      "about": "/images/swemm-about-cutout.webp",
+      "portrait": "/images/swemm-glasses-hero.webp",
+      "heroAlt": "Swemm Yee Linn in a navy suit with arms crossed",
+      "aboutAlt": "Swemm Yee Linn seated at his laptop",
+      "portraitAlt": "Swemm Yee Linn wearing glasses and a navy suit, adjusting his tie"
+    }
+  },
+  "navigation": {
+    "items": [
+      { "id": "home", "label": "Overview" },
+      { "id": "about", "label": "About" },
+      { "id": "work", "label": "Selected work" },
+      { "id": "experience", "label": "Experience" },
+      { "id": "contact", "label": "Let’s connect", "isContact": true }
+    ],
+    "mobileTitle": "Swemm Yee Linn",
+    "mobileSubtitle": "English language educator"
+  },
+  "hero": {
+    "eyebrow": "ENGLISH LANGUAGE EDUCATOR",
+    "intro": "I help learners build confidence in English through structured lessons, guided practice, and feedback they can use.",
+    "locationPrefix": "Based in",
+    "projectsLabel": "Selected teaching resources and projects",
+    "workButton": "Explore my teaching work",
+    "cvButton": "View my CV",
+    "credentials": [
+      { "label": "Teaching experience", "value": "Since 2017", "mobileLabel": "Teaching experience", "mobileValue": "Since 2017", "href": "#experience" },
+      { "label": "Teaching qualification", "value": "B.A. in English", "mobileLabel": "English degree", "mobileValue": "B.A. in English", "certificateIndex": 1 },
+      { "label": "Current study", "value": "Diploma in English Language Teaching", "mobileLabel": "English language teaching", "mobileValue": "Diploma · ongoing", "certificateIndex": 0 }
+    ]
+  },
+  "about": {
+    "eyebrow": "ABOUT ME",
+    "heading": "My background in",
+    "headingEmphasis": "English teaching",
+    "intro": "I believe confidence grows when learning feels clear, supportive, and meaningful.",
+    "paragraphs": [
+      "My journey in English language education began in 2017 as a Private English Tutor, providing personalised one-to-one instruction tailored to individual learning needs. From 2018 to 2020, I also served as a Volunteer English Teacher at the Free Funeral Service Society (F.F.S.S), Yangon. From 2024 to 2026, I worked as a Part-Time Academic Coordinator at WE Educate English Language Center and a Teaching Assistant at Mercury Private School. From January 2026 to January 2027, I have been teaching online at ANTwing English Language Center.",
+      "Today, my interests bring together English language teaching, applied linguistics, and thoughtful uses of educational technology. I continue to learn through training, collaborative research, and developing teaching resources."
+    ],
+    "imageAlt": "Swemm Yee Linn seated at his laptop",
+    "cta": "Explore my experience"
+  },
+  "approach": {
+    "eyebrow": "TEACHING PHILOSOPHY",
+    "heading": "How I support",
+    "headingEmphasis": "my learners",
+    "intro": "Every learner deserves to feel valued, supported, and confident. As a Teaching Assistant, I support students academically, socially, and emotionally—working closely with the class teacher to guide each learner forward.",
+    "image": "/images/teaching-classroom.webp",
+    "principles": [
+      { "num": "01", "name": "Individualised support", "text": "I break challenging tasks into manageable steps with clear explanations, offering extra guidance when needed while encouraging learners to think independently rather than giving answers away." },
+      { "num": "02", "name": "Positive behaviour", "text": "Through consistency, clear expectations, and calm encouragement, I use positive reinforcement to help students build self-discipline, responsibility, and mutual respect." },
+      { "num": "03", "name": "Inclusive environment", "text": "I help create a welcoming classroom where differences are respected, every student feels safe to participate, and learners grow by learning from one another." },
+      { "num": "04", "name": "Monitoring progress", "text": "I observe participation and understanding during lessons, stepping in early when difficulties arise and sharing key observations with the class teacher." },
+      { "num": "05", "name": "Social & emotional support", "text": "Through active listening, patience, and empathy, I build trusting relationships that help students express themselves, cooperate, and grow in confidence." }
+    ],
+    "commitmentLabel": "MY COMMITMENT",
+    "commitmentHeading": "Empowering confident,",
+    "commitmentHeadingEnd": "independent learners.",
+    "commitmentText": "I believe the greatest impact of an educator is not measured by what a child learns today, but by the confidence, curiosity and courage they carry into tomorrow."
+  },
+  "work": {
+    "eyebrow": "SELECTED WORK",
+    "heading": "Language teaching",
+    "headingEmphasis": "in practice",
+    "intro": "A selection of resources I’ve developed, research I’ve worked on with colleagues, and tools I’m exploring for English education.",
+    "projects": [
+      { "title": "Linguistics in Language Teaching", "category": "APPLIED LINGUISTICS", "description": "Exploring psycholinguistics and cognitive linguistics, with a look at pronunciation differences between American and British English.", "detail": "This resource brings together perspectives on how learners process language and how linguistic awareness can inform English teaching.", "note": "Focus: language processing and pronunciation", "focus": "Language processing and pronunciation", "format": "Teaching resource", "image": "/images/language-learning-desk.webp", "imageWidth": 640, "imageHeight": 640, "url": "/resources/linguistics-in-language-teaching.pdf", "link": "View PDF", "extraDetail": "Read the full Linguistics in Language Teaching resource as a PDF." },
+      { "title": "The Role of Errors", "category": "COLLABORATIVE RESEARCH", "description": "A collaborative TKT research project on the errors learners make and what those errors can teach us.", "detail": "Created with other TKT participants, this project explores types of learner errors and their role in language learning and feedback.", "note": "Contribution: collaborative research and resource creation", "focus": "Learner errors and constructive feedback", "format": "Collaborative research presentation", "image": "/images/learner-errors-desk.webp", "imageWidth": 1672, "imageHeight": 941, "url": "/resources/the-role-of-errors.pdf", "link": "Read the resource" },
+      { "title": "My AI Chat Model", "category": "EDUCATIONAL TECHNOLOGY", "description": "A personalised Gemini chat model exploring English teaching, linguistics, literature, and related topics.", "detail": "An exploration of AI-assisted educational support across ELT, linguistics, literature, business English, and child psychology. Responses should be reviewed against reliable teaching sources.", "note": "Platform: Gemini · Personal educational exploration", "focus": "English teaching and related subjects", "format": "Personal AI exploration", "image": "/images/ai-education-gemini.webp", "imageWidth": 2752, "imageHeight": 1536, "imagePosition": "60% center", "url": "https://gemini.google.com/customize/skills/d/1TbhJafr_-e1KNxw68BCQST0L6ccJlV19?usp=sharing", "link": "Explore on Gemini" }
+    ]
+  },
+  "experience": {
+    "eyebrow": "EXPERIENCE & EDUCATION",
+    "heading": "Rooted in teaching",
+    "headingEmphasis": "Always learning",
+    "intro": "My journey spans community-based teaching, one-to-one English tutoring, classroom support, and academic coordination—adapting my approach to help every learner build confidence in a positive environment.",
+    "careerSpanLabel": "Career span",
+    "careerLocation": "Yangon, Myanmar",
+    "roles": [
+      {
+        "id": "role-antwing", "start": 2026, "end": 2027, "period": "Jan 2026 — Jan 2027", "category": "Online", "chartTitle": "Online English Teacher", "chartOrganisation": "ANTwing English Language Center", "title": "Online English Language Teacher", "organisation": "ANTwing English Language Center", "overview": "Plan and deliver engaging online English lessons tailored to adult learners from blue-collar occupational backgrounds.",
+        "duties": ["Teach practical English vocabulary, grammar, pronunciation and communication skills.", "Develop learners’ speaking, listening, reading and writing abilities through structured learning activities.", "Adapt teaching materials and instructional approaches to accommodate different English proficiency levels and learning needs.", "Incorporate real-life situations and workplace-related contexts to make English learning relevant and practical.", "Monitor learners’ progress, identify learning difficulties and provide constructive feedback.", "Encourage active participation and build learners’ confidence in using English for everyday and professional communication.", "Maintain a supportive, inclusive and interactive online learning environment."],
+        "competencies": ["Online English Teaching", "Adult Learning", "Lesson Planning", "Differentiated Instruction", "Workplace English", "Progress Monitoring"]
+      },
+      {
+        "contactUrl": "https://www.facebook.com/share/1MRxiVVRKw/", "id": "role-mercury", "start": 2024, "end": 2025, "category": "Classroom", "chartTitle": "Teaching Assistant", "chartOrganisation": "Mercury Private School", "title": "Teaching Assistant", "organisation": "Mercury Private School  ", "overview": "Worked alongside another teacher, supporting classroom activities and contributing to students’ learning experiences.",
+        "duties": ["Assisted the lead teacher in facilitating daily classroom learning and collaborative tasks.", "Provided one-to-one guidance to learners needing extra help and understanding lesson content.", "Encouraged active participation while maintaining a positive, organised, and supportive classroom."],
+        "competencies": ["Classroom Support", "Student Engagement", "Teacher Collaboration", "Learner Assistance"]
+      },
+      {
+        "letter": ["/recommendations/we-educate-page-1.webp", "/recommendations/we-educate-page-2.webp"], "contactUrl": "https://www.facebook.com/share/194DkD2UwG/", "id": "role-we-educate", "start": 2024, "end": 2026, "category": "Coordination", "chartTitle": "Academic Coordinator", "chartOrganisation": "WE Educate", "title": "Part-Time Academic Coordinator", "organisation": "WE Educate English Language Center", "overview": "Contributed to academic operations and educational programme coordination, supporting effective teaching delivery and a positive learning environment.",
+        "duties": ["Supported the planning, organisation and coordination of academic programmes and daily educational activities.", "Facilitated communication and coordination among teaching staff to support effective lesson delivery.", "Supported student learning experiences and helped maintain a learner-centred academic environment.", "Assisted with academic scheduling, documentation and day-to-day administrative operations.", "Contributed to maintaining organised academic processes and supporting the smooth operation of educational programmes."],
+        "competencies": ["Academic Coordination", "Teacher Support", "Student Engagement", "Administrative Management", "Organisation"]
+      },
+      {
+        "id": "role-private-tutoring", "start": 2017, "end": 2023, "category": "One-to-one", "chartTitle": "Private English Tutor", "chartOrganisation": "Freelance · one-to-one", "title": "Freelance Private English Tutor", "organisation": "One-to-One English Language Instruction", "overview": "Provided personalised English language tutoring, supporting individual learners in developing their English language skills according to their learning needs and proficiency levels.",
+        "duties": ["Planned and delivered individualised grammar, vocabulary, and skills lessons with supplementary practice materials.", "Adapted explanations and methods to address each learner’s proficiency level and learning difficulties.", "Monitored progress with constructive feedback to build confidence and independent learning habits."],
+        "competencies": ["Individualised Instruction", "Lesson Planning", "Differentiated Learning", "Progress Monitoring", "Learner Motivation"]
+      },
+      {
+        "letter": ["/recommendations/thukha-charity-school.webp"], "contactUrl": "https://www.facebook.com/share/1A8XfXWnWg/", "id": "role-volunteer", "start": 2018, "end": 2020, "category": "Community", "chartTitle": "Volunteer English Teacher", "chartOrganisation": "F.F.S.S., Yangon", "title": "Volunteer English Teacher", "organisation": "Free Funeral Service Society (F.F.S.S.), Yangon ", "overview": "Contributed to educational activities as a volunteer English teacher, demonstrating a commitment to community engagement and providing learning support.",
+        "duties": ["Explained foundational English concepts using clear, accessible approaches for community learners.", "Supported classroom activities to strengthen students’ understanding and active participation.", "Helped foster a welcoming, encouraging learning environment."],
+        "competencies": ["Community Engagement", "Educational Support", "Communication", "Patience", "Social Responsibility"]
+      }
+    ],
+    "qualifications": [
+      { "title": "Diploma in English Language Teaching", "issuer": "Impact Institute", "status": "Ongoing", "pdfUrl": null },
+      { "title": "B.A. in English", "issuer": "Dagon University", "status": "2026", "pdfUrl": null },
+      { "title": "DELTA Module One from A to Z Preparation Course", "issuer": "Udemy · Waleed Waley", "status": "13 Dec 2025 · 4.5 hours", "pdfUrl": "/certificates/delta-module-one-preparation.pdf", "imageUrls": ["/certificates/delta-module-one-preparation.webp"] },
+      { "title": "Preparing your ESL Students for Cambridge Exam Success", "issuer": "Twinkl PD", "status": "19 Mar 2025 · 2 hours", "pdfUrl": "/certificates/cambridge-exam-success.pdf", "imageUrls": ["/certificates/cambridge-exam-success.webp"] },
+      { "title": "120-Hour TEFL", "issuer": "Teacher Record", "status": "20 Sep 2024", "pdfUrl": "/certificates/swemm-yee-linn-tefl.pdf", "imageUrls": ["/certificates/swemm-yee-linn-tefl-page-1.webp", "/certificates/swemm-yee-linn-tefl-page-2.webp"] },
+      { "title": "Pre-CELTA", "issuer": "Teaching Agency", "status": "3 Jun 2024", "pdfUrl": "/certificates/pre-celta.pdf", "imageUrls": ["/certificates/pre-celta.webp"] }
+    ]
+  },
+  "contact": {
+    "eyebrow": "LET’S CONNECT",
+    "heading": ["An Educator.", "A Vision.", "A Journey"],
+    "intro": "I welcome teaching opportunities, educational collaborations and professional connections that inspire meaningful learning and development.",
+    "portraitAlt": "Swemm Yee Linn wearing glasses and a navy suit, adjusting his tie",
+    "connectButton": "Get in touch",
+    "copyButton": "Copy email address",
+    "copiedButton": "Email copied",
+    "socialNames": { "telegram": "Telegram", "linkedin": "LinkedIn", "facebook": "Facebook" },
+    "newTabHint": "(opens in a new tab)",
+    "copiedStatus": "Email address copied to clipboard"
+  },
+  "chatbot": {
+    "quickReplies": [
+      "Where has Swemm taught?",
+      "How does he support learners?",
+      "What projects has he worked on?"
+    ]
+  },
+  "footer": {
+    "eyebrow": "ENGLISH LANGUAGE EDUCATOR",
+    "location": "Based in Yangon, Myanmar.",
+    "exploreHeading": "Explore",
+    "connectHeading": "Connect",
+    "exploreLinks": [
+      { "label": "About me", "href": "#about" },
+      { "label": "Teaching work", "href": "#work" },
+      { "label": "Experience", "href": "#experience" }
+    ],
+    "cvLabel": "View my CV",
+    "socialNames": { "email": "Gmail", "telegram": "Telegram", "linkedin": "LinkedIn", "facebook": "Facebook" }
+  }
+}
