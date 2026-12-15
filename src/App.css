@@ -1657,7 +1657,6 @@ footer {
 
 .about-intro {
   margin-top: 18px;
-  max-width: 38ch;
   color: var(--muted);
   line-height: 1.78;
 }
