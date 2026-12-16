@@ -31,6 +31,7 @@ export const LINKS = {
 const documents = [
   { label: 'View CV', href: LINKS.cv },
   { label: 'WE Educate recommendation letter', href: '/recommendations/we-educate.pdf' },
+  { label: 'ANTwing recommendation letter', href: '/recommendations/antwing-english-centre.webp' },
 ]
 const documentFacts = 'Pages 2 through 7 of the CV and both pages of the WE Educate recommendation letter carry the same repeated diagonal “Swemm Yee Linn” watermark as the portfolio certificates. The letter previews show the same watermark.'
 const roleSummary = (role: typeof orderedRoles[number]) =>
@@ -50,9 +51,12 @@ function profileReply(raw: string): FallbackReply | undefined {
   if (/recommendation|reference letter/.test(q) && /volunteer|funeral|thukha|f\.?f\.?s\.?s/.test(q)) {
     return { paragraphs: ['The volunteer teaching recommendation is available in the experience section.'], links: [{ label: 'Volunteer teaching recommendation', href: '/recommendations/thukha-charity-school.webp' }] }
   }
+  if (/recommendation|reference letter/.test(q) && /antwing/.test(q)) {
+    return { paragraphs: ['Here is the ANTwing English Centre recommendation letter for Swemm’s online teaching role.'], links: [documents[2]] }
+  }
   if (/watermark|recommendation|reference letter|résumé|resume|curriculum vitae/.test(q) || (/\bcv\b/.test(q) && !/contact|email/.test(q))) {
     if (q.includes('watermark')) return { paragraphs: [documentFacts], links: documents }
-    if (/recommendation|reference letter/.test(q)) return { paragraphs: ['Here is the WE Educate letter for Swemm’s academic coordinator role.'], links: [documents[1]] }
+    if (/recommendation|reference letter/.test(q)) return { paragraphs: ['You can view the recommendation letters from WE Educate and ANTwing English Centre here.'], links: documents.slice(1) }
     return { paragraphs: ['You can open Swemm’s CV here.'], links: [documents[0]] }
   }
   const role = mentionedRole(q)
@@ -76,7 +80,7 @@ Verified portfolio profile of ${portfolio.profile.name}:
 - Background: ${portfolio.about.paragraphs.join(' ')}
 - Teaching Experience:
   ${orderedRoles.map(role => roleSummary(role) + '. ' + role.overview + ' Duties: ' + role.duties.join(' ') + ' Competencies: ' + role.competencies.join(', ') + (role.contactUrl ? ' Facebook: ' + role.contactUrl : '')).join('\n  ')}
-- Documents: ${documentFacts} CV: ${LINKS.cv}. WE Educate letter: ${documents[1].href}. The volunteer teaching role also has a recommendation preview.
+- Documents: ${documentFacts} CV: ${LINKS.cv}. WE Educate letter: ${documents[1].href}. ANTwing English Centre letter: ${documents[2].href}. The volunteer teaching role also has a recommendation preview.
 - Education & Qualifications:
   ${portfolio.experience.qualifications.map(item => `- ${item.title}, ${item.issuer} (${item.status})`).join('\n  ')}
   - The Udemy DELTA Module One from A to Z course is a preparation course, not the DELTA qualification. The Diploma and B.A. certificate PDFs are not yet uploaded.
