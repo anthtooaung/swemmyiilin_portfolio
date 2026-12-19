@@ -1669,7 +1669,6 @@ footer {
     grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr);
     gap: clamp(40px, 6vw, 84px);
     align-items: start;
-    min-height: 95vh;
     padding-block: 60px;
   }
   .about-heading, .about-copy { width: 100%; }
@@ -1678,7 +1677,7 @@ footer {
     position: sticky;
     top: 96px;
     width: 100%;
-    height: min(640px, calc(100dvh - 120px));
+    max-height: min(640px, calc(100dvh - 120px));
     object-fit: contain;
     object-position: center top;
   }
@@ -1688,3 +1687,22 @@ footer {
   min-width: 0;
 }
 .about-text .about-copy { margin-top: 26px; }
+
+@media (min-width: 701px) and (max-width: 1100px) {
+  .about-layout.container {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+    align-items: center;
+    gap: 28px 36px;
+    padding-block: 48px;
+  }
+  .about-portrait {
+    position: static;
+    max-height: 280px;
+    object-position: center;
+  }
+  .about-text { display: contents; }
+  .about-text .about-copy {
+    grid-column: 1 / -1;
+    margin-top: 0;
+  }
+}
