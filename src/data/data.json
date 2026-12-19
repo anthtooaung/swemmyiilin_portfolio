@@ -97,27 +97,27 @@
       {
         "letter": ["/recommendations/antwing-english-centre.webp"], "contactUrl": "https://www.facebook.com/share/1A4UJQpJbC/","id": "role-antwing", "start": 2026, "end": 2027, "period": "Jan 2026 — Jan 2027", "category": "Online", "chartTitle": "Online English Teacher", "chartOrganisation": "ANTwing English Centre", "title": "Online English Language Teacher", "organisation": "ANTwing English Centre", "overview": "Plan and deliver engaging online English lessons tailored to adult learners from blue-collar occupational backgrounds.",
         "duties": ["Teach practical English vocabulary, grammar, pronunciation and communication skills.", "Develop learners’ speaking, listening, reading and writing abilities through structured learning activities.", "Adapt teaching materials and instructional approaches to accommodate different English proficiency levels and learning needs.", "Incorporate real-life situations and workplace-related contexts to make English learning relevant and practical.", "Monitor learners’ progress, identify learning difficulties and provide constructive feedback.", "Encourage active participation and build learners’ confidence in using English for everyday and professional communication.", "Maintain a supportive, inclusive and interactive online learning environment."],
-        "competencies": ["Online English Teaching", "Adult Learning", "Lesson Planning", "Differentiated Instruction", "Workplace English", "Progress Monitoring"]
+        "competencies": ["Workplace English", "Digital Pedagogy & Technology Integration", "Andragogy", "Task-Based Language Teaching(TBLT)", "Communicative Language Teaching(CLT)"]
       },
       {
         "contactUrl": "https://www.facebook.com/share/1MRxiVVRKw/", "id": "role-mercury", "start": 2024, "end": 2025, "category": "Classroom", "chartTitle": "Teaching Assistant", "chartOrganisation": "Mercury Private School", "title": "Teaching Assistant", "organisation": "Mercury Private School  ", "overview": "Worked alongside another teacher, supporting classroom activities and contributing to students’ learning experiences.",
         "duties": ["Assisted the lead teacher in facilitating daily classroom learning and collaborative tasks.", "Provided one-to-one guidance to learners needing extra help and understanding lesson content.", "Encouraged active participation while maintaining a positive, organised, and supportive classroom."],
-        "competencies": ["Classroom Support", "Student Engagement", "Teacher Collaboration", "Learner Assistance"]
+        "competencies": ["Classroom Operation Management", "Observation and Learners' support", "Giving ICQs and CCQs", "Positive Behavior Management ","Scaffolding Techniques"]
       },
       {
         "letter": ["/recommendations/we-educate-page-1.webp", "/recommendations/we-educate-page-2.webp"], "contactUrl": "https://www.facebook.com/share/194DkD2UwG/", "id": "role-we-educate", "start": 2024, "end": 2026, "category": "Coordination", "chartTitle": "Academic Coordinator", "chartOrganisation": "WE Educate", "title": "Part-Time Academic Coordinator", "organisation": "WE Educate English Language Center", "overview": "Contributed to academic operations and educational programme coordination, supporting effective teaching delivery and a positive learning environment.",
         "duties": ["Supported the planning, organisation and coordination of academic programmes and daily educational activities.", "Facilitated communication and coordination among teaching staff to support effective lesson delivery.", "Supported student learning experiences and helped maintain a learner-centred academic environment.", "Assisted with academic scheduling, documentation and day-to-day administrative operations.", "Contributed to maintaining organised academic processes and supporting the smooth operation of educational programmes."],
-        "competencies": ["Academic Coordination", "Teacher Support", "Student Engagement", "Administrative Management", "Organisation"]
+        "competencies": ["Teacher Development Support", "Academic Operation Management", "Program Coordination", "Stakeholder Relationship Management", "Organizational and Time Management"]
       },
       {
         "id": "role-private-tutoring", "start": 2017, "end": 2023, "category": "One-to-one", "chartTitle": "Private English Tutor", "chartOrganisation": "Freelance · one-to-one", "title": "Freelance Private English Tutor", "organisation": "One-to-One English Language Instruction", "overview": "Provided personalised English language tutoring, supporting individual learners in developing their English language skills according to their learning needs and proficiency levels.",
         "duties": ["Planned and delivered individualised grammar, vocabulary, and skills lessons with supplementary practice materials.", "Adapted explanations and methods to address each learner’s proficiency level and learning difficulties.", "Monitored progress with constructive feedback to build confidence and independent learning habits."],
-        "competencies": ["Individualised Instruction", "Lesson Planning", "Differentiated Learning", "Progress Monitoring", "Learner Motivation"]
+        "competencies": ["Differentiated Instruction", "Learner Needs Analysis", "Examination Preparation", "Learner Autonomy", "Communication and Interpersonal skills"]
       },
       {
         "letter": ["/recommendations/thukha-charity-school.webp"], "contactUrl": "https://www.facebook.com/share/1A8XfXWnWg/", "id": "role-volunteer", "start": 2018, "end": 2020, "category": "Community", "chartTitle": "Volunteer English Teacher", "chartOrganisation": "F.F.S.S., Yangon", "title": "Volunteer English Teacher", "organisation": "Free Funeral Service Society (F.F.S.S.), Yangon ", "overview": "Contributed to educational activities as a volunteer English teacher, demonstrating a commitment to community engagement and providing learning support.",
         "duties": ["Explained foundational English concepts using clear, accessible approaches for community learners.", "Supported classroom activities to strengthen students’ understanding and active participation.", "Helped foster a welcoming, encouraging learning environment."],
-        "competencies": ["Community Engagement", "Educational Support", "Communication", "Patience", "Social Responsibility"]
+        "competencies": ["Inclusive Education", "Collaborative Learning", "Community Engagement", "Social Responsibility", "Teaching Resource Adaptation"]
       }
     ],
     "qualifications": [
