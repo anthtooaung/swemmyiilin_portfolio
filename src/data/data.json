@@ -121,12 +121,14 @@
       }
     ],
     "qualifications": [
-      { "title": "Diploma in English Language Teaching", "issuer": "Impact Institute", "status": "Ongoing", "pdfUrl": null },
-      { "title": "B.A. in English", "issuer": "Dagon University", "status": "2026", "pdfUrl": null },
-      { "title": "DELTA Module One from A to Z Preparation Course", "issuer": "Udemy · Waleed Waley", "status": "13 Dec 2025 · 4.5 hours", "pdfUrl": "/certificates/delta-module-one-preparation.pdf", "imageUrls": ["/certificates/delta-module-one-preparation.webp"] },
-      { "title": "Preparing your ESL Students for Cambridge Exam Success", "issuer": "Twinkl PD", "status": "19 Mar 2025 · 2 hours", "pdfUrl": "/certificates/cambridge-exam-success.pdf", "imageUrls": ["/certificates/cambridge-exam-success.webp"] },
-      { "title": "120-Hour TEFL", "issuer": "Teacher Record", "status": "20 Sep 2024", "pdfUrl": "/certificates/swemm-yee-linn-tefl.pdf", "imageUrls": ["/certificates/swemm-yee-linn-tefl-page-1.webp", "/certificates/swemm-yee-linn-tefl-page-2.webp"] },
-      { "title": "Pre-CELTA", "issuer": "Teaching Agency", "status": "3 Jun 2024", "pdfUrl": "/certificates/pre-celta.pdf", "imageUrls": ["/certificates/pre-celta.webp"] }
+      { "title": "Diploma in English Language Teaching", "issuer": "Impact Institute", "status": "Ongoing", "aliases": ["diploma", "impact institute"], "pdfUrl": null },
+      { "title": "B.A. in English", "issuer": "Dagon University", "status": "2026", "aliases": ["ba", "b a", "bachelor", "dagon university", "english degree"], "pdfUrl": null },
+      { "title": "DELTA Module One from A to Z Preparation Course", "issuer": "Udemy · Waleed Waley", "status": "13 Dec 2025 · 4.5 hours", "aliases": ["delta", "udemy", "waleed waley"], "pdfUrl": "/certificates/delta-module-one-preparation.pdf", "imageUrls": ["/certificates/delta-module-one-preparation.webp"] },
+      { "title": "Preparing your ESL Students for Cambridge Exam Success", "issuer": "Twinkl PD", "status": "19 Mar 2025 · 2 hours", "aliases": ["twinkl", "exam success", "cambridge exam"], "pdfUrl": "/certificates/cambridge-exam-success.pdf", "imageUrls": ["/certificates/cambridge-exam-success.webp"] },
+      { "title": "120-Hour TEFL", "issuer": "Teacher Record", "status": "20 Sep 2024", "aliases": ["tefl", "teacher record"], "pdfUrl": "/certificates/swemm-yee-linn-tefl.pdf", "imageUrls": ["/certificates/swemm-yee-linn-tefl-page-1.webp", "/certificates/swemm-yee-linn-tefl-page-2.webp"] },
+      { "title": "Pre-CELTA", "issuer": "Teaching Agency", "status": "3 Jun 2024", "aliases": ["celta", "precelta", "teaching agency"], "pdfUrl": "/certificates/pre-celta.pdf", "imageUrls": ["/certificates/pre-celta.webp"] },
+      { "title": "Strategic and Transformative Teacher Development", "issuer": "Aye Yate Education", "status": "9 Jun 2025", "aliases": ["strategic", "transformative", "teacher development", "aye yate", "progress to process", "cpd"], "pdfUrl": null, "landscape": true, "pageLabels": ["Certificate", "Course overview", "Academic transcript", "Assessment criteria"], "imageUrls": ["/certificates/strategic-teacher-development.webp", "/certificates/strategic-teacher-development-page-2.webp", "/certificates/strategic-teacher-development-page-3.webp", "/certificates/strategic-teacher-development-page-4.webp"] },
+      { "title": "Classroom Management", "issuer": "Cambridge Assessment English", "status": "Completed", "aliases": ["classroom management", "cambridge assessment english"], "pdfUrl": null, "landscape": true, "imageUrls": ["/certificates/classroom-management.webp"] }
     ]
   },
   "contact": {
@@ -144,6 +146,7 @@
   "chatbot": {
     "quickReplies": [
       "Where has Swemm taught?",
+      "What qualifications does he have?",
       "How does he support learners?",
       "What projects has he worked on?"
     ]

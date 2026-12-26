@@ -200,37 +200,6 @@ const FALLBACK_VARIANTS: Record<string, FallbackReply[]> = {
     paragraphs: [`Swemm’s teaching experience in Yangon includes ${orderedRoles.length} roles.`, ...orderedRoles.map(roleSummary)],
     links: [{ label: 'View full CV', href: LINKS.cv }],
   }],
-  qualifications: [
-    {
-      paragraphs: [
-        'His recent professional development includes the Udemy DELTA Module One from A to Z Preparation Course (13 December 2025, 4.5 hours) and Twinkl PD’s Preparing your ESL Students for Cambridge Exam Success (19 March 2025, 2 hours). The Udemy certificate records preparation course completion, not a DELTA qualification.',
-        'Swemm’s academic credentials and professional training include an ongoing Diploma in English Language Teaching at Impact Institute and a B.A. in English from Dagon University (2026).',
-        'He also holds a 120-Hour TEFL Certificate from Teacher Record (20 September 2024) and has completed Pre-CELTA with Teaching Agency (3 June 2024).',
-      ],
-      links: [
-        { label: 'View CV', href: LINKS.cv },
-        { label: 'LinkedIn', href: LINKS.linkedin },
-      ],
-    },
-    {
-      paragraphs: [
-        'His recent professional development includes the Udemy DELTA Module One from A to Z Preparation Course (13 December 2025, 4.5 hours) and Twinkl PD’s Preparing your ESL Students for Cambridge Exam Success (19 March 2025, 2 hours). The Udemy certificate records preparation course completion, not a DELTA qualification.',
-        'His formal qualifications combine university study in English with practical teacher training: a B.A. in English (Dagon University, 2026), an ongoing Diploma in English Language Teaching (Impact Institute), a 120-Hour TEFL Certificate (Teacher Record, 20 September 2024), and Pre-CELTA (Teaching Agency, 3 June 2024).',
-      ],
-      links: [
-        { label: 'View CV', href: LINKS.cv },
-        { label: 'LinkedIn', href: LINKS.linkedin },
-      ],
-    },
-    {
-      paragraphs: [
-        'His recent professional development includes the Udemy DELTA Module One from A to Z Preparation Course (13 December 2025, 4.5 hours) and Twinkl PD’s Preparing your ESL Students for Cambridge Exam Success (19 March 2025, 2 hours). The Udemy certificate records preparation course completion, not a DELTA qualification.',
-        'Swemm is currently pursuing a Diploma in English Language Teaching at Impact Institute and his portfolio lists a B.A. in English from Dagon University (2026).',
-        'These studies are reinforced by dedicated English teaching certifications, namely the 120-Hour TEFL Certificate (Teacher Record, 20 September 2024) and Pre-CELTA (Teaching Agency, 3 June 2024).',
-      ],
-      links: [{ label: 'View CV', href: LINKS.cv }],
-    },
-  ],
   commitment: [
     { paragraphs: ['Swemm describes his commitment in these words:', '“I believe the greatest impact of an educator is not measured by what a child learns today, but by the confidence, curiosity and courage they carry into tomorrow.”'] },
   ],
@@ -373,7 +342,42 @@ export function createGreeting(id: number): ChatMessage {
   return { id, sender: 'bot', paragraphs: ['Hi, I’m Swemm’s portfolio assistant. What would you like to know about his work?'] }
 }
 
+const qualifications = portfolio.experience.qualifications
+const normalizeCourse = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()
+
+export function qualificationReply(raw: string, previous = ''): FallbackReply | undefined {
+  const followUp = /^(tell me more|explain that|when|where|who issued it|show (me )?(it|the certificate)|what about the transcript|when did he complete it)[?.!]*$/i.test(raw.trim())
+  const q = ' ' + normalizeCourse(followUp && previous ? previous : raw) + ' '
+  const matches = qualifications.filter(item =>
+    [item.title, item.issuer, ...item.aliases].some(name => q.includes(' ' + normalizeCourse(name) + ' ')))
+  if (!matches.length && /\b(transcript|assessment criteria|course overview)\b/.test(q)) {
+    matches.push(...qualifications.filter(item => item.pageLabels || (q.includes('transcript') && (item.imageUrls?.length ?? 0) > 1)))
+  }
+  if (!matches.length && q.includes(' cambridge ')) {
+    matches.push(...qualifications.filter(item => /cambridge/i.test(item.title + item.issuer)))
+  }
+  if (!matches.length && !/\b(qualifications?|credentials?|education|degrees?|courses?|certificates?|certifications?|professional development|academic background|study|studies|training)\b/.test(q)) return
+  const items = matches.length ? matches : qualifications
+  const paragraphs = items.map(item => {
+    const note = item.title.startsWith('DELTA') ? ' This is preparation for the exam, not a DELTA qualification.'
+      : !item.imageUrls ? ' No certificate is uploaded.'
+      : item.status === 'Completed' ? ' The certificate shows no issue date.' : ''
+    return item.title + ' — ' + item.issuer + ' (' + item.status + ').' + note
+  })
+  if (!matches.length) {
+    paragraphs.push('Ask about a specific course to see its certificate and supporting pages.')
+    return { paragraphs, links: [{ label: 'View qualifications', href: '/#education' }, documents[0]] }
+  }
+  const links = items.flatMap(item => (item.imageUrls ?? []).map((href, i) => ({
+    href,
+    label: (items.length > 1 ? item.title + ' · ' : '') + (item.pageLabels?.[i] ?? (i ? 'Transcript' : 'Certificate')),
+  })))
+  return { paragraphs, links: links.length ? links : [documents[0]] }
+}
+
 export function getRelevantLinks(raw: string): ChatLink[] {
+  const course = qualificationReply(raw)
+  if (course) return course.links ?? []
   const profile = profileReply(raw)
   if (profile) return profile.links ?? []
   const q = raw.toLowerCase()
@@ -411,7 +415,6 @@ function classifyFallbackIntent(raw: string): keyof typeof FALLBACK_VARIANTS {
   if (q.includes('philosoph') || q.includes('approach') || q.includes('method') || q.includes('style')) return 'philosophy'
   if (q.includes('linguist') || q.includes('project') || q.includes('resource')) return 'projects'
   if (q.includes('experience') || q.includes('work') || q.includes('school') || q.includes('mercury') || q.includes('teach')) return 'experience'
-  if (q.includes('delta') || q.includes('udemy') || q.includes('twinkl') || q.includes('cambridge') || q.includes('qualif') || q.includes('education') || q.includes('degree') || q.includes('tefl') || q.includes('diploma') || q.includes('celta') || q.includes('study') || q.includes('certif')) return 'qualifications'
   if (q.includes('philosoph') || q.includes('approach') || q.includes('method') || q.includes('style')) return 'philosophy'
   if (q.includes('project') || q.includes('resource') || q.includes('linguist') || q.includes('error') || q.includes('ai') || q.includes('gemini')) return 'projects'
   if (q.includes('contact') || q.includes('email') || q.includes('cv') || q.includes('linkedin') || q.includes('where') || q.includes('yangon')) return 'contact'
@@ -419,6 +422,8 @@ function classifyFallbackIntent(raw: string): keyof typeof FALLBACK_VARIANTS {
 }
 
 export function getFallbackReply(raw: string, recentBotReplies: string[] = [], previousQuestion = ''): FallbackReply {
+  const course = qualificationReply(raw, previousQuestion)
+  if (course) return course
   if (/^(?:tell me more|explain (?:more|that)|what (?:did he do|were his (?:duties|responsibilities)) there|what were his duties)[?.!]*$/i.test(raw.trim())) {
     const role = mentionedRole(previousQuestion)
     return { paragraphs: role ? [`In his role as ${role.title}, his responsibilities included:`, ...role.duties] : ['Which role, project, or qualification would you like me to explain?'] }

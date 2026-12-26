@@ -5,6 +5,7 @@ import {
   createGreeting,
   getFallbackReply,
   getRelevantLinks,
+  qualificationReply,
   type ChatMessage,
 } from './chatbotReplies'
 
@@ -38,21 +39,29 @@ async function fetchGeminiReply(history: ChatMessage[], userText: string): Promi
   }
 
   for (const model of models) {
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`
     try {
       const response = await fetch(url, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
+        signal: AbortSignal.timeout(10000),
         body: JSON.stringify(payload),
       })
-      if (!response.ok) continue
+      if (!response.ok) {
+        const error = (await response.json().catch(() => null))?.error
+        console.warn('Gemini request failed', response.status, error?.status,
+          /location is not supported/i.test(error?.message ?? '') ? 'Unsupported request location' : model)
+        if (response.status === 404) continue
+        return null
+      }
       const data = (await response.json()) as {
         candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>
       }
       const text = data.candidates?.[0]?.content?.parts?.map(p => p.text ?? '').join('').trim()
       if (text) return text
     } catch {
-      // Try next model or fall back to grounded local response.
+      console.warn('Gemini unavailable or timed out')
+      return null
     }
   }
   return null
@@ -102,7 +111,9 @@ export function PortfolioChatbot({ open, onOpenChange }: PortfolioChatbotProps) 
     setInputValue('')
     setIsTyping(true)
 
-    const aiText = await fetchGeminiReply(currentHistory, trimmed)
+    const previous = currentHistory.filter(m => m.sender === 'user').at(-1)?.paragraphs.join(' ')
+    const course = qualificationReply(trimmed, previous)
+    const aiText = course ? null : await fetchGeminiReply(currentHistory, trimmed)
     if (reqId !== requestIdRef.current) return
 
     const botId = nextIdRef.current++
@@ -115,7 +126,7 @@ export function PortfolioChatbot({ open, onOpenChange }: PortfolioChatbotProps) 
       const links = getRelevantLinks(trimmed)
       setMessages(prev => [...prev, { id: botId, sender: 'bot', paragraphs, links: links.length ? links : undefined }])
     } else {
-      const fallback = getFallbackReply(trimmed, getRecentBotReplies(currentHistory), currentHistory.filter(m => m.sender === 'user').at(-1)?.paragraphs.join(' '))
+      const fallback = course ?? getFallbackReply(trimmed, getRecentBotReplies(currentHistory), previous)
       setMessages(prev => [...prev, { id: botId, sender: 'bot', paragraphs: fallback.paragraphs, links: fallback.links }])
     }
   }
