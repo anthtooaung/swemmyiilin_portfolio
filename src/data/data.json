@@ -83,7 +83,21 @@
     "projects": [
       { "title": "Linguistics in Language Teaching", "category": "APPLIED LINGUISTICS", "description": "Exploring psycholinguistics and cognitive linguistics, with a look at pronunciation differences between American and British English.", "detail": "This resource brings together perspectives on how learners process language and how linguistic awareness can inform English teaching.", "note": "Focus: language processing and pronunciation", "focus": "Language processing and pronunciation", "format": "Teaching resource", "image": "/images/language-learning-desk.webp", "imageWidth": 640, "imageHeight": 640, "url": "/resources/linguistics-in-language-teaching.pdf", "link": "View PDF", "extraDetail": "Read the full Linguistics in Language Teaching resource as a PDF." },
       { "title": "The Role of Errors", "category": "COLLABORATIVE RESEARCH", "description": "A collaborative TKT research project on the errors learners make and what those errors can teach us.", "detail": "Created with other TKT participants, this project explores types of learner errors and their role in language learning and feedback.", "note": "Contribution: collaborative research and resource creation", "focus": "Learner errors and constructive feedback", "format": "Collaborative research presentation", "image": "/images/learner-errors-desk.webp", "imageWidth": 1672, "imageHeight": 941, "url": "/resources/the-role-of-errors.pdf", "link": "Read the resource" },
-      { "title": "My AI Chat Model", "category": "EDUCATIONAL TECHNOLOGY", "description": "A personalised Gemini chat model exploring English teaching, linguistics, literature, and related topics.", "detail": "An exploration of AI-assisted educational support across ELT, linguistics, literature, business English, and child psychology. Responses should be reviewed against reliable teaching sources.", "note": "Platform: Gemini · Personal educational exploration", "focus": "English teaching and related subjects", "format": "Personal AI exploration", "image": "/images/ai-education-gemini.webp", "imageWidth": 2752, "imageHeight": 1536, "imagePosition": "60% center", "url": "https://gemini.google.com/customize/skills/d/1TbhJafr_-e1KNxw68BCQST0L6ccJlV19?usp=sharing", "link": "Explore on Gemini" }
+      { "title": "My AI Chat Model", "category": "EDUCATIONAL TECHNOLOGY", "description": "A personalised Gemini chat model exploring English teaching, linguistics, literature, and related topics.", "detail": "An exploration of AI-assisted educational support across ELT, linguistics, literature, business English, and child psychology. Responses should be reviewed against reliable teaching sources.", "note": "Platform: Gemini · Personal educational exploration", "focus": "English teaching and related subjects", "format": "Personal AI exploration", "image": "/images/ai-education-gemini.webp", "imageWidth": 2752, "imageHeight": 1536, "imagePosition": "60% center", "url": "https://gemini.google.com/customize/skills/d/1TbhJafr_-e1KNxw68BCQST0L6ccJlV19?usp=sharing", "link": "Explore on Gemini" },
+      {
+        "title": "Business English",
+        "category": "TEACHING MATERIALS",
+        "description": "In this 90-minute lesson, B1 adults practise asking questions, making recommendations and agreeing on next steps with a partner.",
+        "detail": "The lesson plan includes timings, pair activities and peer feedback.",
+        "focus": "Workplace speaking and listening",
+        "format": "Lesson slides and lesson plan (PDF)",
+        "image": "/images/business-english-desk.webp",
+        "imageWidth": 1672,
+        "imageHeight": 941,
+        "url": "/resources/business-english-sales-conversations.pdf",
+        "link": "Sample lesson",
+        "planUrl": "/resources/business-english-lesson-plan.pdf"
+      }
     ]
   },
   "experience": {

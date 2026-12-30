@@ -28,6 +28,23 @@ export const LINKS = {
   linguistics: portfolio.work.projects[0].url,
 }
 
+const lesson = portfolio.work.projects.find(project => project.planUrl)
+const lessonLinks = lesson?.planUrl ? [
+  { label: lesson.link, href: lesson.url },
+  { label: 'Sample lesson plan', href: lesson.planUrl },
+] : []
+
+const otherProjectLinks = [
+  { label: 'View Linguistics PDF', href: LINKS.linguistics },
+  { label: 'Explore on Gemini', href: LINKS.gemini },
+  { label: 'Read TKT Research', href: LINKS.errors },
+]
+const projectLinks = [...otherProjectLinks, ...lessonLinks]
+
+function asksAboutLesson(question: string) {
+  return /\b(business english|sample lessons?|lesson plans?|lesson slides|sales? conversations?|teaching materials)\b/i.test(question)
+}
+
 const documents = [
   { label: 'View CV', href: LINKS.cv },
   { label: 'WE Educate recommendation letter', href: '/recommendations/we-educate.pdf' },
@@ -89,7 +106,7 @@ Verified portfolio profile of ${portfolio.profile.name}:
   ${portfolio.approach.principles.map((item, index) => `${index + 1}. ${item.name}: ${item.text}`).join('\n  ')}
   - Commitment: "${portfolio.approach.commitmentText}"
 - Selected Work:
-  ${portfolio.work.projects.map((item, index) => `${index + 1}. ${item.title}: ${item.description} ${item.detail} Link: ${item.url}`).join('\n  ')}
+  ${portfolio.work.projects.map((item, index) => `${index + 1}. ${item.title}: ${item.description} ${item.detail} ${item.link}: ${item.url}${item.planUrl ? ' Sample lesson plan: ' + item.planUrl : ''}`).join('\n  ')}
 - Public Contact: ${portfolio.profile.email} | CV: ${LINKS.cv} | LinkedIn: ${LINKS.linkedin}.`
 
 const FALLBACK_VARIANTS: Record<string, FallbackReply[]> = {
@@ -226,33 +243,15 @@ const FALLBACK_VARIANTS: Record<string, FallbackReply[]> = {
   projects: [
     {
       paragraphs: [
-        'Swemm’s selected work features three main initiatives: "Linguistics in Language Teaching" (examining psycholinguistics, cognitive linguistics, and American versus British pronunciation), "The Role of Errors" (a collaborative TKT research project), and "My AI Chat Model" (a personalised Gemini assistant for ELT and linguistics).',
+        'Swemm’s selected work includes a Business English sample lesson and lesson plan, Linguistics in Language Teaching, The Role of Errors and My AI Chat Model.',
       ],
-      links: [
-        { label: 'View Linguistics PDF', href: LINKS.linguistics },
-        { label: 'Explore on Gemini', href: LINKS.gemini },
-        { label: 'Read TKT Research', href: LINKS.errors },
-      ],
+      links: projectLinks,
     },
     {
       paragraphs: [
-        'Among his notable resources are a collaborative Teaching Knowledge Test research presentation on learner errors and constructive feedback, an applied linguistics study covering language processing and pronunciation, and an educational Gemini chat model spanning ELT, literature, business English, and child psychology.',
+        'Explore Swemm’s Business English lesson slides and accompanying plan, his applied linguistics resource, his collaborative TKT research on learner errors and his Gemini teaching assistant.',
       ],
-      links: [
-        { label: 'View Linguistics PDF', href: LINKS.linguistics },
-        { label: 'Read TKT Research', href: LINKS.errors },
-        { label: 'Explore on Gemini', href: LINKS.gemini },
-      ],
-    },
-    {
-      paragraphs: [
-        'His portfolio highlights both collaborative research and digital teaching tools. Visitors may review his TKT research on "The Role of Errors", explore his personalised Gemini chat model, or read his Linguistics in Language Teaching resource directly as a PDF.',
-      ],
-      links: [
-        { label: 'View Linguistics PDF', href: LINKS.linguistics },
-        { label: 'Explore on Gemini', href: LINKS.gemini },
-        { label: 'Read TKT Research', href: LINKS.errors },
-      ],
+      links: projectLinks,
     },
   ],
   contact: [
@@ -378,6 +377,7 @@ export function qualificationReply(raw: string, previous = ''): FallbackReply | 
 export function getRelevantLinks(raw: string): ChatLink[] {
   const course = qualificationReply(raw)
   if (course) return course.links ?? []
+  if (asksAboutLesson(raw)) return lessonLinks
   const profile = profileReply(raw)
   if (profile) return profile.links ?? []
   const q = raw.toLowerCase()
@@ -389,12 +389,9 @@ export function getRelevantLinks(raw: string): ChatLink[] {
       { label: 'LinkedIn', href: LINKS.linkedin },
     ]
   }
-  if (q.includes('project') || q.includes('resource') || q.includes('error') || q.includes('ai') || q.includes('gemini')) {
-    return [
-      { label: 'View Linguistics PDF', href: LINKS.linguistics },
-      { label: 'Explore on Gemini', href: LINKS.gemini },
-      { label: 'Read TKT Research', href: LINKS.errors },
-    ]
+  if (q.includes('project') || q.includes('resource')) return projectLinks
+  if (q.includes('error') || q.includes('ai') || q.includes('gemini')) {
+    return otherProjectLinks
   }
   if (q.includes('delta') || q.includes('udemy') || q.includes('twinkl') || q.includes('cambridge') || q.includes('qualif') || q.includes('education') || q.includes('tefl') || q.includes('diploma') || q.includes('experience')) {
     return [{ label: 'View full CV', href: LINKS.cv }]
@@ -424,6 +421,12 @@ function classifyFallbackIntent(raw: string): keyof typeof FALLBACK_VARIANTS {
 export function getFallbackReply(raw: string, recentBotReplies: string[] = [], previousQuestion = ''): FallbackReply {
   const course = qualificationReply(raw, previousQuestion)
   if (course) return course
+  if (lesson && asksAboutLesson(raw)) {
+    return {
+      paragraphs: [`Swemm’s ${lesson.title} sample lesson includes slides and a matching lesson plan. ${lesson.description} ${lesson.detail}`],
+      links: lessonLinks,
+    }
+  }
   if (/^(?:tell me more|explain (?:more|that)|what (?:did he do|were his (?:duties|responsibilities)) there|what were his duties)[?.!]*$/i.test(raw.trim())) {
     const role = mentionedRole(previousQuestion)
     return { paragraphs: role ? [`In his role as ${role.title}, his responsibilities included:`, ...role.duties] : ['Which role, project, or qualification would you like me to explain?'] }
