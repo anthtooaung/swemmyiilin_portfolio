@@ -352,6 +352,9 @@ export function qualificationReply(raw: string, previous = ''): FallbackReply | 
   if (!matches.length && /\b(transcript|assessment criteria|course overview)\b/.test(q)) {
     matches.push(...qualifications.filter(item => item.pageLabels || (q.includes('transcript') && (item.imageUrls?.length ?? 0) > 1)))
   }
+  if (!matches.length && /\bdiplomas?\b/.test(q)) {
+    matches.push(...qualifications.filter(item => item.title.includes('Diploma')))
+  }
   if (!matches.length && q.includes(' cambridge ')) {
     matches.push(...qualifications.filter(item => /cambridge/i.test(item.title + item.issuer)))
   }

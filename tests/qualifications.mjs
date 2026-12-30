@@ -7,7 +7,7 @@ const server = await createServer({ configFile: false, server: { middlewareMode:
 try {
   const { getFallbackReply, getRelevantLinks, SYSTEM_PROMPT } = await server.ssrLoadModule('/src/components/chatbotReplies.ts')
   const items = portfolio.experience.qualifications
-  assert.equal(items.length, 8)
+  assert.equal(items.length, 9)
   const overview = getFallbackReply('What courses has he completed?').paragraphs.join(' ')
   for (const item of items) {
     assert.ok(overview.includes(item.title) && SYSTEM_PROMPT.includes(item.title))
@@ -24,11 +24,12 @@ try {
       assert.equal(readFileSync('public' + url).toString('ascii', 8, 12), 'WEBP')
     }
   }
+  assert.equal(getFallbackReply('Which diplomas does he have?').paragraphs.length, 2)
   assert.equal(getFallbackReply('Cambridge').paragraphs.length, 2)
   assert.equal(getFallbackReply('Show it', [], 'Aye Yate').links.length, 4)
   assert.match(getFallbackReply('DELTA').paragraphs[0], /not a DELTA qualification/)
   assert.match(getFallbackReply('Where has Swemm taught?').paragraphs[0], /roles/)
-  console.log('Passed all 8 qualifications, aliases, issuers, links and follow-ups')
+  console.log('Passed all 9 qualifications, aliases, issuers, links and follow-ups')
 } finally {
   await server.close()
 }
