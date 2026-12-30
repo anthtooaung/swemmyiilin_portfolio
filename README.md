@@ -1,36 +1,55 @@
-# Swemm Yee Linn — educator portfolio
+<img align="right" src="public/images/swemm-yee-linn.jpg" width="145" alt="Portrait of Swemm Yee Linn">
 
-A responsive React + TypeScript portfolio built with Vite. Includes teaching approach tabs, accessible resource dialogs, a mobile navigation menu, CV links, email contact, and CSS perspective resource covers. The default light theme uses lead-grey text and buttons with sage accents and a large cutout hero portrait extracted from the supplied static HTML. Customer portraits are stored locally; no external font or image service is required.
+# Swemm Yee Linn
 
-## Development
+**English Language Educator** · Yangon, Myanmar
 
-```sh
-npm install
-npm run dev
-```
+[swemmyeelinnedu@gmail.com](mailto:swemmyeelinnedu@gmail.com) · [LinkedIn](https://www.linkedin.com/in/swemm-yee-linn-0a3864371) · [Full CV (PDF)](public/resources/swemm-yee-linn-cv.pdf)
 
-## Production
+I’ve taught English since 2017, from one-to-one tutoring to online classes for adults. I use everyday situations and workplace conversations to help learners practise grammar, vocabulary and pronunciation together.
 
-```sh
-npm run build
-npm run preview
-```
+<br clear="right">
 
-The production output is in `dist/` and can be served by a static host.
+## Teaching experience
 
-## Editing
+**Online English Language Teacher · ANTwing English Centre**<br>
+January 2026 – Present
 
-- `src/App.tsx`: customer copy, resource data, links, and sections.
-- `src/index.css`: design tokens and shared typography.
-- `src/App.css`: layout, responsive styles, and motion.
-- `public/images/swemm-hero.webp`: cutout portrait from the supplied static HTML.
-- `public/images/swemm-yee-linn.jpg`: original supplied customer photograph.
-- `index.html`: page title and sharing metadata.
+- Design speaking and listening tasks around situations learners face at work.
+- Adapt reading and writing activities to different proficiency levels.
 
-## Customer content review before launch
+**Part-Time Academic Coordinator · WE Educate English Language Center**<br>
+2024 – 2026
 
-Confirm the precise freelance role title and dates, whether the 2026 B.A. is awarded or expected, and certificate details. The diploma is marked ongoing and Pre-CELTA is labelled training. No outcomes or testimonials have been invented.
+- Coordinated class schedules, maintained academic records and helped teachers plan daily activities.
 
-The linguistics resource points to the supplied LinkedIn profile because the supplied direct document URL contains an expiry token; replace it with a durable resource link when available. Canva CV, Canva research, and Gemini short links are supplied customer destinations and should be confirmed before launch. Resource cover illustrations are decorative web designs, not screenshots of original documents.
+**Teaching Assistant · Mercury Private School**<br>
+2024 – 2025
 
-Contact uses an email link and a copy-email button; there is no form backend. This project has not been deployed.
+- Guided group activities and worked individually with learners who needed extra practice.
+
+**Freelance Private English Tutor**<br>
+2017 – 2023
+
+- Planned individual lessons, created practice materials and tracked progress through regular feedback.
+
+**Volunteer English Teacher · Free Funeral Service Society, Yangon**<br>
+2018 – 2020
+
+- Taught foundational English and led activities that encouraged community learners to participate.
+
+<img src="public/images/teaching-classroom.webp" width="520" alt="Swemm teaching in a classroom">
+
+## Education and professional training
+
+- **B.A. in English** · Dagon University · Expected December 2026
+- **Diploma in English Language Teaching** · Impact Institute · In progress
+- [Executive Diploma in Business English](public/certificates/executive-diploma-business-english.pdf) · ATBC International College · Grade A (Merit), 2025
+- [DELTA Module One preparation course](public/certificates/delta-module-one-preparation.pdf) · Udemy, 2025
+- [120-Hour TEFL](public/certificates/swemm-yee-linn-tefl.pdf) · Teacher Record, 2024
+- [Pre-CELTA training](public/certificates/pre-celta.pdf) · Teaching Agency, 2024
+
+## Selected teaching materials
+
+- [Business English lesson plan (PDF)](public/resources/business-english-lesson-plan.pdf)
+- [Sales conversations in English (PDF)](public/resources/business-english-sales-conversations.pdf)
